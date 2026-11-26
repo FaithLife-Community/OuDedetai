@@ -9,7 +9,7 @@ from ou_dedetai import desktop_integrations
 from ou_dedetai.logos import State
 from ou_dedetai.gui.close_dialog import CloseLogosDialog
 from ou_dedetai.gui.style import tr
-from ou_dedetai.gui.tray import TrayController
+from ou_dedetai.gui.tray import TrayController, tray_available
 from ou_dedetai.gui.mixins.base import WindowBase
 
 if TYPE_CHECKING:
@@ -119,6 +119,8 @@ class LogosMixin(WindowBase):
         window then leaves it running there, as when Logos is started from its shortcut."""
         if self._tray is not None and self._tray.timer.isActive():
             return
+        if not tray_available():
+            return  # the window stays a plain window: closing it quits
         app = QApplication.instance()
         if isinstance(app, QApplication):
             app.setQuitOnLastWindowClosed(False)
