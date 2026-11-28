@@ -1,4 +1,3 @@
-"""Updates from the window."""
 import logging
 
 import requests
