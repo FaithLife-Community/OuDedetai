@@ -167,7 +167,7 @@ def wine_supports_logos_updates(wine_release: Optional[WineRelease]) -> bool:
 def reg_add(app: App, wine_binary: str | Path, key: str, name: str, kind: str, data: str | list[str]) -> bool:
     """Set one registry value with Wine's reg.exe (waits for it); False if it couldn't run.
 
-    A list is written as REG_MULTI_SZ: reg.exe splits its data on a literal "\\0"."""
+    A list is written as REG_MULTI_SZ: reg.exe splits its data on a literal `\\0`."""
     if isinstance(data, list):
         data = "\\0".join(data)
     process = run_wine_during_install(app, wine_binary, exe='reg',
