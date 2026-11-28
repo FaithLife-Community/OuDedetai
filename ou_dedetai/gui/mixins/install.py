@@ -1,4 +1,3 @@
-"""Installing Logos from the window."""
 from ... import constants, installer
 from ..app import InstallerWindow, Toplevel
 from ..blocks import INSTALLING, SIMPLE
