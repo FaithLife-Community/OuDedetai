@@ -154,3 +154,6 @@ AKOUSOUSIN_WL_PASTE = Path.home() / ".local/lib/akousousin/resources/helpers/wl-
 # loader still needs mscoree.dll for Logos's .NET assemblies ("IL-only binary
 # System.Runtime.dll cannot be loaded" without it), so never in normal runs.
 NO_MONO_GECKO = "mscoree=;mshtml="
+
+# File endings of a Wine build Ou Dedetai can use.
+WINE_BUILD_SUFFIXES = (".appimage", ".tar.xz", ".tar.gz", ".tgz")
