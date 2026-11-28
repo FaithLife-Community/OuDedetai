@@ -10,8 +10,6 @@ from .base import WindowBase
 
 
 class HomePageMixin(WindowBase):
-    """The Home page and its tiles."""
-
     def _build_home(self) -> QWidget:
         page = QWidget()
         v = QVBoxLayout(page)
