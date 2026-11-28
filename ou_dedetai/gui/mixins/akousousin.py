@@ -1,4 +1,3 @@
-"""Akousousin (Read Aloud voices and dictation)."""
 from PySide6.QtWidgets import QWidget
 
 from ... import network, system
