@@ -7,11 +7,11 @@ import requests
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QCheckBox, QFileDialog, QGridLayout, QHBoxLayout, QVBoxLayout, QWidget
 
-from ... import backup, control, desktop_integrations, network, system, utils, wine, wine_settings
-from ...logos import State
-from ..blocks import button, card, clear_layout, label, open_path, pill, row
-from ..style import tr
-from .base import WindowBase
+from ou_dedetai import backup, control, desktop_integrations, network, system, utils, wine, wine_settings
+from ou_dedetai.logos import State
+from ou_dedetai.gui.blocks import button, card, clear_layout, label, open_path, pill, row
+from ou_dedetai.gui.style import tr
+from ou_dedetai.gui.mixins.base import WindowBase
 
 
 class TroubleshootMixin(WindowBase):
