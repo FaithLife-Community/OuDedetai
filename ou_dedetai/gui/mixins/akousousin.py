@@ -1,9 +1,9 @@
 from PySide6.QtWidgets import QWidget
 
-from ... import network, system
-from ..blocks import button, row, set_kind
-from ..style import tr
-from .base import WindowBase
+from ou_dedetai import network, system
+from ou_dedetai.gui.blocks import button, row, set_kind
+from ou_dedetai.gui.style import tr
+from ou_dedetai.gui.mixins.base import WindowBase
 
 
 class AkousousinMixin(WindowBase):
