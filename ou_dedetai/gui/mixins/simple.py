@@ -1,4 +1,3 @@
-"""The simple view."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QLabel, QMenu, QRadioButton, QToolButton, QVBoxLayout, QWidget
 
