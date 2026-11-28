@@ -14,9 +14,9 @@ from ou_dedetai.app import App
 from ou_dedetai.config import EphemeralConfiguration
 from ou_dedetai.constants import PROMPT_OPTION_DIRECTORY, PROMPT_OPTION_FILE, PROMPT_OPTION_NEW_FILE
 
-from .. import constants, installer, system, utils
-from . import style, widgets
-from .style import tr
+from ou_dedetai import constants, installer, system, utils
+from ou_dedetai.gui import style, widgets
+from ou_dedetai.gui.style import tr
 
 
 class GuiBridge(QObject):
@@ -461,7 +461,7 @@ def start_gui_app(
 ):
     """Open the GUI (window.MainWindow). With `recovery`, repair first; with
     `install_only`, start installing straight away."""
-    from . import window
+    from ou_dedetai.gui import window
 
     if recovery is None:
         return window.start(ephemeral_config, install=install_only)
