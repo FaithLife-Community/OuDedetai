@@ -73,7 +73,7 @@ class WineBuildsMixin(WindowBase):
 
     def use_wine_release(self, channel: str) -> None:
         if self.logos.logos_state in (State.RUNNING, State.STARTING):
-            self.status(tr("Close Logos before changing its Wine."), 0)
+            self.status(tr("Close Logos before changing its Wine build."), 0)
             return
         if not self.approve(tr("Switch Wine?"), tr(
                 "Ou Dedetai downloads this Wine build and uses it from now on. Wine updates will "
@@ -95,7 +95,7 @@ class WineBuildsMixin(WindowBase):
         if not filename:
             return
         if self.logos.logos_state in (State.RUNNING, State.STARTING):
-            self.status(tr("Close Logos before changing its Wine."), 0)
+            self.status(tr("Close Logos before changing its Wine build."), 0)
             return
 
         def run():
