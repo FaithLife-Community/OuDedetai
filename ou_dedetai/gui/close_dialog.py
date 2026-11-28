@@ -1,4 +1,3 @@
-"""Stop: ask Logos to close and wait, showing whether it appears to be syncing."""
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Callable, Optional
