@@ -13,7 +13,7 @@ from ou_dedetai.gui.tray import TrayController
 from ou_dedetai.gui.mixins.base import WindowBase
 
 if TYPE_CHECKING:
-    from ..window import MainWindow
+    from ou_dedetai.gui.window import MainWindow
 
 
 # Opens the preferred Bible (logosref: always uses it) at its start.
