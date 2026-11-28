@@ -1,7 +1,7 @@
-from ... import constants, installer
-from ..app import InstallerWindow, Toplevel
-from ..blocks import INSTALLING, SIMPLE
-from .base import WindowBase
+from ou_dedetai import constants, installer
+from ou_dedetai.gui.app import InstallerWindow, Toplevel
+from ou_dedetai.gui.blocks import INSTALLING, SIMPLE
+from ou_dedetai.gui.mixins.base import WindowBase
 
 
 class InstallMixin(WindowBase):
