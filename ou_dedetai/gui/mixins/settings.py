@@ -1,9 +1,9 @@
 from PySide6.QtWidgets import QCheckBox, QComboBox, QGridLayout, QHBoxLayout, QRadioButton, QVBoxLayout, QWidget
 
-from ... import constants, control, network, wine, wine_settings
-from ..blocks import button, card, clear_layout, label, open_path, pill, renderer_name, row
-from ..style import tr
-from .base import WindowBase
+from ou_dedetai import constants, control, network, wine, wine_settings
+from ou_dedetai.gui.blocks import button, card, clear_layout, label, open_path, pill, renderer_name, row
+from ou_dedetai.gui.style import tr
+from ou_dedetai.gui.mixins.base import WindowBase
 
 
 class SettingsMixin(WindowBase):
