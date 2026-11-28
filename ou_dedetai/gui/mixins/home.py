@@ -3,10 +3,10 @@ import html
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QToolButton, QVBoxLayout, QWidget
 
-from ... import desktop_integrations, wine_settings
-from ..blocks import SETTINGS, button, card, label, pill, renderer_name, row, set_pill
-from ..style import tr
-from .base import WindowBase
+from ou_dedetai import desktop_integrations, wine_settings
+from ou_dedetai.gui.blocks import SETTINGS, button, card, label, pill, renderer_name, row, set_pill
+from ou_dedetai.gui.style import tr
+from ou_dedetai.gui.mixins.base import WindowBase
 
 
 class HomePageMixin(WindowBase):
