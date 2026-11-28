@@ -1,10 +1,10 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QLabel, QMenu, QRadioButton, QToolButton, QVBoxLayout, QWidget
 
-from ... import constants
-from ..blocks import HOME, button, label
-from ..style import tr
-from .base import WindowBase
+from ou_dedetai import constants
+from ou_dedetai.gui.blocks import HOME, button, label
+from ou_dedetai.gui.style import tr
+from ou_dedetai.gui.mixins.base import WindowBase
 
 
 class SimpleViewMixin(WindowBase):
