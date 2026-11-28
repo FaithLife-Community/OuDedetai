@@ -1,4 +1,3 @@
-"""The desktop integrations and reading plans."""
 from PySide6.QtWidgets import QFrame, QProgressBar, QVBoxLayout, QWidget
 
 from ... import desktop_integrations, installer, network
