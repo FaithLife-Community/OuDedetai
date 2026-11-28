@@ -1,4 +1,3 @@
-"""The Troubleshooting page."""
 import os
 import subprocess
 from pathlib import Path
