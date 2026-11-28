@@ -284,7 +284,6 @@ def compare_logos_linux_installer_version(app: App) -> Optional[VersionCompariso
 
 # FIXME: This actually compares any wine binary with recommended version. Maybe
 # the function should be renamed to 'check_recommended_wine_version'?
-WINE_BUILD_SUFFIXES = (".appimage", ".tar.xz", ".tar.gz", ".tgz")
 
 
 def is_newer_version(candidate: str, current: Optional[str], strict: bool = False) -> bool:
@@ -304,7 +303,7 @@ def is_newer_version(candidate: str, current: Optional[str], strict: bool = Fals
 
 def wine_build_name(file_name: str) -> str:
     """The build's name without the AppImage/tarball extension, so both forms compare equal."""
-    for suffix in WINE_BUILD_SUFFIXES:
+    for suffix in constants.WINE_BUILD_SUFFIXES:
         if file_name.lower().endswith(suffix):
             return file_name[:-len(suffix)]
     return file_name
