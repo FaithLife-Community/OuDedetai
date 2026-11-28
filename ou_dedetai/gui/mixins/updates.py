@@ -3,10 +3,10 @@ import logging
 import requests
 from PySide6.QtWidgets import QMenu
 
-from ... import constants, desktop_integrations, installer, network, utils
-from ..blocks import set_kind
-from ..style import tr
-from .base import WindowBase
+from ou_dedetai import constants, desktop_integrations, installer, network, utils
+from ou_dedetai.gui.blocks import set_kind
+from ou_dedetai.gui.style import tr
+from ou_dedetai.gui.mixins.base import WindowBase
 
 
 # An update check that fails this way (no network, an odd version string) just leaves
