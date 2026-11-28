@@ -545,8 +545,8 @@ def set_renderer(app: App, wine64_binary: str, value: str):
     wine_reg_install(app, name, reg_text, wine64_binary)
 
 
-# DXVK in our oinos builds: they ship FaithLife-Community/dxvk (Logos fixes) together with
-# two scripts, run with WINEPREFIX set:
+# Background for the DXVK functions below. Our oinos builds ship FaithLife-Community/dxvk
+# (Logos fixes) together with two scripts, run with WINEPREFIX set:
 #   dxvk-install    installs DXVK if the GPU has the Vulkan 1.4 DXVK needs and exits 0;
 #                   otherwise takes out any DXVK it installed, sets Wine's OpenGL renderer
 #                   (renderer=gl) and exits 3
@@ -554,7 +554,6 @@ def set_renderer(app: App, wine64_binary: str, value: str):
 # The AppImage runs them as "<AppImage> dxvk-install"; the tarball has them in bin/ next to wine.
 # Wine itself never falls back between renderers: with renderer=vulkan (or DXVK) on a GPU that
 # can't do it, Direct3D fails and Logos draws everything in software, with no video picture.
-DXVK_DLLS = ("d3d8", "d3d9", "d3d10core", "d3d11", "dxgi")
 
 
 def dxvk_tool_command(app: App, tool: str) -> Optional[list[str]]:
