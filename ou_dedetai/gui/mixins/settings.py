@@ -1,4 +1,3 @@
-"""The Settings page."""
 from PySide6.QtWidgets import QCheckBox, QComboBox, QGridLayout, QHBoxLayout, QRadioButton, QVBoxLayout, QWidget
 
 from ... import constants, control, network, wine, wine_settings
