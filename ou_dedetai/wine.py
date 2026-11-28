@@ -317,13 +317,6 @@ def check_wine_version_and_branch(release_version: Optional[str], test_binary,
     return True, "None"
 
 
-# Wine asks to download Wine Mono and Wine Gecko whenever it creates or updates a
-# prefix; Logos needs neither. Leave the two DLLs out only while wineboot runs: Wine's
-# loader still needs mscoree.dll for Logos's .NET assemblies ("IL-only binary
-# System.Runtime.dll cannot be loaded" without it), so never in normal runs.
-NO_MONO_GECKO = "mscoree=;mshtml="
-
-
 def prepare_prefix(app: App, wine64_binary: Optional[str] = None, init: bool = False) -> None:
     """Create (init) or update the prefix without Wine's pop-ups.
 
@@ -333,7 +326,7 @@ def prepare_prefix(app: App, wine64_binary: Optional[str] = None, init: bool = F
     command = [binary, "wineboot", "--init" if init else "--update"]
     # If Wine is already running here (Logos open), don't wait for it to exit.
     busy = bool(leftover_wine(app.conf.wine_prefix))
-    env = get_wine_env(app, NO_MONO_GECKO)
+    env = get_wine_env(app, constants.NO_MONO_GECKO)
     headless = {k: v for k, v in env.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY")}
     # Without DISPLAY/WAYLAND_DISPLAY Wine's Wayland driver still finds the default
     # "wayland-0" socket, so the window appeared anyway: leave both drivers out too

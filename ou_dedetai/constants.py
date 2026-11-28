@@ -148,3 +148,9 @@ URL_SCHEMES = ("x-scheme-handler/logos4", "x-scheme-handler/libronixdls")
 AKOUSOUSIN_TARBALL = "Akousousin-Linux-x86_64.tar.gz"
 # The wl-paste Akousousin bundles (the integrations use it when the system has none).
 AKOUSOUSIN_WL_PASTE = Path.home() / ".local/lib/akousousin/resources/helpers/wl-paste/bin/wl-paste"
+
+# Wine asks to download Wine Mono and Wine Gecko whenever it creates or updates a
+# prefix; Logos needs neither. Leave the two DLLs out only while wineboot runs: Wine's
+# loader still needs mscoree.dll for Logos's .NET assemblies ("IL-only binary
+# System.Runtime.dll cannot be loaded" without it), so never in normal runs.
+NO_MONO_GECKO = "mscoree=;mshtml="
