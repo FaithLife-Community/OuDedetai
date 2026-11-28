@@ -13,9 +13,9 @@ from ou_dedetai import constants, database
 from ou_dedetai.app import App
 from ou_dedetai.config import get_logos_user_id
 
-from . import system
-from . import utils
-from . import wine
+from ou_dedetai import system
+from ou_dedetai import utils
+from ou_dedetai import wine
 
 
 # How long start() waits for Logos's processes before giving up (a slow first start included)

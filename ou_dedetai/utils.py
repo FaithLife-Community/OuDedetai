@@ -21,11 +21,11 @@ from packaging.version import InvalidVersion, Version
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-from . import constants
-from . import network
-from . import system
-from . import wine
-from .database import LogosPaths
+from ou_dedetai import constants
+from ou_dedetai import network
+from ou_dedetai import system
+from ou_dedetai import wine
+from ou_dedetai.database import LogosPaths
 
 
 # FIXME: This function isn't used and should probably be removed.
@@ -700,7 +700,7 @@ def parse_bool(string: str) -> bool:
 
 
 def get_logos_paths(ephemeral_config):
-    from .config import PersistentConfiguration, get_wine_prefix_path, get_wine_user, \
+    from ou_dedetai.config import PersistentConfiguration, get_wine_prefix_path, get_wine_user, \
         get_logos_appdata_dir, get_logos_user_id
     persistent_config = PersistentConfiguration.load_from_path(ephemeral_config.config_path)
     if persistent_config.install_dir is None:

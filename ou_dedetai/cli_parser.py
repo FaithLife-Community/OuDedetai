@@ -4,8 +4,8 @@ import os
 from pathlib import Path
 from typing import Tuple, Callable
 
-from . import constants, msg, cli, utils, wine
-from .config import EphemeralConfiguration
+from ou_dedetai import constants, msg, cli, utils, wine
+from ou_dedetai.config import EphemeralConfiguration
 
 
 def get_parser():
@@ -321,7 +321,7 @@ def add_database_parser(subparsers):
 
 
 def parse_database_command(args, ephemeral_config):
-    from . import main
+    from ou_dedetai import main
     ephemeral_config.database_command = args.database_command
 
     if args.database_command == "list":
@@ -357,7 +357,7 @@ def _tray_wanted(config: EphemeralConfiguration) -> bool:
 
 
 def od_parse_args(args, parser) -> Tuple[EphemeralConfiguration, Callable[[EphemeralConfiguration], None]]:
-    from . import main
+    from ou_dedetai import main
     if args.config:
         ephemeral_config = EphemeralConfiguration.load_from_path(args.config)
     else:
@@ -432,7 +432,7 @@ def od_parse_args(args, parser) -> Tuple[EphemeralConfiguration, Callable[[Ephem
         def _run(config: EphemeralConfiguration):
             if action == 'run_installed_app' and _tray_wanted(config):
                 # The Logos shortcut: start Logos and sit in the tray while it runs.
-                from .gui import window
+                from ou_dedetai.gui import window
                 try:
                     window.run_with_tray(config)
                     return
@@ -500,7 +500,7 @@ def od_parse_args(args, parser) -> Tuple[EphemeralConfiguration, Callable[[Ephem
             break
     
     # Avoid circular dependency
-    from . import main
+    from ou_dedetai import main
     if args.install_app:
         run_action = main.install_app
 

@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (
     QFrame, QHBoxLayout, QLabel, QLayout, QPushButton, QScrollArea, QSizePolicy, QVBoxLayout, QWidget,
 )
 
-from .style import tr
+from ou_dedetai.gui.style import tr
 
 # The window's views, and the full view's pages.
 SIMPLE, INSTALLING, FULL = 0, 1, 2
