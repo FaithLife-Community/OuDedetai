@@ -1,4 +1,3 @@
-"""The guide shown while installing: each step in plain words."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
