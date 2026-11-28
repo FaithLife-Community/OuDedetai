@@ -377,7 +377,6 @@ def get_lli_release_version(lli_binary):
     # Ensure user-executable by adding 0o001.
     st = lli_binary.stat()
     os.chmod(lli_binary, mode=st.st_mode | stat.S_IXUSR)
-    # Get version number.
     cmd = [lli_binary, '--version']
     vstr = subprocess.check_output(cmd, text=True)
     # A version such as 4.0.0, 4.0.0-beta.16 or 4.0.0-beta.17.dev7: three numbers, then an
