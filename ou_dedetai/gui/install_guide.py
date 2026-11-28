@@ -1,10 +1,10 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
-from .. import wine_settings
-from . import style
-from .blocks import card, label, pill, product_name, scrolled, set_pill
-from .style import tr
+from ou_dedetai import wine_settings
+from ou_dedetai.gui import style
+from ou_dedetai.gui.blocks import card, label, pill, product_name, scrolled, set_pill
+from ou_dedetai.gui.style import tr
 
 # Status messages from installer.py, in order, matched by their start, with plain words.
 INSTALL_STEPS: list[tuple[tuple[str, ...], str, str]] = [
