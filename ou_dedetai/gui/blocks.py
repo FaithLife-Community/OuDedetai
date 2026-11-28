@@ -1,4 +1,3 @@
-"""Small building blocks of the window: labels, pills, buttons, cards and rows."""
 from pathlib import Path
 from typing import Callable, Optional
 
