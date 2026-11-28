@@ -1,4 +1,3 @@
-"""Ou Dedetai in the system tray while Logos runs from its shortcut."""
 from __future__ import annotations
 
 import logging
