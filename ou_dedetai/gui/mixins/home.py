@@ -1,4 +1,3 @@
-"""The Home page."""
 import html
 
 from PySide6.QtCore import Qt
