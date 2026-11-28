@@ -17,8 +17,9 @@ class AkousousinMixin(WindowBase):
     def _check_akousousin_update(self, updates: dict) -> None:
         if system.akousousin_installed():
             newer = system.akousousin_update(self)
-            updates["aks"] = (newer is not None, tr("Update Akousousin to {version}").format(version=newer)
-                              if newer else tr("Akousousin is up to date"))
+            text = (tr("Update Akousousin to {version}").format(version=newer) if newer
+                    else tr("Akousousin is up to date"))
+            updates["aks"] = (newer is not None, text)
 
     def _show_akousousin(self) -> None:
         if not self.is_installed() or network.is_offline():
