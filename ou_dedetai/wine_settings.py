@@ -17,7 +17,7 @@ from typing import Callable, Optional
 from ou_dedetai import constants
 from ou_dedetai.app import App
 
-from . import wine
+from ou_dedetai import wine
 
 
 class Group(str, Enum):

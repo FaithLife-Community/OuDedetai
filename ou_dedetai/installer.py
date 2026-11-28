@@ -8,15 +8,15 @@ from typing import Optional
 
 from ou_dedetai.app import App, UserExitedFromAsk
 
-from . import constants
-from . import desktop_integrations
-from . import network
-from . import system
-from . import utils
-from . import wine
+from ou_dedetai import constants
+from ou_dedetai import desktop_integrations
+from ou_dedetai import network
+from ou_dedetai import system
+from ou_dedetai import utils
+from ou_dedetai import wine
 
 from ou_dedetai.system import OpenGLIncompatible
-from .wine import setup_wine
+from ou_dedetai.wine import setup_wine
 
 
 # This step doesn't do anything per-say, but "collects" all the choices in one step

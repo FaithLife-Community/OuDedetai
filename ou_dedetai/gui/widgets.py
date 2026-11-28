@@ -4,7 +4,7 @@ from PySide6.QtWidgets import (
 )
 from ou_dedetai.app import App
 
-from .style import tr
+from ou_dedetai.gui.style import tr
 
 
 class ChoiceGui(QWidget):

@@ -11,8 +11,8 @@ from pathlib import Path
 
 from packaging.version import InvalidVersion, Version
 
-from . import network, utils, constants, wine, system
-from .constants import PROMPT_OPTION_DIRECTORY
+from ou_dedetai import network, utils, constants, wine, system
+from ou_dedetai.constants import PROMPT_OPTION_DIRECTORY
 
 
 @dataclass

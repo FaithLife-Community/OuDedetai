@@ -1249,7 +1249,7 @@ def ensure_akousousin(app: App, update: bool = False) -> bool:
     failure (no stable release, no network, installer or registration error) is
     reported and logged but never stops OuDedetai: Logos works without it, and
     "Update Akousousin" can be tried again later."""
-    from . import utils
+    from ou_dedetai import utils
 
     app.status("Ensuring Akousousin speech support is installed…")
 
@@ -1319,7 +1319,7 @@ def akousousin_update(app: App) -> Optional[str]:
     except (requests.RequestException, OSError, ValueError, LookupError) as error:
         logging.debug(f"Akousousin update check failed: {error}")
         return None
-    from . import utils
+    from ou_dedetai import utils
     latest = str(release.version).lstrip("v")
     return latest if utils.is_newer_version(latest, akousousin_version()) else None
 

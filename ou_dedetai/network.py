@@ -22,8 +22,8 @@ import requests.structures
 
 from ou_dedetai.app import App
 
-from . import constants
-from . import utils
+from ou_dedetai import constants
+from ou_dedetai import utils
 
 
 def _offline_by_environment() -> bool:
@@ -430,7 +430,7 @@ class NetworkRequests:
         return SoftwareReleaseInfo(version=version, download_url=url)
 
     def app_latest_version(self, channel: str) -> SoftwareReleaseInfo:
-        from . import system
+        from ou_dedetai import system
 
         architecture, _ = system.get_architecture()
         asset_names = {

@@ -13,13 +13,13 @@ from ou_dedetai.config import EphemeralConfiguration
 from ou_dedetai.system import SuperuserCommandNotFound
 from ou_dedetai.logos import State as LogosRunningState
 
-from . import backup
-from . import control
-from . import desktop_integrations
-from . import system
-from . import installer
-from . import wine
-from . import utils
+from ou_dedetai import backup
+from ou_dedetai import control
+from ou_dedetai import desktop_integrations
+from ou_dedetai import system
+from ou_dedetai import installer
+from ou_dedetai import wine
+from ou_dedetai import utils
 
 
 class CLI(App):
@@ -66,7 +66,7 @@ class CLI(App):
         desktop_integrations.open_url(entry["url"])
 
     def show_wine_config(self):
-        from . import wine_settings
+        from ou_dedetai import wine_settings
         print(wine_settings.format_report(
             wine_settings.report_for_app(self), wine_settings.renderer_summary(self)
         ), end="")

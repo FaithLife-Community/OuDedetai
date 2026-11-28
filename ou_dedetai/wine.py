@@ -14,9 +14,9 @@ from typing import IO, Optional
 from ou_dedetai import constants
 from ou_dedetai.app import App
 
-from . import network
-from . import system
-from . import utils
+from ou_dedetai import network
+from ou_dedetai import system
+from ou_dedetai import utils
 
 
 # Registry writes are safe to repeat. A rare Wine start-up crash (a new process jumping
@@ -1152,7 +1152,7 @@ def _unpacked_wine_build(app: App) -> Optional[Path]:
 
 
 def setup_wine(app: App):
-    from .installer import download_wine, create_wine_symlinks
+    from ou_dedetai.installer import download_wine, create_wine_symlinks
     unpacked = _unpacked_wine_build(app)
     if unpacked is not None:
         app.status(f"Using {unpacked.parent.parent.name}, already on this computer…")
