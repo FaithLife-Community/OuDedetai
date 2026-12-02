@@ -301,6 +301,20 @@ class TestGeneralUtils(unittest.TestCase):
         result = utils.is_relative_path(p)
         self.assertTrue(result)
 
+    def test_clean_all_removes_only_wget_logs(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("wget-log", "wget-log.1", "keep.txt"):
+                (Path(d) / name).touch()
+            cwd = os.getcwd()
+            try:
+                os.chdir(d)
+                with patch("os.system") as os_system:
+                    utils.clean_all()
+                os_system.assert_not_called()
+            finally:
+                os.chdir(cwd)
+            self.assertEqual(sorted(p.name for p in Path(d).iterdir()), ["keep.txt"])
+
     def test_parse_bool_bad(self):
         for s in ["False", "FALSE", "No", "N", "n", "0"]:
             self.assertFalse(utils.parse_bool(s))
