@@ -81,7 +81,14 @@ def restart_lli():
 
 def clean_all():
     logging.info("Cleaning all temp files…")
-    os.system(f"rm -f {os.getcwd()}/wget-log*")
+    # Don't shell out here: os.system() spawns sh with PyInstaller's bundled
+    # LD_LIBRARY_PATH, so the system shell can load the bundled (older)
+    # libreadline and die with "undefined symbol: rl_trim_arg_from_keyseq".
+    for wget_log in Path.cwd().glob("wget-log*"):
+        try:
+            wget_log.unlink()
+        except OSError as e:
+            logging.debug(f"Failed to remove {wget_log}: {e}")
     logging.info("done")
 
 
