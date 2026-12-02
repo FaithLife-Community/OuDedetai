@@ -1,4 +1,5 @@
 import copy
+import getpass
 import os
 import subprocess
 from typing import Any, Optional
@@ -469,11 +470,12 @@ def get_wine_user(wine_prefix: str) -> Optional[str]:
     if not os.path.exists(users_path):
         return None
     # Cache a successful result (as it goes out to the fs)
-    users = os.listdir(users_path)
-    try:
-        users.remove("Public")
-    except ValueError:
-        pass
+    # Prefer the profile Wine creates for the current Unix user; "Default" and
+    # "Public" are Windows template/shared profiles, never the install target.
+    current_user = getpass.getuser()
+    if os.path.isdir(os.path.join(users_path, current_user)):
+        return current_user
+    users = sorted(u for u in os.listdir(users_path) if u not in ("Public", "Default"))
     if users:
         return users[0]
     return None
