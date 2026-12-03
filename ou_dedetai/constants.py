@@ -151,6 +151,10 @@ AKOUSOUSIN_WL_PASTE = Path.home() / ".local/lib/akousousin/resources/helpers/wl-
 # loader still needs mscoree.dll for Logos's .NET assemblies ("IL-only binary
 # System.Runtime.dll cannot be loaded" without it), so never in normal runs.
 NO_MONO_GECKO = "mscoree=;mshtml="
+# Leaves Wine's X11 and Wayland drivers out (Wine then uses its null driver), so a headless
+# wineboot can't show a window: without DISPLAY/WAYLAND_DISPLAY the Wayland driver still
+# finds the default "wayland-0" socket.
+NO_DISPLAY_DRIVERS = "winex11.drv=;winewayland.drv="
 
 # File endings of a Wine build Ou Dedetai can use.
 WINE_BUILD_SUFFIXES = (".appimage", ".tar.xz", ".tar.gz", ".tgz")
