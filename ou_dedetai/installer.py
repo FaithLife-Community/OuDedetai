@@ -70,15 +70,10 @@ def ensure_sys_deps(app: App):
     ensure_install_dirs(app=app)
     app.installer_step += 1
     app.status("Ensuring system dependencies are met…")
-
-    if not constants.INSTALL_SYSTEM_PACKAGES:
-        # FIXME: remove the package lists once testing confirms they aren't needed.
-        logging.info("System packages not installed (set OUDEDETAI_INSTALL_DEPS=1 to install them).")
-    elif not app.conf.skip_install_system_dependencies:
-        utils.install_dependencies(app)
-        logging.debug("> Done.")
-    else:
-        logging.debug("> Skipped.")
+    # Installing needs no system packages: the Wine build brings what it needs. The old
+    # lists were mostly for winetricks, whose tools are offered when winetricks is opened.
+    # "Install dependencies" (Troubleshooting) / --install-dependencies still installs them.
+    logging.info("No system packages are installed during install.")
 
 
 def check_for_known_bugs(app: App):

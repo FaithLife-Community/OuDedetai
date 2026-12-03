@@ -330,7 +330,6 @@ class InstallerWindow(QObject):
         self.gui.product_dropdown.currentTextChanged.connect(self.set_product)
         self.gui.release_dropdown.currentTextChanged.connect(self.set_release)
         self.gui.wine_dropdown.currentTextChanged.connect(self.set_wine)
-        self.gui.skipdeps_checkbox.toggled.connect(self.set_skip_dependencies)
         self.gui.cancel_button.clicked.connect(self.on_cancel_released)
         self.gui.okay_button.clicked.connect(self.on_okay_released)
 
@@ -360,7 +359,6 @@ class InstallerWindow(QObject):
         self.gui.product_dropdown.blockSignals(True)
         self.gui.release_dropdown.blockSignals(True)
         self.gui.wine_dropdown.blockSignals(True)
-        self.gui.skipdeps_checkbox.blockSignals(True)
 
         self.gui.product_dropdown.setCurrentText(
             self.conf.faithlife_product or ""
@@ -381,14 +379,9 @@ class InstallerWindow(QObject):
             self.conf._raw.wine_binary or ""
         )
 
-        self.gui.skipdeps_checkbox.setChecked(
-            not self.conf.skip_install_system_dependencies
-        )
-
         self.gui.product_dropdown.blockSignals(False)
         self.gui.release_dropdown.blockSignals(False)
         self.gui.wine_dropdown.blockSignals(False)
-        self.gui.skipdeps_checkbox.blockSignals(False)
 
         self.set_input_widgets_state("enabled", [self.gui.okay_button])
 
@@ -424,12 +417,6 @@ class InstallerWindow(QObject):
         if value:
             self.conf.wine_binary = value
             self._post_dropdown_change()
-
-    def set_skip_dependencies(self, checked):
-        self.conf.skip_install_system_dependencies = not checked
-        logging.debug(
-            f"> {self.conf.skip_install_system_dependencies=}"
-        )
 
     def on_okay_released(self):
         self.start_install_thread()
