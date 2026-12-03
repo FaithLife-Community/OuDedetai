@@ -219,7 +219,7 @@ class SettingsMixin(WindowBase):
 
     def set_update_channel(self, prereleases: bool) -> None:
         channel = "dev" if prereleases else "stable"
-        if self.conf.update_channel == channel and self.conf._raw.update_channel_chosen:
+        if self.conf.update_channel == channel and self.conf.update_channel_chosen:
             return
         self.conf.update_channel = channel
         self._show_channel()

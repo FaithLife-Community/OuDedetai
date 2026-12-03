@@ -255,7 +255,7 @@ def _offline_mode(ephemeral_config: EphemeralConfiguration) -> bool:
     if ephemeral_config.offline:
         return True
     try:
-        return PersistentConfiguration.load_from_path(ephemeral_config.config_path).offline_mode
+        return bool(PersistentConfiguration.load_from_path(ephemeral_config.config_path).offline_mode)
     except Exception:
         return False
 
