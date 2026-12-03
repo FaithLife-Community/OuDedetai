@@ -70,7 +70,7 @@ class SettingsMixin(WindowBase):
         grid.setHorizontalSpacing(12)
         grid.addWidget(label(tr("Graphics renderer")), 0, 0)
         self.renderer = QComboBox()
-        for value, text in (("dxvk", "DXVK"), ("gl", "OpenGL"), ("vulkan", tr("Vulkan (wined3d)")),
+        for value, text in (("dxvk", "DXVK"), ("gl", "OpenGL"), ("vulkan", "Vulkan (wined3d)"),
                             ("gdi", tr("GDI (no 3D)"))):
             self.renderer.addItem(text, value)
         grid.addWidget(self.renderer, 0, 1)
