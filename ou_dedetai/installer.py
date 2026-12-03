@@ -536,13 +536,20 @@ def offer_to_replace_installed(app: App) -> bool:
         return False
     if not utils.is_newer_version(constants.LLI_CURRENT_VERSION, installed, strict=True):
         return False
+    test_build = app.conf._is_test_build()
     if not app.approve(
         f"Use this {constants.APP_NAME} ({constants.LLI_CURRENT_VERSION}) from now on?",
         f"It replaces the installed {constants.APP_NAME} ({installed}) in {app.conf.install_dir}, "
         "so the app menu, the Logos shortcuts and updates all use it. "
-        "There's no going back to the older version.",
+        + ("Updates will then come from test builds (Prereleases), until you choose Releases "
+           "in Settings. " if test_build else "")
+        + "There's no going back to the older version.",
     ):
         return False
+    if test_build:
+        # Choosing a downloaded test build is choosing Prereleases, even where an older
+        # version saved "stable" in the config without the user choosing it.
+        app.conf.update_channel = "dev"
     temporary = launcher.with_name(f"{constants.BINARY_NAME}.new")
     shutil.copy(running, temporary)
     temporary.chmod(0o755)
