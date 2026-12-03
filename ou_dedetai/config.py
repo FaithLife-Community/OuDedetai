@@ -617,7 +617,7 @@ class Config:
 
     @property
     def update_channel(self) -> str:
-        """"stable" (Releases) or "dev" (Prereleases): which releases Ou Dedetai updates itself from.
+        """"stable" (Releases) or "dev" (Prereleases): which releases supply Ou Dedetai's updates.
         Wine follows the same choice, unless set apart under the developer options."""
         return self.app_release_channel
 
