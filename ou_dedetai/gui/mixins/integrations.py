@@ -1,10 +1,9 @@
-"""The desktop integrations and reading plans."""
 from PySide6.QtWidgets import QFrame, QProgressBar, QVBoxLayout, QWidget
 
-from ... import desktop_integrations, installer, network
-from ..blocks import button, clear_layout, label, set_kind
-from ..style import tr
-from .base import WindowBase
+from ou_dedetai import desktop_integrations, installer, network
+from ou_dedetai.gui.blocks import button, clear_layout, label, set_kind
+from ou_dedetai.gui.style import tr
+from ou_dedetai.gui.mixins.base import WindowBase
 
 
 class IntegrationsMixin(WindowBase):

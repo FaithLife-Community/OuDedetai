@@ -20,8 +20,8 @@ This program is created and maintained by the FaithLife Community and is license
 
 The main program is a distributable executable binary and contains Python itself and all necessary Python packages.
 
-When running the program, it will attempt to determine your operating system and package manager.
-It will then attempt to install all needed system dependencies during the installation of Logos.
+Installing Logos doesn't install any system packages: the Wine build brings what it needs.
+If you use winetricks, Ou Dedetai offers the tools it needs (such as cabextract) when you open it, and **Install dependencies** (Troubleshooting) or `--install-dependencies` installs the older list of packages if you want them.
 When the installation is finished, it will place two shortcuts on your computer: one will launch Logos directly; the other will launch the Control Panel.
 
 To access the GUI version of the program, double-click the executable in your file browser or on your desktop, and then follow the prompts.
@@ -41,6 +41,17 @@ DIALOG=tk ./oudedetai
 ```
 
 NOTE: You can run **Ou Dedetai** using the Steam Proton Experimental binary, which often has the latest and greatest updates to make Logos run even smoother. The script should be able to find the binary automatically, unless your Steam install is located outside of your HOME directory.
+
+### Libraries the window needs
+
+The window uses Qt. Most desktops already have the libraries it needs; if it doesn't open, install these (Debian and Ubuntu names; see the [System Dependencies wiki page](https://github.com/FaithLife-Community/OuDedetai/wiki/System-Dependencies) for other distros):
+
+```bash
+sudo apt install libegl1 libgl1 libopengl0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+  libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0
+```
+
+The ARM (`oudedetai-arm`) build needs glibc 2.39 or newer (e.g. Ubuntu 24.04, Debian 13); the x86_64 build runs on glibc 2.35 and newer (e.g. Ubuntu 22.04).
 
 If you want to install your distro's dependencies outside of the script, please see the [System Dependencies wiki page](https://github.com/FaithLife-Community/OuDedetai/wiki/System-Dependencies).
 
