@@ -18,9 +18,6 @@ import requests
 from ou_dedetai import constants, network, system, utils
 from ou_dedetai.app import App
 
-REPOSITORY = "FaithLife-Community/logos-desktop-integrations"
-PROJECT_URL = f"https://github.com/{REPOSITORY}"
-
 
 def is_kde_plasma(env: Optional[Mapping[str, str]] = None) -> bool:
     """True when running in a KDE Plasma session."""
@@ -76,7 +73,8 @@ def update_available(app: App) -> Optional[str]:
     if current is None or desktop() is None or network.is_offline():
         return None
     try:
-        latest = str(app.conf._network._repo_version(REPOSITORY, tag="latest").version).lstrip("v")
+        release = app.conf._network._repo_version(constants.DESKTOP_INTEGRATIONS_REPOSITORY, tag="latest")
+        latest = str(release.version).lstrip("v")
     except (requests.RequestException, OSError, ValueError, LookupError, RuntimeError) as e:
         logging.debug(f"Desktop integrations update check failed: {e}")
         return None
@@ -111,7 +109,8 @@ def offer(app: App) -> None:
         features = ("Logos in the Activities overview search, a shortcut to look up a copied Bible "
                     "reference, and reading-plan reminders")
     context = (
-        f"These add {features}. They're a separate FaithLife Community project: {PROJECT_URL}\n\n"
+        f"These add {features}. They're a separate FaithLife Community project: "
+        f"{constants.DESKTOP_INTEGRATIONS_LINK}\n\n"
         f"You can install them later with: {constants.BINARY_NAME} --install-desktop-integrations"
     )
     if app.approve(question, context):
@@ -135,7 +134,7 @@ def install(app: App) -> bool:
         return False
     try:
         # The release has no attached files: its source archive is the download.
-        release = network._get_release_data(REPOSITORY, tag="latest")
+        release = network._get_release_data(constants.DESKTOP_INTEGRATIONS_REPOSITORY, tag="latest")
         with tempfile.TemporaryDirectory(prefix="logos-desktop-integrations-") as tmp:
             archive = Path(tmp) / "release.tar.gz"
             network._net_get(release.download_url, target=archive, app=app)
@@ -152,7 +151,7 @@ def install(app: App) -> bool:
                 raise RuntimeError("its installer couldn't be started")
     except (requests.RequestException, OSError, LookupError, ValueError, RuntimeError) as e:
         logging.error(f"Installing desktop integrations failed: {e}")
-        app.info(f"Couldn't install the Logos desktop integrations: {e}\n\nSee {PROJECT_URL}")
+        app.info(f"Couldn't install the Logos desktop integrations: {e}\n\nSee {constants.DESKTOP_INTEGRATIONS_LINK}")
         return False
 
     output = ((result.stdout or "") + (result.stderr or "")).strip() if result else ""
