@@ -6,7 +6,7 @@ on:
         required: true
         type: string
       version:
-        description: "Version to build as, written into constants.py (test builds, e.g. 4.0.0-beta.17.dev42+3478d24)"
+        description: "Version to build as, written into constants.py (test builds, e.g. 4.0.0-beta.17.dev202612032215+3478d24)"
         required: false
         default: ""
         type: string
@@ -29,7 +29,7 @@ on:
         required: true
         type: string
       version:
-        description: "version to build as (optional, e.g. 4.0.0-beta.17.dev42+3478d24):"
+        description: "version to build as (optional, e.g. 4.0.0-beta.17.dev202612032215+3478d24):"
         required: false
         default: ""
         type: string
