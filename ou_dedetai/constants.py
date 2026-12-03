@@ -48,6 +48,8 @@ REPOSITORY_LINK = f"https://github.com/FaithLife-Community/{REPO_NAME}"
 WIKI_LINK = f"{REPOSITORY_LINK}/wiki"
 REPOSITORY_ISSUES_LINK = f"{REPOSITORY_LINK}/issues"
 REPOSITORY_NEW_ISSUE_LINK = f"{REPOSITORY_LINK}/issues/new"
+DESKTOP_INTEGRATIONS_REPOSITORY = "FaithLife-Community/logos-desktop-integrations"
+DESKTOP_INTEGRATIONS_LINK = f"https://github.com/{DESKTOP_INTEGRATIONS_REPOSITORY}"
 TELEGRAM_LINK = "https://t.me/linux_logos"
 MATRIX_LINK = "https://matrix.to/#/#logosbible:matrix.org"
 
