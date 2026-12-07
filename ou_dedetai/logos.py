@@ -29,6 +29,20 @@ class State(Enum):
     STOPPING = 4
 
 
+def set_opt_in_sql(val: bool) -> str:
+    """SQL that sets OptIn in Logos's UpdateManagerPreferences row and leaves the
+    row's other attributes as they are. Adds OptIn if the row has none.
+    """
+    want = '"true"' if val else '"false"'
+    return (
+        "UPDATE Preferences SET Data = CASE"
+        " WHEN Data LIKE '%OptIn=\"%'"
+        f" THEN replace(replace(Data, 'OptIn=\"true\"', 'OptIn={want}'), 'OptIn=\"false\"', 'OptIn={want}')"
+        f" ELSE replace(Data, '<data', '<data OptIn={want}')"
+        " END WHERE Type='UpdateManagerPreferences'"
+    )
+
+
 class LogosManager:
     def __init__(self, app: App):
         self.logos_state = State.STOPPED
@@ -275,9 +289,12 @@ class LogosManager:
     # For now enforce this all the time, ideally we wouldn't override the user's choice
     # But risks as they are, setting it to false is safer for now.
     # Feel free to revisit when there is less chances of it breaking an install
+    # Only OptIn is enforced: the row's other settings, such as MarkNewResourcesAsCloud
+    # ("Download New Books"), stay as the user set them.
     def set_auto_updates(self, val: bool):
         """Edits Logos' internal db entry corresponding to the option in:
         Program Settings -> Internet -> Automatically Download New Resources
+        (OptIn; labeled "Automatically Start Downloads" in some Logos versions)
         """
         if self.app.conf._logos_appdata_dir is None:
             return
@@ -286,13 +303,7 @@ class LogosManager:
         if not logos_user_id:
             return None
         db_path = logos_appdata_dir / "Documents" / logos_user_id / "LocalUserPreferences" / "PreferencesManager.db" 
-        sql = (
-            """UPDATE Preferences SET Data='<data """ +
-            ('OptIn="true"' if val else 'OptIn="false"') +
-            """ StartDownloadHour="0" StopDownloadHour="0" MarkNewResourcesAsCloud="true" />' """
-            """ WHERE Type='UpdateManagerPreferences'""" 
-        )
-        self.app.start_thread(database.watch_db, str(db_path), [sql])
+        self.app.start_thread(database.watch_db, str(db_path), [set_opt_in_sql(val)])
 
     def prevent_logos_updates(self):
         """Edits Logos' internal database to remove pending installers
