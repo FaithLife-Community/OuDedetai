@@ -21,11 +21,11 @@ from packaging.version import InvalidVersion, Version
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-from . import constants
-from . import network
-from . import system
-from . import wine
-from .database import LogosPaths
+from ou_dedetai import constants
+from ou_dedetai import network
+from ou_dedetai import system
+from ou_dedetai import wine
+from ou_dedetai.database import LogosPaths
 
 
 # FIXME: This function isn't used and should probably be removed.
@@ -284,7 +284,6 @@ def compare_logos_linux_installer_version(app: App) -> Optional[VersionCompariso
 
 # FIXME: This actually compares any wine binary with recommended version. Maybe
 # the function should be renamed to 'check_recommended_wine_version'?
-WINE_BUILD_SUFFIXES = (".appimage", ".tar.xz", ".tar.gz", ".tgz")
 
 
 def is_newer_version(candidate: str, current: Optional[str], strict: bool = False) -> bool:
@@ -304,7 +303,7 @@ def is_newer_version(candidate: str, current: Optional[str], strict: bool = Fals
 
 def wine_build_name(file_name: str) -> str:
     """The build's name without the AppImage/tarball extension, so both forms compare equal."""
-    for suffix in WINE_BUILD_SUFFIXES:
+    for suffix in constants.WINE_BUILD_SUFFIXES:
         if file_name.lower().endswith(suffix):
             return file_name[:-len(suffix)]
     return file_name
@@ -378,7 +377,6 @@ def get_lli_release_version(lli_binary):
     # Ensure user-executable by adding 0o001.
     st = lli_binary.stat()
     os.chmod(lli_binary, mode=st.st_mode | stat.S_IXUSR)
-    # Get version number.
     cmd = [lli_binary, '--version']
     vstr = subprocess.check_output(cmd, text=True)
     # A version such as 4.0.0, 4.0.0-beta.16 or 4.0.0-beta.17.dev7: three numbers, then an
@@ -702,7 +700,7 @@ def parse_bool(string: str) -> bool:
 
 
 def get_logos_paths(ephemeral_config):
-    from .config import PersistentConfiguration, get_wine_prefix_path, get_wine_user, \
+    from ou_dedetai.config import PersistentConfiguration, get_wine_prefix_path, get_wine_user, \
         get_logos_appdata_dir, get_logos_user_id
     persistent_config = PersistentConfiguration.load_from_path(ephemeral_config.config_path)
     if persistent_config.install_dir is None:

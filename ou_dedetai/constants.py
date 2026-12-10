@@ -48,6 +48,8 @@ REPOSITORY_LINK = f"https://github.com/FaithLife-Community/{REPO_NAME}"
 WIKI_LINK = f"{REPOSITORY_LINK}/wiki"
 REPOSITORY_ISSUES_LINK = f"{REPOSITORY_LINK}/issues"
 REPOSITORY_NEW_ISSUE_LINK = f"{REPOSITORY_LINK}/issues/new"
+DESKTOP_INTEGRATIONS_REPOSITORY = "FaithLife-Community/logos-desktop-integrations"
+DESKTOP_INTEGRATIONS_LINK = f"https://github.com/{DESKTOP_INTEGRATIONS_REPOSITORY}"
 TELEGRAM_LINK = "https://t.me/linux_logos"
 MATRIX_LINK = "https://matrix.to/#/#logosbible:matrix.org"
 
@@ -87,9 +89,10 @@ LEGACY_CONFIG_FILES = [
     os.path.expanduser("~/.config/Logos_on_Linux/Logos_on_Linux.conf")
 ]
 LLI_AUTHOR = "Ferion11, John Goodman, T. H. Wright, N. Marti, N. Shaaban"
-# The next branch: its builds are development versions of the release after beta 16. Published
-# test builds (prereleases) are 4.0.0-beta.17.devN: newer than beta 16, older than beta 17.
-LLI_CURRENT_VERSION = "4.0.0-beta.17.dev9"
+# The next release. Published test builds have their version written in by the build
+# workflow (build-branch.yml's version input), e.g. 4.0.0-beta.17.dev202612032215+3478d24:
+# the date and time order them, the commit says what was built.
+LLI_CURRENT_VERSION = "4.0.0-beta.17"
 # This SHOULD match the version of winetricks we ship in the latest appimage
 WINETRICKS_VERSION = '20250102'
 DEFAULT_LOG_LEVEL = logging.WARNING
@@ -99,12 +102,6 @@ LOGOS_WHITE = '#FCFCFC'
 PID_FILE = f'/tmp/{BINARY_NAME}.pid'
 
 WINE_BETA_SIGIL = "Experimental (AKA Beta)"
-# System packages during install: off while we test whether the bundled Wine tarball
-# needs any (it ran fine on Bazzite without them). OUDEDETAI_INSTALL_DEPS=1 brings the
-# old behaviour back; "Install dependencies" in Troubleshooting / --install-dependencies
-# still installs them on request.
-INSTALL_SYSTEM_PACKAGES = os.getenv("OUDEDETAI_INSTALL_DEPS") == "1"
-
 WINE_RECOMMENDED_SIGIL = "Recommended"
 WINE_RECOMMENDED_APPIMAGE_SIGIL= "Recommended Appimage"
 WINE_RECOMMENDED_TARBALL_SIGIL= "Recommended Bundled"
@@ -148,3 +145,16 @@ URL_SCHEMES = ("x-scheme-handler/logos4", "x-scheme-handler/libronixdls")
 AKOUSOUSIN_TARBALL = "Akousousin-Linux-x86_64.tar.gz"
 # The wl-paste Akousousin bundles (the integrations use it when the system has none).
 AKOUSOUSIN_WL_PASTE = Path.home() / ".local/lib/akousousin/resources/helpers/wl-paste/bin/wl-paste"
+
+# Wine asks to download Wine Mono and Wine Gecko whenever it creates or updates a
+# prefix; Logos needs neither. Leave the two DLLs out only while wineboot runs: Wine's
+# loader still needs mscoree.dll for Logos's .NET assemblies ("IL-only binary
+# System.Runtime.dll cannot be loaded" without it), so never in normal runs.
+NO_MONO_GECKO = "mscoree=;mshtml="
+# Leaves Wine's X11 and Wayland drivers out (Wine then uses its null driver), so a headless
+# wineboot can't show a window: without DISPLAY/WAYLAND_DISPLAY the Wayland driver still
+# finds the default "wayland-0" socket.
+NO_DISPLAY_DRIVERS = "winex11.drv=;winewayland.drv="
+
+# File endings of a Wine build Ou Dedetai can use.
+WINE_BUILD_SUFFIXES = (".appimage", ".tar.xz", ".tar.gz", ".tgz")

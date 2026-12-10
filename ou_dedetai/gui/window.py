@@ -30,25 +30,25 @@ from PySide6.QtWidgets import (
 
 from ou_dedetai.config import EphemeralConfiguration
 
-from .. import constants, installer, network
-from ..logos import State
-from . import style, widgets
-from .app import GuiApp, Root
-from .blocks import FULL, HOME, SETTINGS, SIMPLE, TROUBLE, button, label, product_name, scrolled
-from .close_dialog import CloseLogosDialog
-from .install_guide import InstallGuide
-from .mixins.akousousin import AkousousinMixin
-from .mixins.home import HomePageMixin
-from .mixins.install import InstallMixin
-from .mixins.integrations import IntegrationsMixin
-from .mixins.logos import LogosMixin
-from .mixins.settings import SettingsMixin
-from .mixins.simple import SimpleViewMixin
-from .mixins.troubleshoot import TroubleshootMixin
-from .mixins.updates import UpdatesMixin
-from .mixins.wine_builds import WineBuildsMixin
-from .style import tr
-from .tray import TrayController
+from ou_dedetai import constants, installer, network
+from ou_dedetai.logos import State
+from ou_dedetai.gui import style, widgets
+from ou_dedetai.gui.app import GuiApp, Root
+from ou_dedetai.gui.blocks import FULL, HOME, SETTINGS, SIMPLE, TROUBLE, button, label, product_name, scrolled
+from ou_dedetai.gui.close_dialog import CloseLogosDialog
+from ou_dedetai.gui.install_guide import InstallGuide
+from ou_dedetai.gui.mixins.akousousin import AkousousinMixin
+from ou_dedetai.gui.mixins.home import HomePageMixin
+from ou_dedetai.gui.mixins.install import InstallMixin
+from ou_dedetai.gui.mixins.integrations import IntegrationsMixin
+from ou_dedetai.gui.mixins.logos import LogosMixin
+from ou_dedetai.gui.mixins.settings import SettingsMixin
+from ou_dedetai.gui.mixins.simple import SimpleViewMixin
+from ou_dedetai.gui.mixins.troubleshoot import TroubleshootMixin
+from ou_dedetai.gui.mixins.updates import UpdatesMixin
+from ou_dedetai.gui.mixins.wine_builds import WineBuildsMixin
+from ou_dedetai.gui.style import tr
+from ou_dedetai.gui.tray import TrayController
 
 
 class Signals(QObject):
@@ -78,6 +78,9 @@ class MainWindow(
 
     def __init__(self, root: Root, ephemeral_config: EphemeralConfiguration, show: bool = True):
         self.status_gui = widgets.StatusGui()
+        # Before GuiApp.__init__: it starts background tasks, and start_thread's wrapper
+        # reports through these when a task ends, which can be before we get further.
+        self.signals = Signals()
         super().__init__(root, self.status_gui, ephemeral_config)
         self.root.setWindowTitle(constants.APP_NAME)
         self.root.setWindowIcon(style.app_icon())
@@ -92,7 +95,6 @@ class MainWindow(
         self._last_state: Optional[State] = None
         self._polling = False
         self._poller = ThreadPoolExecutor(max_workers=1, thread_name_prefix="logos-monitor")
-        self.signals = Signals()
 
         central = QWidget()
         central.setObjectName("od-root")

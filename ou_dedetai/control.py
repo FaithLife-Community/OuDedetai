@@ -293,7 +293,7 @@ def get_support(app: App) -> str:
             zip.write(app.conf._faithlife_crash_log)
 
         try:
-            from . import wine_settings
+            from ou_dedetai import wine_settings
             zip.writestr("wine-settings.txt", wine_settings.format_report(
                 wine_settings.report_for_app(app), wine_settings.renderer_summary(app)
             ))

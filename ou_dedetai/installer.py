@@ -8,15 +8,15 @@ from typing import Optional
 
 from ou_dedetai.app import App, UserExitedFromAsk
 
-from . import constants
-from . import desktop_integrations
-from . import network
-from . import system
-from . import utils
-from . import wine
+from ou_dedetai import constants
+from ou_dedetai import desktop_integrations
+from ou_dedetai import network
+from ou_dedetai import system
+from ou_dedetai import utils
+from ou_dedetai import wine
 
 from ou_dedetai.system import OpenGLIncompatible
-from .wine import setup_wine
+from ou_dedetai.wine import setup_wine
 
 
 # This step doesn't do anything per-say, but "collects" all the choices in one step
@@ -70,15 +70,10 @@ def ensure_sys_deps(app: App):
     ensure_install_dirs(app=app)
     app.installer_step += 1
     app.status("Ensuring system dependencies are met…")
-
-    if not constants.INSTALL_SYSTEM_PACKAGES:
-        # FIXME: remove the package lists once testing confirms they aren't needed.
-        logging.info("System packages not installed (set OUDEDETAI_INSTALL_DEPS=1 to install them).")
-    elif not app.conf.skip_install_system_dependencies:
-        utils.install_dependencies(app)
-        logging.debug("> Done.")
-    else:
-        logging.debug("> Skipped.")
+    # Installing needs no system packages: the Wine build brings what it needs. The old
+    # lists were mostly for winetricks, whose tools are offered when winetricks is opened.
+    # "Install dependencies" (Troubleshooting) / --install-dependencies still installs them.
+    logging.info("No system packages are installed during install.")
 
 
 def check_for_known_bugs(app: App):
@@ -541,13 +536,20 @@ def offer_to_replace_installed(app: App) -> bool:
         return False
     if not utils.is_newer_version(constants.LLI_CURRENT_VERSION, installed, strict=True):
         return False
+    test_build = app.conf._is_test_build()
     if not app.approve(
         f"Use this {constants.APP_NAME} ({constants.LLI_CURRENT_VERSION}) from now on?",
         f"It replaces the installed {constants.APP_NAME} ({installed}) in {app.conf.install_dir}, "
         "so the app menu, the Logos shortcuts and updates all use it. "
-        "There's no going back to the older version.",
+        + ("Updates will then come from test builds (Prereleases), until you choose Releases "
+           "in Settings. " if test_build else "")
+        + "There's no going back to the older version.",
     ):
         return False
+    if test_build:
+        # Choosing a downloaded test build is choosing Prereleases, even where an older
+        # version saved "stable" in the config without the user choosing it.
+        app.conf.update_channel = "dev"
     temporary = launcher.with_name(f"{constants.BINARY_NAME}.new")
     shutil.copy(running, temporary)
     temporary.chmod(0o755)

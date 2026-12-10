@@ -1,4 +1,3 @@
-"""Ou Dedetai in the system tray while Logos runs from its shortcut."""
 from __future__ import annotations
 
 import logging
@@ -7,14 +6,14 @@ from typing import TYPE_CHECKING, Optional
 from PySide6.QtCore import QObject, QTimer
 from PySide6.QtWidgets import QApplication, QMenu, QMessageBox, QSystemTrayIcon
 
-from .. import constants
-from ..logos import State
-from . import style
-from .blocks import FULL, HOME, SIMPLE, TROUBLE
-from .style import tr
+from ou_dedetai import constants
+from ou_dedetai.logos import State
+from ou_dedetai.gui import style
+from ou_dedetai.gui.blocks import FULL, HOME, SIMPLE, TROUBLE
+from ou_dedetai.gui.style import tr
 
 if TYPE_CHECKING:
-    from .window import MainWindow
+    from ou_dedetai.gui.window import MainWindow
 
 
 class TrayController(QObject):

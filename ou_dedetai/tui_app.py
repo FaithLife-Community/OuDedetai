@@ -19,14 +19,14 @@ from textual.widgets.option_list import Option
 from ou_dedetai.app import App, UserExitedFromAsk
 from ou_dedetai.config import EphemeralConfiguration
 
-from . import control, msg
-from . import constants
-from . import desktop_integrations
-from . import installer
-from . import logos
-from . import system
-from . import utils
-from . import wine
+from ou_dedetai import control, msg
+from ou_dedetai import constants
+from ou_dedetai import desktop_integrations
+from ou_dedetai import installer
+from ou_dedetai import logos
+from ou_dedetai import system
+from ou_dedetai import utils
+from ou_dedetai import wine
 
 
 class StatusLog(Log):

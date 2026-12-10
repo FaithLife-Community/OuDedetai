@@ -17,13 +17,13 @@ if TYPE_CHECKING:
     from PySide6.QtCore import QTimer
     from PySide6.QtWidgets import QMenu, QPushButton, QToolButton, QWidget
 
-    from ...logos import State
-    from ..app import GuiApp
-    from ..close_dialog import CloseLogosDialog
-    from ..install_guide import InstallGuide
-    from ..tray import TrayController
-    from ..widgets import StatusGui
-    from ..window import Signals
+    from ou_dedetai.logos import State
+    from ou_dedetai.gui.app import GuiApp
+    from ou_dedetai.gui.close_dialog import CloseLogosDialog
+    from ou_dedetai.gui.install_guide import InstallGuide
+    from ou_dedetai.gui.tray import TrayController
+    from ou_dedetai.gui.widgets import StatusGui
+    from ou_dedetai.gui.window import Signals
 
     class WindowBase(GuiApp):
         signals: Signals

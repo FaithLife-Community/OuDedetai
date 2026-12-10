@@ -8,7 +8,8 @@ dependencies = [
 #    "certifi",
 #    "charset-normalizer",
     "distro",
-    "PySide6",
+    # A minimum, so the x86_64 (Ubuntu 22.04) and ARM (Ubuntu 24.04) builds stay on the same Qt.
+    "PySide6>=6.12",
 #    "idna",
     "packaging",
     "psutil",
