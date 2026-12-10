@@ -1,6 +1,7 @@
 """The Qt window: builds in both states, the Run menu, the install guide, Spanish."""
 import json
 import os
+import time
 import shutil
 import tempfile
 import unittest
@@ -12,7 +13,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6 import QtCore, QtWidgets  # noqa: E402
 
 from ou_dedetai import desktop_integrations, installer, network, utils  # noqa: E402
-from ou_dedetai.gui import install_guide, window as gui_window  # noqa: E402
+from ou_dedetai.gui import install_guide, instance as gui_instance, window as gui_window  # noqa: E402
 from ou_dedetai.gui.tray import TrayController  # noqa: E402
 from ou_dedetai.gui.blocks import INSTALLING, SETTINGS, SIMPLE  # noqa: E402
 from ou_dedetai.gui.mixins import logos as logos_mixin  # noqa: E402
@@ -326,8 +327,16 @@ class TestShortcut(GuiTestCase):
     """Starting Logos from its shortcut (run_with_tray)."""
     installed = True
 
-    def _start_from_shortcut(self, tray_available):
-        """run_with_tray as the Logos shortcut calls it: (window shown, quits on close, tray made)."""
+    def setUp(self):
+        super().setUp()
+        # No other Ou Dedetai here, and none of the tests' own listeners kept between tests.
+        mock.patch.object(gui_instance, "hand_over", return_value=False).start()
+        mock.patch.object(gui_instance, "InstanceListener").start()
+        self.addCleanup(mock.patch.stopall)
+
+    def _start_from_shortcut(self, tray_available, logos_state=State.STOPPED):
+        """run_with_tray as the Logos shortcut calls it:
+        (window shown, quits on close, tray made, Logos started)."""
         made = []
         init = gui_window.MainWindow.__init__
 
@@ -335,25 +344,104 @@ class TestShortcut(GuiTestCase):
             init(window, *args, **kwargs)
             window.monitor_timer.stop()
             made.append(window)
+
+        def monitor(manager):
+            manager.logos_state = logos_state
         with mock.patch.object(gui_window, "tray_available", return_value=tray_available), \
                 mock.patch.object(gui_window, "TrayController") as tray, \
                 mock.patch.object(gui_window.MainWindow, "__init__", keep), \
-                mock.patch.object(gui_window.MainWindow, "start_thread"), \
+                mock.patch.object(gui_window.MainWindow, "start_thread") as start_thread, \
                 mock.patch("ou_dedetai.logos.LogosManager.hand_off_link", return_value=False), \
+                mock.patch("ou_dedetai.logos.LogosManager.monitor", monitor), \
                 mock.patch.object(QtWidgets.QApplication, "exec", return_value=0):
             gui_window.run_with_tray(self.window.conf._overrides)
         shown = made[0].root.isVisible()
+        started = any(c.args and c.args[0] == made[0].logos.start for c in start_thread.call_args_list)
         made[0].signals.blockSignals(True)
         made[0].root.close()
         quits = self.qt.quitOnLastWindowClosed()
         self.qt.setQuitOnLastWindowClosed(True)
-        return shown, quits, tray.called
+        return shown, quits, tray.called, started
 
     def test_shortcut_without_a_tray_opens_the_window(self):
-        self.assertEqual(self._start_from_shortcut(False), (True, True, False))
+        self.assertEqual(self._start_from_shortcut(False), (True, True, False, True))
 
     def test_shortcut_with_a_tray_starts_in_the_tray(self):
-        self.assertEqual(self._start_from_shortcut(True), (False, False, True))
+        self.assertEqual(self._start_from_shortcut(True), (False, False, True, True))
+
+    def test_shortcut_leaves_a_running_logos_alone(self):
+        # Starting it again would begin with wineserver -k and stop it.
+        self.assertEqual(self._start_from_shortcut(True, State.RUNNING), (False, False, True, False))
+
+    def test_shortcut_hands_over_to_a_running_ou_dedetai(self):
+        gui_instance.hand_over.return_value = True
+        with mock.patch.object(gui_window, "MainWindow") as window:
+            self.assertEqual(gui_window.run_with_tray(self.window.conf._overrides), 0)
+        gui_instance.hand_over.assert_called_once_with(gui_instance.RUN)
+        window.assert_not_called()
+
+    def test_window_hands_over_to_a_running_ou_dedetai(self):
+        gui_instance.hand_over.return_value = True
+        with mock.patch.object(gui_window, "MainWindow") as window:
+            self.assertEqual(gui_window.start(self.window.conf._overrides), 0)
+        gui_instance.hand_over.assert_called_once_with(gui_instance.SHOW)
+        window.assert_not_called()
+
+
+class TestSingleInstance(GuiTestCase):
+    """A later start's request reaching the running window (gui/instance.py)."""
+
+    def setUp(self):
+        super().setUp()
+        # Our own address: never a real Ou Dedetai the developer has open.
+        mock.patch.object(gui_instance, "ADDRESS", f"\0oudedetai-test-{os.getpid()}-{id(self)}").start()
+        self.addCleanup(mock.patch.stopall)
+        self.w = mock.Mock()
+        self.w.root = QtWidgets.QWidget()
+        self.w.logos.logos_state = State.STOPPED
+        self.listener = gui_instance.InstanceListener(self.w)
+        self.addCleanup(lambda: self.listener._server and self.listener._server.close())
+
+    def _send(self, request):
+        self.assertTrue(gui_instance.hand_over(request))
+        deadline = time.monotonic() + 5
+        handled = mock.Mock(wraps=self.listener.handle)
+        with mock.patch.object(self.listener, "handle", handled):
+            while not handled.called and time.monotonic() < deadline:
+                self.qt.processEvents()
+        handled.assert_called_once_with(request)
+
+    def test_nothing_running_to_hand_over_to(self):
+        self.listener._server.close()
+        self.listener._server = None
+        self.assertFalse(gui_instance.hand_over(gui_instance.SHOW))
+
+    def test_open_again_flashes_a_visible_window(self):
+        self.w.root.show()
+        with mock.patch.object(QtWidgets.QApplication, "alert") as alert:
+            self._send(gui_instance.SHOW)
+        alert.assert_called_once_with(self.w.root)
+        self.w.root.close()
+
+    def test_open_again_shows_a_window_in_the_tray(self):
+        with mock.patch.object(QtWidgets.QApplication, "alert") as alert:
+            self._send(gui_instance.SHOW)
+        alert.assert_not_called()
+        self.assertTrue(self.w.root.isVisible())
+        self.w.root.close()
+
+    def test_shortcut_starts_logos(self):
+        self._send(gui_instance.RUN)
+        self.w.run_logos.assert_called_once()
+
+    def test_shortcut_leaves_a_running_logos_alone(self):
+        self.w.logos.logos_state = State.RUNNING
+        self._send(gui_instance.RUN)
+        self.w.run_logos.assert_not_called()
+
+    def test_shortcut_link_is_opened(self):
+        self._send(f"{gui_instance.LINK} logosref:Bible.Jn3.16")
+        self.w.open_link.assert_called_once_with("logosref:Bible.Jn3.16")
 
 
 class TestInstalledMenus(GuiTestCase):
