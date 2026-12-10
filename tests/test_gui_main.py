@@ -1,6 +1,7 @@
 """The Qt window: builds in both states, the Run menu, the install guide, Spanish."""
 import json
 import os
+import time
 import shutil
 import tempfile
 import unittest
@@ -370,6 +371,33 @@ class TestOpenInLogos(GuiTestCase):
         thread.join(5)
         self.send.assert_called_once_with("logosref:Bible.Jn1.1")
         self.start.assert_not_called()
+
+    def test_two_quick_opens_start_logos_once(self):
+        self.logos.logos_state = State.STOPPED
+
+        def slow_start():  # as logos.start(): a moment's work, then STARTING
+            time.sleep(0.2)
+            self.logos.logos_state = State.STARTING
+        self.start.side_effect = slow_start
+        with mock.patch.object(logos_mixin.desktop_integrations, "open_layout", return_value=True):
+            first = self._run(lambda: self.window.open_link("logosref:Bible.Jn1.1"))
+            second = self._run(lambda: self.window.open_layout("Study"))
+            first.join(5)
+            self._checked(State.RUNNING)
+            second.join(5)
+        self.start.assert_called_once()
+        self.window.conf._overrides.logos_link = None
+
+    def test_link_when_logos_fails_to_start(self):
+        self.logos.logos_state = State.STARTING
+        thread = self._run(lambda: self.window.open_link("logosref:Bible.Jn1.1"))
+        thread.join(0.3)
+        self._checked(State.STOPPED)
+        thread.join(5)
+        self.send.assert_not_called()
+        self.start.assert_not_called()
+        self.qt.processEvents()
+        self.failed.assert_called_once_with("Logos didn't start, so the link couldn't be opened.")
 
     def test_the_windows_check_on_logos_wakes_a_wait(self):
         self.logos.logos_state = State.STARTING
