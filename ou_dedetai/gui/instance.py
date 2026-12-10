@@ -1,9 +1,3 @@
-"""One Ou Dedetai window per user: a later start hands its request to the running one.
-
-The window and the Logos shortcut both start a full Ou Dedetai. Without this, a second
-start made a second window and tray icon, and from the shortcut it restarted Logos:
-logos.start() begins with wineserver -k, which stops the Logos that's running.
-"""
 import logging
 import os
 import socket
@@ -29,7 +23,6 @@ LINK = "link"  # the Logos shortcut with a link: "link <url>"
 
 
 def hand_over(request: str) -> bool:
-    """Pass `request` to an Ou Dedetai window that's already running. False if none is."""
     try:
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as sock:
             sock.settimeout(2)
@@ -42,8 +35,6 @@ def hand_over(request: str) -> bool:
 
 
 class InstanceListener(QObject):
-    """Takes requests from later starts, on the GUI thread (a socket notifier, no polling)."""
-
     def __init__(self, window: "MainWindow"):
         super().__init__(window.root)
         self.window = window
@@ -87,8 +78,6 @@ class InstanceListener(QObject):
                 return  # Logos is already up: starting it again would stop it
             window.run_logos()
         elif window.root.isVisible():
-            # Asked for in review: draw attention to the window (the taskbar entry
-            # flashes) rather than raise it over what the user is doing.
             QApplication.alert(window.root)
         else:
             window.root.show()  # it was in the tray
