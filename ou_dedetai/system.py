@@ -257,11 +257,20 @@ def popen_command(command, retries=1, delay=0, **kwargs) -> Optional[subprocess.
 
 
 def get_pids(query) -> list[psutil.Process]:
-    results = []
-    for process in psutil.process_iter(['pid', 'name', 'cmdline']):
+    return get_pids_for([query])[query]
+
+
+def get_pids_for(queries: list[str]) -> dict[str, list[psutil.Process]]:
+    """The processes whose command line has each query as an argument, in one pass over
+    the process list: reading every process's command line is the expensive part."""
+    results: dict[str, list[psutil.Process]] = {query: [] for query in queries}
+    for process in psutil.process_iter(['cmdline']):
         try:
-            if process.info['cmdline'] is not None and query in process.info['cmdline']:
-                results.append(process)
+            cmdline = process.info['cmdline']
+            if cmdline:
+                for query in queries:
+                    if query in cmdline:
+                        results[query].append(process)
         except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
             pass
     return results
