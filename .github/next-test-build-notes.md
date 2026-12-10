@@ -13,6 +13,13 @@ etc
 See https://github.com/FaithLife-Community/wine-appimages/releases?q=rc6&expanded=true
 
 
+### New since dev9
+- **Fixes from the review of #568**, among them an error some people saw in the log on first launch (the window still opened).
+- **Installing never installs system packages.** The Wine build brings what it needs. Troubleshooting → Install dependencies still installs the older list if you want it, and opening winetricks offers the tools it uses. The "Install system packages" box is gone.
+- `OUDEDETAI_NO_TRAY` and `OUDEDETAI_INSTALL_DEPS` are gone: `DIALOG=cli` runs Logos from its shortcut without the tray.
+- **Test builds are numbered by date and time** (e.g. `4.0.0-beta.17.dev202612101400`), so a newer one always sorts after an older one. You stay on Prereleases until you switch.
+- Ou Dedetai now exits when you choose Quit anyway while Logos is running (#596), and the window no longer re-reads Wine's registry on every refresh (#597).
+
 ### New in dev9
 - **When you run Logos from the window, Ou Dedetai goes into the tray once Logos is running**, as it already did when Logos starts from its shortcut. Click the tray icon to open it again. On desktops with no tray icon, the window stays open.
 

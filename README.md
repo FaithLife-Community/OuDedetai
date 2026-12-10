@@ -48,6 +48,21 @@ Logos**. Ou Dedetai adds Logos and itself to your app menu.
 The [user guide](docs/user-guide.md) walks through every screen, with pictures, and lists the
 command-line options.
 
+### If the window doesn't open
+
+Most desktops already have the Qt libraries the window needs. If it doesn't open, install
+these (Debian and Ubuntu names; see the
+[System Dependencies wiki page](https://github.com/FaithLife-Community/OuDedetai/wiki/System-Dependencies)
+for other distros):
+
+```bash
+sudo apt install libegl1 libgl1 libopengl0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+  libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0
+```
+
+The x86_64 build runs on glibc 2.35 or newer (e.g. Ubuntu 22.04); the ARM build
+(`oudedetai-arm`) needs glibc 2.39 or newer (e.g. Ubuntu 24.04, Debian 13).
+
 ## Getting help
 
 Use Troubleshooting → **Save a support report…** in Ou Dedetai and attach the file when you

@@ -4,6 +4,82 @@
   <context>
     <name>OuDedetai</name>
     <message>
+      <source>Question</source>
+      <translation>Pergunta</translation>
+    </message>
+    <message>
+      <source>Information</source>
+      <translation>Informação</translation>
+    </message>
+    <message>
+      <source>Licence agreement</source>
+      <translation>Contrato de licença</translation>
+    </message>
+    <message>
+      <source>I agree</source>
+      <translation>Eu concordo</translation>
+    </message>
+    <message>
+      <source>{product} licence agreement</source>
+      <translation>Contrato de licença do {product}</translation>
+    </message>
+    <message>
+      <source>Please read {product}'s licence agreement. Installing needs you to accept it.</source>
+      <translation>Leia o contrato de licença do {product}. Para instalar, você precisa aceitá-lo.</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Erro</translation>
+    </message>
+    <message>
+      <source>Wine default</source>
+      <translation>Padrão do Wine</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Desconhecido</translation>
+    </message>
+    <message>
+      <source>Closing Logos</source>
+      <translation>Fechando o Logos</translation>
+    </message>
+    <message>
+      <source>Asking Logos to close…</source>
+      <translation>Pedindo ao Logos para fechar…</translation>
+    </message>
+    <message>
+      <source>Force Logos to close…</source>
+      <translation>Forçar o fechamento do Logos…</translation>
+    </message>
+    <message>
+      <source>Stop waiting</source>
+      <translation>Parar de esperar</translation>
+    </message>
+    <message>
+      <source>Force Logos to close?</source>
+      <translation>Forçar o fechamento do Logos?</translation>
+    </message>
+    <message>
+      <source>Forcing Logos to close stops it at once. Changes that haven't synced to your Faithlife account yet, or unsaved work, may be lost.</source>
+      <translation>Forçar o fechamento para o Logos imediatamente. Alterações ainda não sincronizadas com sua conta Faithlife, ou trabalho não salvo, podem ser perdidos.</translation>
+    </message>
+    <message>
+      <source>Logos appears to be syncing or saving. Waiting for it to finish…</source>
+      <translation>O Logos parece estar sincronizando ou salvando. Aguardando terminar…</translation>
+    </message>
+    <message>
+      <source>Logos hasn't closed. It may be asking you something: check its window.
+
+If its window has already gone, Logos is stuck shutting down and forcing it to close is safe.</source>
+      <translation>O Logos não fechou. Ele pode estar perguntando algo: verifique a janela dele.
+
+Se a janela já sumiu, o Logos travou ao fechar e é seguro forçar o fechamento.</translation>
+    </message>
+    <message>
+      <source>Waiting for Logos to close…</source>
+      <translation>Aguardando o Logos fechar…</translation>
+    </message>
+    <message>
       <source>Preparing</source>
       <translation>Preparando</translation>
     </message>
@@ -84,36 +160,56 @@
       <translation>Você pode usar o computador enquanto isso.</translation>
     </message>
     <message>
-      <source>Something went wrong</source>
-      <translation>Algo deu errado</translation>
+      <source>What's happening</source>
+      <translation>O que está acontecendo</translation>
     </message>
     <message>
-      <source>Install</source>
-      <translation>Instalar</translation>
+      <source>Installing {product}</source>
+      <translation>Instalando {product}</translation>
     </message>
     <message>
-      <source>Choose options…</source>
-      <translation>Escolher opções…</translation>
+      <source>Done</source>
+      <translation>Concluído</translation>
+    </message>
+    <message>
+      <source>In progress</source>
+      <translation>Em andamento</translation>
+    </message>
+    <message>
+      <source>Not started</source>
+      <translation>Não iniciado</translation>
     </message>
     <message>
       <source>Update</source>
       <translation>Atualizar</translation>
     </message>
     <message>
+      <source>Akousousin</source>
+      <translation>Akousousin</translation>
+    </message>
+    <message>
+      <source>Read Aloud voices and dictation</source>
+      <translation>Vozes de leitura em voz alta e ditado</translation>
+    </message>
+    <message>
+      <source>Akousousin is up to date</source>
+      <translation>O Akousousin está atualizado</translation>
+    </message>
+    <message>
+      <source>Install</source>
+      <translation>Instalar</translation>
+    </message>
+    <message>
+      <source>Up to date</source>
+      <translation>Atualizado</translation>
+    </message>
+    <message>
+      <source>Update Akousousin to {version}</source>
+      <translation>Atualizar o Akousousin para {version}</translation>
+    </message>
+    <message>
       <source>Stop</source>
       <translation>Parar</translation>
-    </message>
-    <message>
-      <source>The arrow next to Run opens your Bible, today's reading or a saved layout. While Logos runs, Ou Dedetai sits in the system tray.</source>
-      <translation>A seta ao lado de Executar abre sua Bíblia, a leitura de hoje ou um layout salvo. Enquanto o Logos está em execução, o Ou Dedetai fica na bandeja do sistema.</translation>
-    </message>
-    <message>
-      <source>Run Logos</source>
-      <translation>Executar o Logos</translation>
-    </message>
-    <message>
-      <source>The arrow offers more ways to start Logos</source>
-      <translation>A seta oferece mais formas de iniciar o Logos</translation>
     </message>
     <message>
       <source>Logos updates</source>
@@ -142,166 +238,6 @@
     <message>
       <source>Checks for updates when opened</source>
       <translation>Procura atualizações ao abrir</translation>
-    </message>
-    <message>
-      <source>Work offline</source>
-      <translation>Trabalhar off-line</translation>
-    </message>
-    <message>
-      <source>Releases</source>
-      <translation>Versões estáveis</translation>
-    </message>
-    <message>
-      <source>Prereleases: help test the next version of Ou Dedetai and Wine</source>
-      <translation>Pré-lançamentos: ajude a testar a próxima versão do Ou Dedetai e do Wine</translation>
-    </message>
-    <message>
-      <source>Open the full view when Ou Dedetai starts (reading plan, layouts, status)</source>
-      <translation>Abrir a visão completa quando o Ou Dedetai iniciar (plano de leitura, layouts, status)</translation>
-    </message>
-    <message>
-      <source>Show developer and testing options</source>
-      <translation>Mostrar opções de desenvolvimento e teste</translation>
-    </message>
-    <message>
-      <source>Prerelease (newest oinos build)</source>
-      <translation>Pré-lançamento (build oinos mais recente)</translation>
-    </message>
-    <message>
-      <source>Stable (newest full release)</source>
-      <translation>Estável (versão completa mais recente)</translation>
-    </message>
-    <message>
-      <source>Getting help</source>
-      <translation>Obter ajuda</translation>
-    </message>
-    <message>
-      <source>Reinstall desktop integrations</source>
-      <translation>Reinstalar as integrações com a área de trabalho</translation>
-    </message>
-    <message>
-      <source>Repair</source>
-      <translation>Reparar</translation>
-    </message>
-    <message>
-      <source>Your data</source>
-      <translation>Seus dados</translation>
-    </message>
-    <message>
-      <source>More</source>
-      <translation>Mais</translation>
-    </message>
-    <message>
-      <source>Bible (your preferred Bible)</source>
-      <translation>Bíblia (sua Bíblia preferida)</translation>
-    </message>
-    <message>
-      <source>Saved layouts</source>
-      <translation>Layouts salvos</translation>
-    </message>
-    <message>
-      <source>Not installed yet</source>
-      <translation>Ainda não instalado</translation>
-    </message>
-    <message>
-      <source>Choose a Wine build…</source>
-      <translation>Escolher um build do Wine…</translation>
-    </message>
-    <message>
-      <source>Choose a Wine build</source>
-      <translation>Escolher um build do Wine</translation>
-    </message>
-    <message>
-      <source>Wine runner (*.AppImage *.tar.xz *.tar.gz *.tgz);;All files (*)</source>
-      <translation>Executor do Wine (*.AppImage *.tar.xz *.tar.gz *.tgz);;Todos os arquivos (*)</translation>
-    </message>
-    <message>
-      <source>Run a Windows program</source>
-      <translation>Executar um programa do Windows</translation>
-    </message>
-    <message>
-      <source>Windows programs (*.exe *.msi);;All files (*)</source>
-      <translation>Programas do Windows (*.exe *.msi);;Todos os arquivos (*)</translation>
-    </message>
-    <message>
-      <source>Closing Logos</source>
-      <translation>Fechando o Logos</translation>
-    </message>
-    <message>
-      <source>Asking Logos to close…</source>
-      <translation>Pedindo ao Logos para fechar…</translation>
-    </message>
-    <message>
-      <source>Force Logos to close…</source>
-      <translation>Forçar o fechamento do Logos…</translation>
-    </message>
-    <message>
-      <source>Stop waiting</source>
-      <translation>Parar de esperar</translation>
-    </message>
-    <message>
-      <source>Force Logos to close?</source>
-      <translation>Forçar o fechamento do Logos?</translation>
-    </message>
-    <message>
-      <source>Forcing Logos to close stops it at once. Changes that haven't synced to your Faithlife account yet, or unsaved work, may be lost.</source>
-      <translation>Forçar o fechamento para o Logos imediatamente. Alterações ainda não sincronizadas com sua conta Faithlife, ou trabalho não salvo, podem ser perdidos.</translation>
-    </message>
-    <message>
-      <source>Stop Logos</source>
-      <translation>Parar o Logos</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai…</source>
-      <translation>Ou Dedetai…</translation>
-    </message>
-    <message>
-      <source>Troubleshooting…</source>
-      <translation>Solução de problemas…</translation>
-    </message>
-    <message>
-      <source>Wine default</source>
-      <translation>Padrão do Wine</translation>
-    </message>
-    <message>
-      <source>Unknown</source>
-      <translation>Desconhecido</translation>
-    </message>
-    <message>
-      <source>What's happening</source>
-      <translation>O que está acontecendo</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai sets up Wine and installs Logos for you. You'll sign in to your Faithlife account at the end.</source>
-      <translation>O Ou Dedetai configura o Wine e instala o Logos para você. No final, você entrará na sua conta Faithlife.</translation>
-    </message>
-    <message>
-      <source>Full view and settings…</source>
-      <translation>Visão completa e configurações…</translation>
-    </message>
-    <message>
-      <source>Logos on Linux</source>
-      <translation>Logos no Linux</translation>
-    </message>
-    <message>
-      <source>Home</source>
-      <translation>Início</translation>
-    </message>
-    <message>
-      <source>Settings</source>
-      <translation>Configurações</translation>
-    </message>
-    <message>
-      <source>Troubleshooting</source>
-      <translation>Solução de problemas</translation>
-    </message>
-    <message>
-      <source>Simple view</source>
-      <translation>Visão simples</translation>
-    </message>
-    <message>
-      <source>Plan progress</source>
-      <translation>Progresso do plano</translation>
     </message>
     <message>
       <source>Looking after Logos</source>
@@ -352,12 +288,124 @@
       <translation>KRunner, atalho de consulta, planos de leitura, widgets</translation>
     </message>
     <message>
-      <source>Akousousin</source>
-      <translation>Akousousin</translation>
+      <source>Offline</source>
+      <translation>Off-line</translation>
     </message>
     <message>
-      <source>Read Aloud voices and dictation</source>
-      <translation>Vozes de leitura em voz alta e ditado</translation>
+      <source>Online</source>
+      <translation>On-line</translation>
+    </message>
+    <message>
+      <source>Recreate</source>
+      <translation>Recriar</translation>
+    </message>
+    <message>
+      <source>Logos updates itself</source>
+      <translation>O Logos se atualiza sozinho</translation>
+    </message>
+    <message>
+      <source>Ou Dedetai updates Logos</source>
+      <translation>O Ou Dedetai atualiza o Logos</translation>
+    </message>
+    <message>
+      <source>All {total} needed are applied</source>
+      <translation>Todas as {total} necessárias estão aplicadas</translation>
+    </message>
+    <message>
+      <source>Not yet: {names}</source>
+      <translation>Ainda não: {names}</translation>
+    </message>
+    <message>
+      <source>{ok} of {total} needed are applied</source>
+      <translation>{ok} de {total} necessárias estão aplicadas</translation>
+    </message>
+    <message>
+      <source>Plan progress</source>
+      <translation>Progresso do plano</translation>
+    </message>
+    <message>
+      <source>Installed</source>
+      <translation>Instalado</translation>
+    </message>
+    <message>
+      <source>App menu shortcuts and the Logos link handler recreated for this install.</source>
+      <translation>Atalhos do menu de aplicativos e gerenciador de links do Logos recriados para esta instalação.</translation>
+    </message>
+    <message>
+      <source>Reading plan</source>
+      <translation>Plano de leitura</translation>
+    </message>
+    <message>
+      <source>Today's devotional</source>
+      <translation>Devocional de hoje</translation>
+    </message>
+    <message>
+      <source>Mark readings done in Logos.</source>
+      <translation>Marque as leituras como feitas no Logos.</translation>
+    </message>
+    <message>
+      <source>Desktop integrations are up to date</source>
+      <translation>As integrações com a área de trabalho estão atualizadas</translation>
+    </message>
+    <message>
+      <source>Bible (your preferred Bible)</source>
+      <translation>Bíblia (sua Bíblia preferida)</translation>
+    </message>
+    <message>
+      <source>Saved layouts</source>
+      <translation>Layouts salvos</translation>
+    </message>
+    <message>
+      <source>Blank (no panels open)</source>
+      <translation>Em branco (nenhum painel aberto)</translation>
+    </message>
+    <message>
+      <source>Blank: save an empty layout named “Blank” in Logos first</source>
+      <translation>Em branco: primeiro salve no Logos um layout vazio chamado “Blank”</translation>
+    </message>
+    <message>
+      <source>None found (needs the desktop integrations)</source>
+      <translation>Nenhum encontrado (precisa das integrações com a área de trabalho)</translation>
+    </message>
+    <message>
+      <source>None saved yet</source>
+      <translation>Nenhum salvo ainda</translation>
+    </message>
+    <message>
+      <source>Today's reading: {reading}</source>
+      <translation>Leitura de hoje: {reading}</translation>
+    </message>
+    <message>
+      <source>Work offline</source>
+      <translation>Trabalhar off-line</translation>
+    </message>
+    <message>
+      <source>Releases</source>
+      <translation>Versões estáveis</translation>
+    </message>
+    <message>
+      <source>Prereleases: help test the next version of Ou Dedetai and Wine</source>
+      <translation>Pré-lançamentos: ajude a testar a próxima versão do Ou Dedetai e do Wine</translation>
+    </message>
+    <message>
+      <source>Open the full view when Ou Dedetai starts (reading plan, layouts, status)</source>
+      <translation>Abrir a visão completa quando o Ou Dedetai iniciar (plano de leitura, layouts, status)</translation>
+    </message>
+    <message>
+      <source>Show developer and testing options</source>
+      <translation>Mostrar opções de desenvolvimento e teste</translation>
+    </message>
+    <message>
+      <source>Prerelease (newest oinos build)</source>
+      <translation>Pré-lançamento (build oinos mais recente)</translation>
+    </message>
+    <message>
+      <source>Stable (newest full release)</source>
+      <translation>Estável (versão completa mais recente)</translation>
+    </message>
+    <message>
+      <source>Settings</source>
+      <translation>Configurações</translation>
     </message>
     <message>
       <source>What Ou Dedetai sets in Wine for Logos, and why.</source>
@@ -396,10 +444,6 @@
       <translation>Renderizador gráfico</translation>
     </message>
     <message>
-      <source>Vulkan (wined3d)</source>
-      <translation>Vulkan (wined3d)</translation>
-    </message>
-    <message>
       <source>GDI (no 3D)</source>
       <translation>GDI (sem 3D)</translation>
     </message>
@@ -428,164 +472,12 @@
       <translation>Linha de comando: oudedetai --show-wine-config, oudedetai --wine winecfg</translation>
     </message>
     <message>
-      <source>Health checks</source>
-      <translation>Verificações</translation>
-    </message>
-    <message>
-      <source>Check again</source>
-      <translation>Verificar novamente</translation>
-    </message>
-    <message>
-      <source>Logos's own logging (for Faithlife support)</source>
-      <translation>Registro próprio do Logos (para o suporte da Faithlife)</translation>
-    </message>
-    <message>
-      <source>Rebuild the index</source>
-      <translation>Recriar o índice</translation>
-    </message>
-    <message>
-      <source>Blank (no panels open)</source>
-      <translation>Em branco (nenhum painel aberto)</translation>
-    </message>
-    <message>
-      <source>Blank: save an empty layout named “Blank” in Logos first</source>
-      <translation>Em branco: primeiro salve no Logos um layout vazio chamado “Blank”</translation>
-    </message>
-    <message>
-      <source>Offline mode is on</source>
-      <translation>O modo off-line está ativado</translation>
-    </message>
-    <message>
-      <source>Checking for updates…</source>
-      <translation>Procurando atualizações…</translation>
-    </message>
-    <message>
-      <source>Running</source>
-      <translation>Em execução</translation>
-    </message>
-    <message>
-      <source>Offline mode is on: installing needs a connection.</source>
-      <translation>O modo off-line está ativado: instalar precisa de conexão.</translation>
-    </message>
-    <message>
-      <source>Needs an internet connection.</source>
-      <translation>Precisa de conexão com a internet.</translation>
-    </message>
-    <message>
-      <source>Offline</source>
-      <translation>Off-line</translation>
-    </message>
-    <message>
-      <source>Online</source>
-      <translation>On-line</translation>
-    </message>
-    <message>
       <source>Needed for Logos</source>
       <translation>Necessárias para o Logos</translation>
     </message>
     <message>
       <source>Being reviewed</source>
       <translation>Em revisão</translation>
-    </message>
-    <message>
-      <source>Checking…</source>
-      <translation>Verificando…</translation>
-    </message>
-    <message>
-      <source>Logos updates itself</source>
-      <translation>O Logos se atualiza sozinho</translation>
-    </message>
-    <message>
-      <source>Installed</source>
-      <translation>Instalado</translation>
-    </message>
-    <message>
-      <source>Up to date</source>
-      <translation>Atualizado</translation>
-    </message>
-    <message>
-      <source>Offline mode is on, so Ou Dedetai won't check for updates.</source>
-      <translation>O modo off-line está ativado, então o Ou Dedetai não procurará atualizações.</translation>
-    </message>
-    <message>
-      <source>App menu shortcuts and the Logos link handler recreated for this install.</source>
-      <translation>Atalhos do menu de aplicativos e gerenciador de links do Logos recriados para esta instalação.</translation>
-    </message>
-    <message>
-      <source>Newest prerelease</source>
-      <translation>Pré-lançamento mais recente</translation>
-    </message>
-    <message>
-      <source>Newest release</source>
-      <translation>Versão estável mais recente</translation>
-    </message>
-    <message>
-      <source>Close Logos before changing its Wine.</source>
-      <translation>Feche o Logos antes de trocar o Wine dele.</translation>
-    </message>
-    <message>
-      <source>Switch Wine?</source>
-      <translation>Trocar o Wine?</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai downloads this Wine build and uses it from now on. Wine updates will then follow the same kind of build (prereleases or releases).</source>
-      <translation>O Ou Dedetai baixa este build do Wine e passa a usá-lo. As atualizações do Wine seguirão então o mesmo tipo de build (pré-lançamentos ou versões estáveis).</translation>
-    </message>
-    <message>
-      <source>Wine switched.</source>
-      <translation>Wine trocado.</translation>
-    </message>
-    <message>
-      <source>Logos appears to be syncing or saving. Waiting for it to finish…</source>
-      <translation>O Logos parece estar sincronizando ou salvando. Aguardando terminar…</translation>
-    </message>
-    <message>
-      <source>Logos is running</source>
-      <translation>O Logos está em execução</translation>
-    </message>
-    <message>
-      <source>Logos is starting…</source>
-      <translation>O Logos está iniciando…</translation>
-    </message>
-    <message>
-      <source>Logos is still running.</source>
-      <translation>O Logos ainda está em execução.</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai looks after Logos while it runs and tidies up when Logos closes. Without it, Logos keeps running with no tray icon to stop it. It's safest to close Logos first.</source>
-      <translation>O Ou Dedetai cuida do Logos enquanto ele roda e faz a limpeza quando o Logos fecha. Sem ele, o Logos continua rodando sem ícone na bandeja para pará-lo. O mais seguro é fechar o Logos primeiro.</translation>
-    </message>
-    <message>
-      <source>Close Logos and quit</source>
-      <translation>Fechar o Logos e sair</translation>
-    </message>
-    <message>
-      <source>Quit anyway</source>
-      <translation>Sair mesmo assim</translation>
-    </message>
-    <message>
-      <source>Installing {product}</source>
-      <translation>Instalando {product}</translation>
-    </message>
-    <message>
-      <source>Done</source>
-      <translation>Concluído</translation>
-    </message>
-    <message>
-      <source>Something went wrong: {error}</source>
-      <translation>Algo deu errado: {error}</translation>
-    </message>
-    <message>
-      <source>{error}
-
-The log has the details; Troubleshooting → Save a support report collects it.</source>
-      <translation>{error}
-
-O registro tem os detalhes; Solução de problemas → Salvar um relatório de suporte o coleta.</translation>
-    </message>
-    <message>
-      <source>Recreate</source>
-      <translation>Recriar</translation>
     </message>
     <message>
       <source>Re-apply settings</source>
@@ -608,6 +500,122 @@ O registro tem os detalhes; Solução de problemas → Salvar um relatório de s
       <translation>Abrir a pasta do prefixo</translation>
     </message>
     <message>
+      <source>Install Logos first.</source>
+      <translation>Instale o Logos primeiro.</translation>
+    </message>
+    <message>
+      <source>Now: {renderer}</source>
+      <translation>Atual: {renderer}</translation>
+    </message>
+    <message>
+      <source>Under review</source>
+      <translation>Em revisão</translation>
+    </message>
+    <message>
+      <source>Applied</source>
+      <translation>Aplicada</translation>
+    </message>
+    <message>
+      <source>Different</source>
+      <translation>Diferente</translation>
+    </message>
+    <message>
+      <source>Not set</source>
+      <translation>Não definida</translation>
+    </message>
+    <message>
+      <source>Not needed with this Wine</source>
+      <translation>Não necessárias com este Wine</translation>
+    </message>
+    <message>
+      <source>Skipped</source>
+      <translation>Ignorada</translation>
+    </message>
+    <message>
+      <source>Choose options…</source>
+      <translation>Escolher opções…</translation>
+    </message>
+    <message>
+      <source>The arrow next to Run opens your Bible, today's reading or a saved layout. While Logos runs, Ou Dedetai sits in the system tray.</source>
+      <translation>A seta ao lado de Executar abre sua Bíblia, a leitura de hoje ou um layout salvo. Enquanto o Logos está em execução, o Ou Dedetai fica na bandeja do sistema.</translation>
+    </message>
+    <message>
+      <source>Run Logos</source>
+      <translation>Executar o Logos</translation>
+    </message>
+    <message>
+      <source>The arrow offers more ways to start Logos</source>
+      <translation>A seta oferece mais formas de iniciar o Logos</translation>
+    </message>
+    <message>
+      <source>Ou Dedetai sets up Wine and installs Logos for you. You'll sign in to your Faithlife account at the end.</source>
+      <translation>O Ou Dedetai configura o Wine e instala o Logos para você. No final, você entrará na sua conta Faithlife.</translation>
+    </message>
+    <message>
+      <source>Full view and settings…</source>
+      <translation>Visão completa e configurações…</translation>
+    </message>
+    <message>
+      <source>Ou Dedetai {version} · community supported</source>
+      <translation>Ou Dedetai {version} · mantido pela comunidade</translation>
+    </message>
+    <message>
+      <source>Start as usual</source>
+      <translation>Iniciar normalmente</translation>
+    </message>
+    <message>
+      <source>Getting help</source>
+      <translation>Obter ajuda</translation>
+    </message>
+    <message>
+      <source>Reinstall desktop integrations</source>
+      <translation>Reinstalar as integrações com a área de trabalho</translation>
+    </message>
+    <message>
+      <source>Repair</source>
+      <translation>Reparar</translation>
+    </message>
+    <message>
+      <source>Your data</source>
+      <translation>Seus dados</translation>
+    </message>
+    <message>
+      <source>More</source>
+      <translation>Mais</translation>
+    </message>
+    <message>
+      <source>Run a Windows program</source>
+      <translation>Executar um programa do Windows</translation>
+    </message>
+    <message>
+      <source>Windows programs (*.exe *.msi);;All files (*)</source>
+      <translation>Programas do Windows (*.exe *.msi);;Todos os arquivos (*)</translation>
+    </message>
+    <message>
+      <source>Troubleshooting</source>
+      <translation>Solução de problemas</translation>
+    </message>
+    <message>
+      <source>Health checks</source>
+      <translation>Verificações</translation>
+    </message>
+    <message>
+      <source>Check again</source>
+      <translation>Verificar novamente</translation>
+    </message>
+    <message>
+      <source>Logos's own logging (for Faithlife support)</source>
+      <translation>Registro próprio do Logos (para o suporte da Faithlife)</translation>
+    </message>
+    <message>
+      <source>Rebuild the index</source>
+      <translation>Recriar o índice</translation>
+    </message>
+    <message>
+      <source>Checking…</source>
+      <translation>Verificando…</translation>
+    </message>
+    <message>
       <source>Save a support report…</source>
       <translation>Salvar um relatório de suporte…</translation>
     </message>
@@ -626,42 +634,6 @@ O registro tem os detalhes; Solução de problemas → Salvar um relatório de s
     <message>
       <source>Edit the config file…</source>
       <translation>Editar o arquivo de configuração…</translation>
-    </message>
-    <message>
-      <source>None found (needs the desktop integrations)</source>
-      <translation>Nenhum encontrado (precisa das integrações com a área de trabalho)</translation>
-    </message>
-    <message>
-      <source>None saved yet</source>
-      <translation>Nenhum salvo ainda</translation>
-    </message>
-    <message>
-      <source>Starting…</source>
-      <translation>Iniciando…</translation>
-    </message>
-    <message>
-      <source>Ready</source>
-      <translation>Pronto</translation>
-    </message>
-    <message>
-      <source>Install {product}</source>
-      <translation>Instalar {product}</translation>
-    </message>
-    <message>
-      <source>Close Logos first</source>
-      <translation>Feche o Logos primeiro</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai updates Logos</source>
-      <translation>O Ou Dedetai atualiza o Logos</translation>
-    </message>
-    <message>
-      <source>Install Logos first.</source>
-      <translation>Instale o Logos primeiro.</translation>
-    </message>
-    <message>
-      <source>Now: {renderer}</source>
-      <translation>Atual: {renderer}</translation>
     </message>
     <message>
       <source>Logos is installed</source>
@@ -684,60 +656,8 @@ O registro tem os detalhes; Solução de problemas → Salvar um relatório de s
       <translation>Encerrá-los</translation>
     </message>
     <message>
-      <source>Reading plan</source>
-      <translation>Plano de leitura</translation>
-    </message>
-    <message>
-      <source>Today's devotional</source>
-      <translation>Devocional de hoje</translation>
-    </message>
-    <message>
-      <source>Mark readings done in Logos.</source>
-      <translation>Marque as leituras como feitas no Logos.</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai is up to date</source>
-      <translation>O Ou Dedetai está atualizado</translation>
-    </message>
-    <message>
-      <source>Akousousin is up to date</source>
-      <translation>O Akousousin está atualizado</translation>
-    </message>
-    <message>
-      <source>Desktop integrations are up to date</source>
-      <translation>As integrações com a área de trabalho estão atualizadas</translation>
-    </message>
-    <message>
-      <source>Everything is up to date.</source>
-      <translation>Tudo está atualizado.</translation>
-    </message>
-    <message>
       <source>winetricks isn't available with this Wine build.</source>
       <translation>O winetricks não está disponível com este build do Wine.</translation>
-    </message>
-    <message>
-      <source>Logos hasn't closed. It may be asking you something: check its window.
-
-If its window has already gone, Logos is stuck shutting down and forcing it to close is safe.</source>
-      <translation>O Logos não fechou. Ele pode estar perguntando algo: verifique a janela dele.
-
-Se a janela já sumiu, o Logos travou ao fechar e é seguro forçar o fechamento.</translation>
-    </message>
-    <message>
-      <source>Waiting for Logos to close…</source>
-      <translation>Aguardando o Logos fechar…</translation>
-    </message>
-    <message>
-      <source>In progress</source>
-      <translation>Em andamento</translation>
-    </message>
-    <message>
-      <source>Not started</source>
-      <translation>Não iniciado</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai {version} · community supported</source>
-      <translation>Ou Dedetai {version} · mantido pela comunidade</translation>
     </message>
     <message>
       <source>Remove the library catalog</source>
@@ -764,16 +684,8 @@ Se a janela já sumiu, o Logos travou ao fechar e é seguro forçar o fechamento
       <translation>Remover tudo…</translation>
     </message>
     <message>
-      <source>Start as usual</source>
-      <translation>Iniciar normalmente</translation>
-    </message>
-    <message>
-      <source>Run {product}</source>
-      <translation>Executar o {product}</translation>
-    </message>
-    <message>
-      <source>Under review</source>
-      <translation>Em revisão</translation>
+      <source>Not installed yet</source>
+      <translation>Ainda não instalado</translation>
     </message>
     <message>
       <source>Wine settings</source>
@@ -784,64 +696,12 @@ Se a janela já sumiu, o Logos travou ao fechar e é seguro forçar o fechamento
       <translation>Gráficos (OpenGL)</translation>
     </message>
     <message>
+      <source>Offline mode is on</source>
+      <translation>O modo off-line está ativado</translation>
+    </message>
+    <message>
       <source>Not installed</source>
       <translation>Não instalado</translation>
-    </message>
-    <message>
-      <source>Update Wine to the recommended build</source>
-      <translation>Atualizar o Wine para o build recomendado</translation>
-    </message>
-    <message>
-      <source>Wine is up to date</source>
-      <translation>O Wine está atualizado</translation>
-    </message>
-    <message>
-      <source>Update Logos</source>
-      <translation>Atualizar o Logos</translation>
-    </message>
-    <message>
-      <source>Logos is up to date</source>
-      <translation>O Logos está atualizado</translation>
-    </message>
-    <message>
-      <source>A file on this computer (AppImage or tarball)…</source>
-      <translation>Um arquivo neste computador (AppImage ou tarball)…</translation>
-    </message>
-    <message>
-      <source> (in use)</source>
-      <translation> (em uso)</translation>
-    </message>
-    <message>
-      <source>Setting up {name}…</source>
-      <translation>Preparando {name}…</translation>
-    </message>
-    <message>
-      <source>Quit Ou Dedetai</source>
-      <translation>Sair do Ou Dedetai</translation>
-    </message>
-    <message>
-      <source>All {total} needed are applied</source>
-      <translation>Todas as {total} necessárias estão aplicadas</translation>
-    </message>
-    <message>
-      <source>Applied</source>
-      <translation>Aplicada</translation>
-    </message>
-    <message>
-      <source>Different</source>
-      <translation>Diferente</translation>
-    </message>
-    <message>
-      <source>Not set</source>
-      <translation>Não definida</translation>
-    </message>
-    <message>
-      <source>Not needed with this Wine</source>
-      <translation>Não necessárias com este Wine</translation>
-    </message>
-    <message>
-      <source>Skipped</source>
-      <translation>Ignorada</translation>
     </message>
     <message>
       <source>A Wine server from an earlier session is still running</source>
@@ -860,16 +720,52 @@ Se a janela já sumiu, o Logos travou ao fechar e é seguro forçar o fechamento
       <translation>É necessário OpenGL 3.2 ou mais recente</translation>
     </message>
     <message>
+      <source>winetricks isn't available: {error}</source>
+      <translation>O winetricks não está disponível: {error}</translation>
+    </message>
+    <message>
+      <source>Not applied: {names}</source>
+      <translation>Não aplicadas: {names}</translation>
+    </message>
+    <message>
+      <source>Checking for updates…</source>
+      <translation>Procurando atualizações…</translation>
+    </message>
+    <message>
+      <source>Offline mode is on, so Ou Dedetai won't check for updates.</source>
+      <translation>O modo off-line está ativado, então o Ou Dedetai não procurará atualizações.</translation>
+    </message>
+    <message>
+      <source>Ou Dedetai is up to date</source>
+      <translation>O Ou Dedetai está atualizado</translation>
+    </message>
+    <message>
+      <source>Everything is up to date.</source>
+      <translation>Tudo está atualizado.</translation>
+    </message>
+    <message>
+      <source>Update Wine to the recommended build</source>
+      <translation>Atualizar o Wine para o build recomendado</translation>
+    </message>
+    <message>
+      <source>Wine is up to date</source>
+      <translation>O Wine está atualizado</translation>
+    </message>
+    <message>
+      <source>Update Logos</source>
+      <translation>Atualizar o Logos</translation>
+    </message>
+    <message>
+      <source>Logos is up to date</source>
+      <translation>O Logos está atualizado</translation>
+    </message>
+    <message>
       <source>Update Wine to {build}</source>
       <translation>Atualizar o Wine para {build}</translation>
     </message>
     <message>
       <source>Update Ou Dedetai to {version}</source>
       <translation>Atualizar o Ou Dedetai para {version}</translation>
-    </message>
-    <message>
-      <source>Update Akousousin to {version}</source>
-      <translation>Atualizar o Akousousin para {version}</translation>
     </message>
     <message>
       <source>Update the desktop integrations to {version}</source>
@@ -884,60 +780,96 @@ Se a janela já sumiu, o Logos travou ao fechar e é seguro forçar o fechamento
       <translation>Atualizações disponíveis: {names}</translation>
     </message>
     <message>
-      <source>Today's reading: {reading}</source>
-      <translation>Leitura de hoje: {reading}</translation>
-    </message>
-    <message>
       <source>{update} (close Logos first)</source>
       <translation>{update} (feche o Logos primeiro)</translation>
     </message>
     <message>
-      <source>version {version}</source>
-      <translation>versão {version}</translation>
+      <source>Choose a Wine build…</source>
+      <translation>Escolher um build do Wine…</translation>
     </message>
     <message>
-      <source>winetricks isn't available: {error}</source>
-      <translation>O winetricks não está disponível: {error}</translation>
+      <source>Choose a Wine build</source>
+      <translation>Escolher um build do Wine</translation>
     </message>
     <message>
-      <source>Not yet: {names}</source>
-      <translation>Ainda não: {names}</translation>
+      <source>Wine runner (*.AppImage *.tar.xz *.tar.gz *.tgz);;All files (*)</source>
+      <translation>Executor do Wine (*.AppImage *.tar.xz *.tar.gz *.tgz);;Todos os arquivos (*)</translation>
     </message>
     <message>
-      <source>Not applied: {names}</source>
-      <translation>Não aplicadas: {names}</translation>
+      <source>Newest prerelease</source>
+      <translation>Pré-lançamento mais recente</translation>
     </message>
     <message>
-      <source>{ok} of {total} needed are applied</source>
-      <translation>{ok} de {total} necessárias estão aplicadas</translation>
+      <source>Newest release</source>
+      <translation>Versão estável mais recente</translation>
     </message>
     <message>
-      <source>Question</source>
-      <translation>Pergunta</translation>
+      <source>Close Logos before changing its Wine build.</source>
+      <translation>Feche o Logos antes de trocar o build do Wine dele.</translation>
     </message>
     <message>
-      <source>Information</source>
-      <translation>Informação</translation>
+      <source>Switch Wine?</source>
+      <translation>Trocar o Wine?</translation>
     </message>
     <message>
-      <source>Licence agreement</source>
-      <translation>Contrato de licença</translation>
+      <source>Ou Dedetai downloads this Wine build and uses it from now on. Wine updates will then follow the same kind of build (prereleases or releases).</source>
+      <translation>O Ou Dedetai baixa este build do Wine e passa a usá-lo. As atualizações do Wine seguirão então o mesmo tipo de build (pré-lançamentos ou versões estáveis).</translation>
     </message>
     <message>
-      <source>I agree</source>
-      <translation>Eu concordo</translation>
+      <source>Wine switched.</source>
+      <translation>Wine trocado.</translation>
     </message>
     <message>
-      <source>{product} licence agreement</source>
-      <translation>Contrato de licença do {product}</translation>
+      <source>A file on this computer (AppImage or tarball)…</source>
+      <translation>Um arquivo neste computador (AppImage ou tarball)…</translation>
     </message>
     <message>
-      <source>Please read {product}'s licence agreement. Installing needs you to accept it.</source>
-      <translation>Leia o contrato de licença do {product}. Para instalar, você precisa aceitá-lo.</translation>
+      <source> (in use)</source>
+      <translation> (em uso)</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Erro</translation>
+      <source>Setting up {name}…</source>
+      <translation>Preparando {name}…</translation>
+    </message>
+    <message>
+      <source>Stop Logos</source>
+      <translation>Parar o Logos</translation>
+    </message>
+    <message>
+      <source>Ou Dedetai…</source>
+      <translation>Ou Dedetai…</translation>
+    </message>
+    <message>
+      <source>Troubleshooting…</source>
+      <translation>Solução de problemas…</translation>
+    </message>
+    <message>
+      <source>Logos is running</source>
+      <translation>O Logos está em execução</translation>
+    </message>
+    <message>
+      <source>Logos is starting…</source>
+      <translation>O Logos está iniciando…</translation>
+    </message>
+    <message>
+      <source>Logos is still running.</source>
+      <translation>O Logos ainda está em execução.</translation>
+    </message>
+    <message>
+      <source>Ou Dedetai looks after Logos while it runs and tidies up when Logos closes. Without it, Logos keeps running with no tray icon to stop it. It's safest to close Logos first.</source>
+      <translation>O Ou Dedetai cuida do Logos enquanto ele roda e faz a limpeza quando o Logos fecha. Sem ele, o Logos continua rodando sem ícone na bandeja para pará-lo. O mais seguro é fechar o Logos primeiro.</translation>
+    </message>
+    <message>
+      <source>Close Logos and quit</source>
+      <translation>Fechar o Logos e sair</translation>
+    </message>
+    <message>
+      <source>Quit anyway</source>
+      <translation>Sair mesmo assim</translation>
+    </message>
+    <message>
+      <source>Quit Ou Dedetai</source>
+      <translation>Sair do Ou Dedetai</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -952,10 +884,6 @@ Se a janela já sumiu, o Logos travou ao fechar e é seguro forçar o fechamento
       <translation>Produto:</translation>
     </message>
     <message>
-      <source>Version:</source>
-      <translation>Versão:</translation>
-    </message>
-    <message>
       <source>Release:</source>
       <translation>Lançamento:</translation>
     </message>
@@ -964,8 +892,68 @@ Se a janela já sumiu, o Logos travou ao fechar e é seguro forçar o fechamento
       <translation>Wine:</translation>
     </message>
     <message>
-      <source>Install system packages:</source>
-      <translation>Instalar pacotes do sistema:</translation>
+      <source>Something went wrong</source>
+      <translation>Algo deu errado</translation>
+    </message>
+    <message>
+      <source>Logos on Linux</source>
+      <translation>Logos no Linux</translation>
+    </message>
+    <message>
+      <source>Home</source>
+      <translation>Início</translation>
+    </message>
+    <message>
+      <source>Simple view</source>
+      <translation>Visão simples</translation>
+    </message>
+    <message>
+      <source>Running</source>
+      <translation>Em execução</translation>
+    </message>
+    <message>
+      <source>Offline mode is on: installing needs a connection.</source>
+      <translation>O modo off-line está ativado: instalar precisa de conexão.</translation>
+    </message>
+    <message>
+      <source>Needs an internet connection.</source>
+      <translation>Precisa de conexão com a internet.</translation>
+    </message>
+    <message>
+      <source>Something went wrong: {error}</source>
+      <translation>Algo deu errado: {error}</translation>
+    </message>
+    <message>
+      <source>{error}
+
+The log has the details; Troubleshooting → Save a support report collects it.</source>
+      <translation>{error}
+
+O registro tem os detalhes; Solução de problemas → Salvar um relatório de suporte o coleta.</translation>
+    </message>
+    <message>
+      <source>Starting…</source>
+      <translation>Iniciando…</translation>
+    </message>
+    <message>
+      <source>Ready</source>
+      <translation>Pronto</translation>
+    </message>
+    <message>
+      <source>Install {product}</source>
+      <translation>Instalar {product}</translation>
+    </message>
+    <message>
+      <source>Close Logos first</source>
+      <translation>Feche o Logos primeiro</translation>
+    </message>
+    <message>
+      <source>Run {product}</source>
+      <translation>Executar o {product}</translation>
+    </message>
+    <message>
+      <source>version {version}</source>
+      <translation>versão {version}</translation>
     </message>
     <message>
       <source>Printing through GDI</source>

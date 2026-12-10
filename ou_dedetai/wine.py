@@ -14,9 +14,9 @@ from typing import IO, Optional
 from ou_dedetai import constants
 from ou_dedetai.app import App
 
-from . import network
-from . import system
-from . import utils
+from ou_dedetai import network
+from ou_dedetai import system
+from ou_dedetai import utils
 
 
 # Registry writes are safe to repeat. A rare Wine start-up crash (a new process jumping
@@ -167,7 +167,7 @@ def wine_supports_logos_updates(wine_release: Optional[WineRelease]) -> bool:
 def reg_add(app: App, wine_binary: str | Path, key: str, name: str, kind: str, data: str | list[str]) -> bool:
     """Set one registry value with Wine's reg.exe (waits for it); False if it couldn't run.
 
-    A list is written as REG_MULTI_SZ: reg.exe splits its data on a literal "\\0"."""
+    A list is written as REG_MULTI_SZ: reg.exe splits its data on a literal `\\0`."""
     if isinstance(data, list):
         data = "\\0".join(data)
     process = run_wine_during_install(app, wine_binary, exe='reg',
@@ -317,13 +317,6 @@ def check_wine_version_and_branch(release_version: Optional[str], test_binary,
     return True, "None"
 
 
-# Wine asks to download Wine Mono and Wine Gecko whenever it creates or updates a
-# prefix; Logos needs neither. Leave the two DLLs out only while wineboot runs: Wine's
-# loader still needs mscoree.dll for Logos's .NET assemblies ("IL-only binary
-# System.Runtime.dll cannot be loaded" without it), so never in normal runs.
-NO_MONO_GECKO = "mscoree=;mshtml="
-
-
 def prepare_prefix(app: App, wine64_binary: Optional[str] = None, init: bool = False) -> None:
     """Create (init) or update the prefix without Wine's pop-ups.
 
@@ -333,12 +326,9 @@ def prepare_prefix(app: App, wine64_binary: Optional[str] = None, init: bool = F
     command = [binary, "wineboot", "--init" if init else "--update"]
     # If Wine is already running here (Logos open), don't wait for it to exit.
     busy = bool(leftover_wine(app.conf.wine_prefix))
-    env = get_wine_env(app, NO_MONO_GECKO)
+    env = get_wine_env(app, constants.NO_MONO_GECKO)
     headless = {k: v for k, v in env.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY")}
-    # Without DISPLAY/WAYLAND_DISPLAY Wine's Wayland driver still finds the default
-    # "wayland-0" socket, so the window appeared anyway: leave both drivers out too
-    # (Wine then uses its null driver).
-    headless["WINEDLLOVERRIDES"] = f"{headless.get('WINEDLLOVERRIDES', '')};winex11.drv=;winewayland.drv="
+    headless["WINEDLLOVERRIDES"] = f"{headless.get('WINEDLLOVERRIDES', '')};{constants.NO_DISPLAY_DRIVERS}"
     for attempt in (headless, env):
         logging.debug(f"Running: {' '.join(command)} (headless: {attempt is headless})")
         try:
@@ -383,9 +373,22 @@ _VALUE_RE = re.compile(r'^"(?P<name>(?:[^"\\]|\\.)*)"=(?P<value>.*)$', re.MULTIL
 def parse_reg_file(path: Path) -> dict[str, dict[str, str]]:
     """Parse a Wine registry file into {lower-case key: {lower-case value name: raw value}}.
 
-    Keys are as Wine writes them in the file (relative to the hive, single backslashes)."""
+    Keys are as Wine writes them in the file (relative to the hive, single backslashes).
+    The result is shared between callers, so don't change it."""
+    # The window reads the registry on every refresh, and a Logos prefix's system.reg runs
+    # to megabytes. Wine rewrites the whole file when it saves, so a changed file has a new
+    # mtime or size and is parsed again.
     try:
-        text = path.read_text(encoding="utf-8", errors="replace")
+        stat = path.stat()
+    except OSError:
+        return {}
+    return _cached_reg_file(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+
+
+@functools.lru_cache(maxsize=4)  # user.reg and system.reg, plus the copies they replace
+def _cached_reg_file(path: str, _mtime_ns: int, _size: int) -> dict[str, dict[str, str]]:
+    try:
+        text = Path(path).read_text(encoding="utf-8", errors="replace")
     except OSError:
         return {}
     result: dict[str, dict[str, str]] = {}
@@ -552,8 +555,8 @@ def set_renderer(app: App, wine64_binary: str, value: str):
     wine_reg_install(app, name, reg_text, wine64_binary)
 
 
-# DXVK in our oinos builds: they ship FaithLife-Community/dxvk (Logos fixes) together with
-# two scripts, run with WINEPREFIX set:
+# Background for the DXVK functions below. Our oinos builds ship FaithLife-Community/dxvk
+# (Logos fixes) together with two scripts, run with WINEPREFIX set:
 #   dxvk-install    installs DXVK if the GPU has the Vulkan 1.4 DXVK needs and exits 0;
 #                   otherwise takes out any DXVK it installed, sets Wine's OpenGL renderer
 #                   (renderer=gl) and exits 3
@@ -561,7 +564,6 @@ def set_renderer(app: App, wine64_binary: str, value: str):
 # The AppImage runs them as "<AppImage> dxvk-install"; the tarball has them in bin/ next to wine.
 # Wine itself never falls back between renderers: with renderer=vulkan (or DXVK) on a GPU that
 # can't do it, Direct3D fails and Logos draws everything in software, with no video picture.
-DXVK_DLLS = ("d3d8", "d3d9", "d3d10core", "d3d11", "dxgi")
 
 
 def dxvk_tool_command(app: App, tool: str) -> Optional[list[str]]:
@@ -1159,7 +1161,7 @@ def _unpacked_wine_build(app: App) -> Optional[Path]:
 
 
 def setup_wine(app: App):
-    from .installer import download_wine, create_wine_symlinks
+    from ou_dedetai.installer import download_wine, create_wine_symlinks
     unpacked = _unpacked_wine_build(app)
     if unpacked is not None:
         app.status(f"Using {unpacked.parent.parent.name}, already on this computer…")
