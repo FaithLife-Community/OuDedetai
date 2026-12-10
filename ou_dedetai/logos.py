@@ -88,16 +88,13 @@ class LogosManager:
 
     def get_logos_pids(self):
         app = self.app
-        # FIXME: consider refactoring to make one call to get a system pids
-        # Currently this gets all system pids 4 times
-        for exe_path in [
+        exe_paths = [path for path in [
             app.conf.logos_exe,
             app.conf.logos_system_exe_windows_path,
             app.conf.logos_indexer_exe_windows_path,
             app.conf.logos_cef_exe_windows_path
-        ]:
-            if exe_path:
-                self.existing_processes[exe_path] = system.get_pids(exe_path)
+        ] if path]
+        self.existing_processes.update(system.get_pids_for(exe_paths))
 
     def hand_off_link(self) -> bool:
         """If Logos is already running, pass the pending link straight to it.
