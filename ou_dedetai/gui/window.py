@@ -408,21 +408,17 @@ def run_with_tray(ephemeral_config: EphemeralConfiguration) -> int:
     root = Root()
     window = MainWindow(root, ephemeral_config, show=False)
     if window.is_installed() and window.logos.hand_off_link():
-        return 0  # a link for the Logos that's already running: nothing more to do
+        return 0
     if link and instance.hand_over(f"{instance.LINK} {link}"):
         return 0
     window._instance = instance.InstanceListener(window)
     if not window.is_installed():
         window.root.show()
         return app.exec()
-    # With no Ou Dedetai running, Logos may still be (Ou Dedetai was quit, or Logos
-    # was started another way): then watch it, as starting it again would stop it.
     window.logos.monitor()
     if window.logos.logos_state not in (State.RUNNING, State.STARTING):
         window.start_thread(window.logos.start)
     if not tray_available():
-        # Nowhere to hide: open the window, as a normal start would, so Ou Dedetai is never
-        # running unseen (e.g. if Logos fails to start).
         window.root.show()
         return app.exec()
     app.setQuitOnLastWindowClosed(False)
