@@ -96,6 +96,7 @@ class MainWindow(
         self._last_state: Optional[State] = None
         self._polling = False
         self._logos_checked = threading.Condition()
+        self._starting_logos = threading.Lock()
         self._poller = ThreadPoolExecutor(max_workers=1, thread_name_prefix="logos-monitor")
 
         central = QWidget()

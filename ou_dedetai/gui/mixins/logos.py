@@ -88,13 +88,22 @@ class LogosMixin(WindowBase):
             self._last_state = state
             self.refresh()
 
-    def _start_logos_if_needed(self) -> None:
-        """Start Logos unless it's running or starting. Looks afresh first: starting a second
-        Logos stops the one that's running (wineserver -k)."""
-        self.logos.monitor()
-        if self.logos.logos_state not in (State.RUNNING, State.STARTING):
+    def _start_logos_if_needed(self, link: Optional[str] = None) -> bool:
+        """Start Logos unless it's running or starting, with `link` on its command line.
+        True if this call started it.
+
+        Looks afresh first, and holds a lock while it checks and starts: a second start
+        would stop the Logos that's running (wineserver -k), and two clicks in quick
+        succession must not both see Logos stopped."""
+        with self._starting_logos:
+            self.logos.monitor()
+            if self.logos.logos_state in (State.RUNNING, State.STARTING):
+                return False
+            if link:
+                self.conf._overrides.logos_link = link
             self.signals.tray.emit()
-            self.logos.start()
+            self.logos.start()  # sets STARTING before it returns
+            return True
 
     def _wait_for_logos(self) -> bool:
         """Wait until Logos runs, or has clearly failed to start. Woken by the window's own
@@ -116,18 +125,16 @@ class LogosMixin(WindowBase):
             return
 
         def run():
-            self.logos.monitor()  # afresh: starting a second Logos would stop the running one
-            state = self.logos.logos_state
-            if state == State.STARTING and self._wait_for_logos():
-                state = State.RUNNING  # wait until it can take the link (Logos.exe <link>)
-            if state == State.RUNNING:
-                self._send_link(url)
-                return
             # Not running: Logos starts with the link on its command line, as the shortcut
             # does, so nothing has to wait for it.
-            self.conf._overrides.logos_link = url
-            self.signals.tray.emit()
-            self.logos.start()
+            if self._start_logos_if_needed(url):
+                return
+            if self._wait_for_logos():  # at once if it's running already
+                self._send_link(url)  # Logos.exe <link>, once Logos can take it
+                return
+            message = tr("Logos didn't start, so the link couldn't be opened.")
+            logging.warning(message)
+            self.signals.failed.emit(message)
         self.start_thread(run)
 
     def _send_link(self, url: str) -> None:
