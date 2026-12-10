@@ -1,6 +1,4 @@
-"""Look of the Qt windows: Faithlife's palette and type, native window frames.
-
-Colours follow Faithlife's own MIT-licensed UI library, styled-ui
+"""Colours follow Faithlife's own MIT-licensed UI library, styled-ui
 (https://github.com/Faithlife/styled-ui/blob/master/theme/core.js),
 darkened where needed so text passes WCAG contrast (4.5:1).
 """
