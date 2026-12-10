@@ -78,6 +78,9 @@ class MainWindow(
 
     def __init__(self, root: Root, ephemeral_config: EphemeralConfiguration, show: bool = True):
         self.status_gui = widgets.StatusGui()
+        # Before GuiApp.__init__: it starts background tasks, and start_thread's wrapper
+        # reports through these when a task ends, which can be before we get further.
+        self.signals = Signals()
         super().__init__(root, self.status_gui, ephemeral_config)
         self.root.setWindowTitle(constants.APP_NAME)
         self.root.setWindowIcon(style.app_icon())
@@ -92,7 +95,6 @@ class MainWindow(
         self._last_state: Optional[State] = None
         self._polling = False
         self._poller = ThreadPoolExecutor(max_workers=1, thread_name_prefix="logos-monitor")
-        self.signals = Signals()
 
         central = QWidget()
         central.setObjectName("od-root")
