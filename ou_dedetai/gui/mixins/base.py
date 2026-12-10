@@ -41,6 +41,7 @@ if TYPE_CHECKING:
         _last_state: Optional[State]
         _polling: bool
         _logos_checked: threading.Condition
+        _starting_logos: threading.Lock
         guide: InstallGuide
         monitor_timer: QTimer
         reading_card: QWidget
