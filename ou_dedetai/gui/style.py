@@ -1,13 +1,12 @@
-"""Look of the Qt windows: Faithlife's palette and type, native window frames.
-
-Colours follow Faithlife's own MIT-licensed UI library (Faithlife/styled-ui,
-theme/core.js), darkened where needed so text passes WCAG contrast (4.5:1).
+"""Colours follow Faithlife's own MIT-licensed UI library, styled-ui
+(https://github.com/Faithlife/styled-ui/blob/master/theme/core.js),
+darkened where needed so text passes WCAG contrast (4.5:1).
 """
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QCoreApplication, Qt
 from PySide6.QtGui import QColor, QFont, QIcon, QPalette, QPixmap
 
-from .. import constants
+from ou_dedetai import constants
 
 # Translation context of every window string (Qt Linguist files in ou_dedetai/i18n).
 CONTEXT = "OuDedetai"

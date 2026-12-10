@@ -1,4 +1,3 @@
-"""Choosing the Wine build."""
 import logging
 import os
 from pathlib import Path
@@ -6,12 +5,12 @@ from pathlib import Path
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QFileDialog, QMenu, QPushButton
 
-from ... import installer, network, utils, wine, wine_settings
-from ...logos import State
-from ..blocks import button
-from ..style import tr
-from .base import WindowBase
-from .updates import UPDATE_CHECK_ERRORS
+from ou_dedetai import installer, network, utils, wine, wine_settings
+from ou_dedetai.logos import State
+from ou_dedetai.gui.blocks import button
+from ou_dedetai.gui.style import tr
+from ou_dedetai.gui.mixins.base import WindowBase
+from ou_dedetai.gui.mixins.updates import UPDATE_CHECK_ERRORS
 
 
 class WineBuildsMixin(WindowBase):
@@ -73,7 +72,7 @@ class WineBuildsMixin(WindowBase):
 
     def use_wine_release(self, channel: str) -> None:
         if self.logos.logos_state in (State.RUNNING, State.STARTING):
-            self.status(tr("Close Logos before changing its Wine."), 0)
+            self.status(tr("Close Logos before changing its Wine build."), 0)
             return
         if not self.approve(tr("Switch Wine?"), tr(
                 "Ou Dedetai downloads this Wine build and uses it from now on. Wine updates will "
@@ -95,7 +94,7 @@ class WineBuildsMixin(WindowBase):
         if not filename:
             return
         if self.logos.logos_state in (State.RUNNING, State.STARTING):
-            self.status(tr("Close Logos before changing its Wine."), 0)
+            self.status(tr("Close Logos before changing its Wine build."), 0)
             return
 
         def run():

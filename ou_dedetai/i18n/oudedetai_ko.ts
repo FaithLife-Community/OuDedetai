@@ -4,6 +4,82 @@
   <context>
     <name>OuDedetai</name>
     <message>
+      <source>Question</source>
+      <translation>질문</translation>
+    </message>
+    <message>
+      <source>Information</source>
+      <translation>정보</translation>
+    </message>
+    <message>
+      <source>Licence agreement</source>
+      <translation>라이선스 계약</translation>
+    </message>
+    <message>
+      <source>I agree</source>
+      <translation>동의합니다</translation>
+    </message>
+    <message>
+      <source>{product} licence agreement</source>
+      <translation>{product} 라이선스 계약</translation>
+    </message>
+    <message>
+      <source>Please read {product}'s licence agreement. Installing needs you to accept it.</source>
+      <translation>{product}의 라이선스 계약을 읽어 주세요. 설치하려면 동의해야 합니다.</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>오류</translation>
+    </message>
+    <message>
+      <source>Wine default</source>
+      <translation>Wine 기본값</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>알 수 없음</translation>
+    </message>
+    <message>
+      <source>Closing Logos</source>
+      <translation>Logos 닫는 중</translation>
+    </message>
+    <message>
+      <source>Asking Logos to close…</source>
+      <translation>Logos에 종료를 요청하는 중…</translation>
+    </message>
+    <message>
+      <source>Force Logos to close…</source>
+      <translation>Logos 강제 종료…</translation>
+    </message>
+    <message>
+      <source>Stop waiting</source>
+      <translation>기다리지 않기</translation>
+    </message>
+    <message>
+      <source>Force Logos to close?</source>
+      <translation>Logos를 강제로 종료할까요?</translation>
+    </message>
+    <message>
+      <source>Forcing Logos to close stops it at once. Changes that haven't synced to your Faithlife account yet, or unsaved work, may be lost.</source>
+      <translation>강제 종료하면 Logos가 즉시 멈춥니다. 아직 Faithlife 계정과 동기화되지 않은 변경 사항이나 저장하지 않은 작업이 사라질 수 있습니다.</translation>
+    </message>
+    <message>
+      <source>Logos appears to be syncing or saving. Waiting for it to finish…</source>
+      <translation>Logos가 동기화하거나 저장하는 중인 것 같습니다. 끝날 때까지 기다리는 중…</translation>
+    </message>
+    <message>
+      <source>Logos hasn't closed. It may be asking you something: check its window.
+
+If its window has already gone, Logos is stuck shutting down and forcing it to close is safe.</source>
+      <translation>Logos가 닫히지 않았습니다. 무언가를 묻고 있을 수 있으니 창을 확인하세요.
+
+창이 이미 사라졌다면 Logos가 종료 중에 멈춘 것이므로 강제로 종료해도 안전합니다.</translation>
+    </message>
+    <message>
+      <source>Waiting for Logos to close…</source>
+      <translation>Logos가 닫히기를 기다리는 중…</translation>
+    </message>
+    <message>
       <source>Preparing</source>
       <translation>준비 중</translation>
     </message>
@@ -84,36 +160,56 @@
       <translation>그동안 컴퓨터를 사용하셔도 됩니다.</translation>
     </message>
     <message>
-      <source>Something went wrong</source>
-      <translation>문제가 발생했습니다</translation>
+      <source>What's happening</source>
+      <translation>진행 상황</translation>
     </message>
     <message>
-      <source>Install</source>
-      <translation>설치</translation>
+      <source>Installing {product}</source>
+      <translation>{product} 설치 중</translation>
     </message>
     <message>
-      <source>Choose options…</source>
-      <translation>옵션 선택…</translation>
+      <source>Done</source>
+      <translation>완료</translation>
+    </message>
+    <message>
+      <source>In progress</source>
+      <translation>진행 중</translation>
+    </message>
+    <message>
+      <source>Not started</source>
+      <translation>시작 안 함</translation>
     </message>
     <message>
       <source>Update</source>
       <translation>업데이트</translation>
     </message>
     <message>
+      <source>Akousousin</source>
+      <translation>Akousousin</translation>
+    </message>
+    <message>
+      <source>Read Aloud voices and dictation</source>
+      <translation>소리 내어 읽기 음성과 받아쓰기</translation>
+    </message>
+    <message>
+      <source>Akousousin is up to date</source>
+      <translation>Akousousin이 최신입니다</translation>
+    </message>
+    <message>
+      <source>Install</source>
+      <translation>설치</translation>
+    </message>
+    <message>
+      <source>Up to date</source>
+      <translation>최신</translation>
+    </message>
+    <message>
+      <source>Update Akousousin to {version}</source>
+      <translation>Akousousin을 {version}(으)로 업데이트</translation>
+    </message>
+    <message>
       <source>Stop</source>
       <translation>중지</translation>
-    </message>
-    <message>
-      <source>The arrow next to Run opens your Bible, today's reading or a saved layout. While Logos runs, Ou Dedetai sits in the system tray.</source>
-      <translation>실행 옆의 화살표로 성경, 오늘의 읽기, 저장된 레이아웃을 열 수 있습니다. Logos가 실행되는 동안 Ou Dedetai는 시스템 트레이에 있습니다.</translation>
-    </message>
-    <message>
-      <source>Run Logos</source>
-      <translation>Logos 실행</translation>
-    </message>
-    <message>
-      <source>The arrow offers more ways to start Logos</source>
-      <translation>화살표를 누르면 Logos를 시작하는 다른 방법이 나옵니다</translation>
     </message>
     <message>
       <source>Logos updates</source>
@@ -142,166 +238,6 @@
     <message>
       <source>Checks for updates when opened</source>
       <translation>열 때 업데이트 확인</translation>
-    </message>
-    <message>
-      <source>Work offline</source>
-      <translation>오프라인으로 작업</translation>
-    </message>
-    <message>
-      <source>Releases</source>
-      <translation>정식 버전</translation>
-    </message>
-    <message>
-      <source>Prereleases: help test the next version of Ou Dedetai and Wine</source>
-      <translation>사전 출시 버전: Ou Dedetai와 Wine의 다음 버전 테스트에 참여</translation>
-    </message>
-    <message>
-      <source>Open the full view when Ou Dedetai starts (reading plan, layouts, status)</source>
-      <translation>Ou Dedetai 시작 시 전체 보기 열기(읽기 계획, 레이아웃, 상태)</translation>
-    </message>
-    <message>
-      <source>Show developer and testing options</source>
-      <translation>개발 및 테스트 옵션 표시</translation>
-    </message>
-    <message>
-      <source>Prerelease (newest oinos build)</source>
-      <translation>사전 출시(최신 oinos 빌드)</translation>
-    </message>
-    <message>
-      <source>Stable (newest full release)</source>
-      <translation>안정(최신 정식 버전)</translation>
-    </message>
-    <message>
-      <source>Getting help</source>
-      <translation>도움 받기</translation>
-    </message>
-    <message>
-      <source>Reinstall desktop integrations</source>
-      <translation>데스크톱 통합 다시 설치</translation>
-    </message>
-    <message>
-      <source>Repair</source>
-      <translation>복구</translation>
-    </message>
-    <message>
-      <source>Your data</source>
-      <translation>내 데이터</translation>
-    </message>
-    <message>
-      <source>More</source>
-      <translation>더 보기</translation>
-    </message>
-    <message>
-      <source>Bible (your preferred Bible)</source>
-      <translation>성경(선호하는 성경)</translation>
-    </message>
-    <message>
-      <source>Saved layouts</source>
-      <translation>저장된 레이아웃</translation>
-    </message>
-    <message>
-      <source>Not installed yet</source>
-      <translation>아직 설치되지 않음</translation>
-    </message>
-    <message>
-      <source>Choose a Wine build…</source>
-      <translation>Wine 빌드 선택…</translation>
-    </message>
-    <message>
-      <source>Choose a Wine build</source>
-      <translation>Wine 빌드 선택</translation>
-    </message>
-    <message>
-      <source>Wine runner (*.AppImage *.tar.xz *.tar.gz *.tgz);;All files (*)</source>
-      <translation>Wine 실행기 (*.AppImage *.tar.xz *.tar.gz *.tgz);;모든 파일 (*)</translation>
-    </message>
-    <message>
-      <source>Run a Windows program</source>
-      <translation>Windows 프로그램 실행</translation>
-    </message>
-    <message>
-      <source>Windows programs (*.exe *.msi);;All files (*)</source>
-      <translation>Windows 프로그램 (*.exe *.msi);;모든 파일 (*)</translation>
-    </message>
-    <message>
-      <source>Closing Logos</source>
-      <translation>Logos 닫는 중</translation>
-    </message>
-    <message>
-      <source>Asking Logos to close…</source>
-      <translation>Logos에 종료를 요청하는 중…</translation>
-    </message>
-    <message>
-      <source>Force Logos to close…</source>
-      <translation>Logos 강제 종료…</translation>
-    </message>
-    <message>
-      <source>Stop waiting</source>
-      <translation>기다리지 않기</translation>
-    </message>
-    <message>
-      <source>Force Logos to close?</source>
-      <translation>Logos를 강제로 종료할까요?</translation>
-    </message>
-    <message>
-      <source>Forcing Logos to close stops it at once. Changes that haven't synced to your Faithlife account yet, or unsaved work, may be lost.</source>
-      <translation>강제 종료하면 Logos가 즉시 멈춥니다. 아직 Faithlife 계정과 동기화되지 않은 변경 사항이나 저장하지 않은 작업이 사라질 수 있습니다.</translation>
-    </message>
-    <message>
-      <source>Stop Logos</source>
-      <translation>Logos 중지</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai…</source>
-      <translation>Ou Dedetai…</translation>
-    </message>
-    <message>
-      <source>Troubleshooting…</source>
-      <translation>문제 해결…</translation>
-    </message>
-    <message>
-      <source>Wine default</source>
-      <translation>Wine 기본값</translation>
-    </message>
-    <message>
-      <source>Unknown</source>
-      <translation>알 수 없음</translation>
-    </message>
-    <message>
-      <source>What's happening</source>
-      <translation>진행 상황</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai sets up Wine and installs Logos for you. You'll sign in to your Faithlife account at the end.</source>
-      <translation>Ou Dedetai가 Wine을 설정하고 Logos를 설치합니다. 마지막에 Faithlife 계정에 로그인합니다.</translation>
-    </message>
-    <message>
-      <source>Full view and settings…</source>
-      <translation>전체 보기 및 설정…</translation>
-    </message>
-    <message>
-      <source>Logos on Linux</source>
-      <translation>Linux의 Logos</translation>
-    </message>
-    <message>
-      <source>Home</source>
-      <translation>홈</translation>
-    </message>
-    <message>
-      <source>Settings</source>
-      <translation>설정</translation>
-    </message>
-    <message>
-      <source>Troubleshooting</source>
-      <translation>문제 해결</translation>
-    </message>
-    <message>
-      <source>Simple view</source>
-      <translation>간단히 보기</translation>
-    </message>
-    <message>
-      <source>Plan progress</source>
-      <translation>계획 진행률</translation>
     </message>
     <message>
       <source>Looking after Logos</source>
@@ -352,12 +288,124 @@
       <translation>KRunner, 찾아보기 단축키, 읽기 계획, 위젯</translation>
     </message>
     <message>
-      <source>Akousousin</source>
-      <translation>Akousousin</translation>
+      <source>Offline</source>
+      <translation>오프라인</translation>
     </message>
     <message>
-      <source>Read Aloud voices and dictation</source>
-      <translation>소리 내어 읽기 음성과 받아쓰기</translation>
+      <source>Online</source>
+      <translation>온라인</translation>
+    </message>
+    <message>
+      <source>Recreate</source>
+      <translation>다시 만들기</translation>
+    </message>
+    <message>
+      <source>Logos updates itself</source>
+      <translation>Logos가 스스로 업데이트합니다</translation>
+    </message>
+    <message>
+      <source>Ou Dedetai updates Logos</source>
+      <translation>Ou Dedetai가 Logos를 업데이트합니다</translation>
+    </message>
+    <message>
+      <source>All {total} needed are applied</source>
+      <translation>필요한 {total}개가 모두 적용됨</translation>
+    </message>
+    <message>
+      <source>Not yet: {names}</source>
+      <translation>아직 안 됨: {names}</translation>
+    </message>
+    <message>
+      <source>{ok} of {total} needed are applied</source>
+      <translation>필요한 {total}개 중 {ok}개 적용됨</translation>
+    </message>
+    <message>
+      <source>Plan progress</source>
+      <translation>계획 진행률</translation>
+    </message>
+    <message>
+      <source>Installed</source>
+      <translation>설치됨</translation>
+    </message>
+    <message>
+      <source>App menu shortcuts and the Logos link handler recreated for this install.</source>
+      <translation>이 설치에 대해 앱 메뉴 바로 가기와 Logos 링크 처리기를 다시 만들었습니다.</translation>
+    </message>
+    <message>
+      <source>Reading plan</source>
+      <translation>읽기 계획</translation>
+    </message>
+    <message>
+      <source>Today's devotional</source>
+      <translation>오늘의 묵상</translation>
+    </message>
+    <message>
+      <source>Mark readings done in Logos.</source>
+      <translation>읽은 항목은 Logos에서 완료로 표시하세요.</translation>
+    </message>
+    <message>
+      <source>Desktop integrations are up to date</source>
+      <translation>데스크톱 통합이 최신입니다</translation>
+    </message>
+    <message>
+      <source>Bible (your preferred Bible)</source>
+      <translation>성경(선호하는 성경)</translation>
+    </message>
+    <message>
+      <source>Saved layouts</source>
+      <translation>저장된 레이아웃</translation>
+    </message>
+    <message>
+      <source>Blank (no panels open)</source>
+      <translation>빈 레이아웃(열린 패널 없음)</translation>
+    </message>
+    <message>
+      <source>Blank: save an empty layout named “Blank” in Logos first</source>
+      <translation>빈 레이아웃: 먼저 Logos에서 “Blank”라는 이름의 빈 레이아웃을 저장하세요</translation>
+    </message>
+    <message>
+      <source>None found (needs the desktop integrations)</source>
+      <translation>없음(데스크톱 통합 필요)</translation>
+    </message>
+    <message>
+      <source>None saved yet</source>
+      <translation>아직 저장된 것이 없음</translation>
+    </message>
+    <message>
+      <source>Today's reading: {reading}</source>
+      <translation>오늘의 읽기: {reading}</translation>
+    </message>
+    <message>
+      <source>Work offline</source>
+      <translation>오프라인으로 작업</translation>
+    </message>
+    <message>
+      <source>Releases</source>
+      <translation>정식 버전</translation>
+    </message>
+    <message>
+      <source>Prereleases: help test the next version of Ou Dedetai and Wine</source>
+      <translation>사전 출시 버전: Ou Dedetai와 Wine의 다음 버전 테스트에 참여</translation>
+    </message>
+    <message>
+      <source>Open the full view when Ou Dedetai starts (reading plan, layouts, status)</source>
+      <translation>Ou Dedetai 시작 시 전체 보기 열기(읽기 계획, 레이아웃, 상태)</translation>
+    </message>
+    <message>
+      <source>Show developer and testing options</source>
+      <translation>개발 및 테스트 옵션 표시</translation>
+    </message>
+    <message>
+      <source>Prerelease (newest oinos build)</source>
+      <translation>사전 출시(최신 oinos 빌드)</translation>
+    </message>
+    <message>
+      <source>Stable (newest full release)</source>
+      <translation>안정(최신 정식 버전)</translation>
+    </message>
+    <message>
+      <source>Settings</source>
+      <translation>설정</translation>
     </message>
     <message>
       <source>What Ou Dedetai sets in Wine for Logos, and why.</source>
@@ -396,10 +444,6 @@
       <translation>그래픽 렌더러</translation>
     </message>
     <message>
-      <source>Vulkan (wined3d)</source>
-      <translation>Vulkan(wined3d)</translation>
-    </message>
-    <message>
       <source>GDI (no 3D)</source>
       <translation>GDI(3D 없음)</translation>
     </message>
@@ -428,164 +472,12 @@
       <translation>명령줄: oudedetai --show-wine-config, oudedetai --wine winecfg</translation>
     </message>
     <message>
-      <source>Health checks</source>
-      <translation>상태 점검</translation>
-    </message>
-    <message>
-      <source>Check again</source>
-      <translation>다시 확인</translation>
-    </message>
-    <message>
-      <source>Logos's own logging (for Faithlife support)</source>
-      <translation>Logos 자체 로그(Faithlife 지원용)</translation>
-    </message>
-    <message>
-      <source>Rebuild the index</source>
-      <translation>인덱스 다시 만들기</translation>
-    </message>
-    <message>
-      <source>Blank (no panels open)</source>
-      <translation>빈 레이아웃(열린 패널 없음)</translation>
-    </message>
-    <message>
-      <source>Blank: save an empty layout named “Blank” in Logos first</source>
-      <translation>빈 레이아웃: 먼저 Logos에서 “Blank”라는 이름의 빈 레이아웃을 저장하세요</translation>
-    </message>
-    <message>
-      <source>Offline mode is on</source>
-      <translation>오프라인 모드가 켜져 있습니다</translation>
-    </message>
-    <message>
-      <source>Checking for updates…</source>
-      <translation>업데이트 확인 중…</translation>
-    </message>
-    <message>
-      <source>Running</source>
-      <translation>실행 중</translation>
-    </message>
-    <message>
-      <source>Offline mode is on: installing needs a connection.</source>
-      <translation>오프라인 모드가 켜져 있습니다. 설치하려면 연결이 필요합니다.</translation>
-    </message>
-    <message>
-      <source>Needs an internet connection.</source>
-      <translation>인터넷 연결이 필요합니다.</translation>
-    </message>
-    <message>
-      <source>Offline</source>
-      <translation>오프라인</translation>
-    </message>
-    <message>
-      <source>Online</source>
-      <translation>온라인</translation>
-    </message>
-    <message>
       <source>Needed for Logos</source>
       <translation>Logos에 필요</translation>
     </message>
     <message>
       <source>Being reviewed</source>
       <translation>검토 중</translation>
-    </message>
-    <message>
-      <source>Checking…</source>
-      <translation>확인 중…</translation>
-    </message>
-    <message>
-      <source>Logos updates itself</source>
-      <translation>Logos가 스스로 업데이트합니다</translation>
-    </message>
-    <message>
-      <source>Installed</source>
-      <translation>설치됨</translation>
-    </message>
-    <message>
-      <source>Up to date</source>
-      <translation>최신</translation>
-    </message>
-    <message>
-      <source>Offline mode is on, so Ou Dedetai won't check for updates.</source>
-      <translation>오프라인 모드가 켜져 있어 Ou Dedetai가 업데이트를 확인하지 않습니다.</translation>
-    </message>
-    <message>
-      <source>App menu shortcuts and the Logos link handler recreated for this install.</source>
-      <translation>이 설치에 대해 앱 메뉴 바로 가기와 Logos 링크 처리기를 다시 만들었습니다.</translation>
-    </message>
-    <message>
-      <source>Newest prerelease</source>
-      <translation>최신 사전 출시</translation>
-    </message>
-    <message>
-      <source>Newest release</source>
-      <translation>최신 정식 버전</translation>
-    </message>
-    <message>
-      <source>Close Logos before changing its Wine.</source>
-      <translation>Wine을 바꾸기 전에 Logos를 닫으세요.</translation>
-    </message>
-    <message>
-      <source>Switch Wine?</source>
-      <translation>Wine을 바꿀까요?</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai downloads this Wine build and uses it from now on. Wine updates will then follow the same kind of build (prereleases or releases).</source>
-      <translation>Ou Dedetai가 이 Wine 빌드를 다운로드하여 앞으로 사용합니다. 이후 Wine 업데이트는 같은 종류의 빌드(사전 출시 또는 정식 버전)를 따릅니다.</translation>
-    </message>
-    <message>
-      <source>Wine switched.</source>
-      <translation>Wine을 바꿨습니다.</translation>
-    </message>
-    <message>
-      <source>Logos appears to be syncing or saving. Waiting for it to finish…</source>
-      <translation>Logos가 동기화하거나 저장하는 중인 것 같습니다. 끝날 때까지 기다리는 중…</translation>
-    </message>
-    <message>
-      <source>Logos is running</source>
-      <translation>Logos 실행 중</translation>
-    </message>
-    <message>
-      <source>Logos is starting…</source>
-      <translation>Logos 시작 중…</translation>
-    </message>
-    <message>
-      <source>Logos is still running.</source>
-      <translation>Logos가 아직 실행 중입니다.</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai looks after Logos while it runs and tidies up when Logos closes. Without it, Logos keeps running with no tray icon to stop it. It's safest to close Logos first.</source>
-      <translation>Ou Dedetai는 Logos가 실행되는 동안 관리하고, Logos가 닫히면 정리합니다. Ou Dedetai가 없으면 Logos는 중지할 트레이 아이콘 없이 계속 실행됩니다. Logos를 먼저 닫는 것이 가장 안전합니다.</translation>
-    </message>
-    <message>
-      <source>Close Logos and quit</source>
-      <translation>Logos 닫고 종료</translation>
-    </message>
-    <message>
-      <source>Quit anyway</source>
-      <translation>그래도 종료</translation>
-    </message>
-    <message>
-      <source>Installing {product}</source>
-      <translation>{product} 설치 중</translation>
-    </message>
-    <message>
-      <source>Done</source>
-      <translation>완료</translation>
-    </message>
-    <message>
-      <source>Something went wrong: {error}</source>
-      <translation>문제가 발생했습니다: {error}</translation>
-    </message>
-    <message>
-      <source>{error}
-
-The log has the details; Troubleshooting → Save a support report collects it.</source>
-      <translation>{error}
-
-자세한 내용은 로그에 있습니다. 문제 해결 → 지원 보고서 저장으로 모을 수 있습니다.</translation>
-    </message>
-    <message>
-      <source>Recreate</source>
-      <translation>다시 만들기</translation>
     </message>
     <message>
       <source>Re-apply settings</source>
@@ -608,6 +500,122 @@ The log has the details; Troubleshooting → Save a support report collects it.<
       <translation>접두사 폴더 열기</translation>
     </message>
     <message>
+      <source>Install Logos first.</source>
+      <translation>먼저 Logos를 설치하세요.</translation>
+    </message>
+    <message>
+      <source>Now: {renderer}</source>
+      <translation>현재: {renderer}</translation>
+    </message>
+    <message>
+      <source>Under review</source>
+      <translation>검토 중</translation>
+    </message>
+    <message>
+      <source>Applied</source>
+      <translation>적용됨</translation>
+    </message>
+    <message>
+      <source>Different</source>
+      <translation>다름</translation>
+    </message>
+    <message>
+      <source>Not set</source>
+      <translation>설정 안 됨</translation>
+    </message>
+    <message>
+      <source>Not needed with this Wine</source>
+      <translation>이 Wine에서는 필요 없음</translation>
+    </message>
+    <message>
+      <source>Skipped</source>
+      <translation>건너뜀</translation>
+    </message>
+    <message>
+      <source>Choose options…</source>
+      <translation>옵션 선택…</translation>
+    </message>
+    <message>
+      <source>The arrow next to Run opens your Bible, today's reading or a saved layout. While Logos runs, Ou Dedetai sits in the system tray.</source>
+      <translation>실행 옆의 화살표로 성경, 오늘의 읽기, 저장된 레이아웃을 열 수 있습니다. Logos가 실행되는 동안 Ou Dedetai는 시스템 트레이에 있습니다.</translation>
+    </message>
+    <message>
+      <source>Run Logos</source>
+      <translation>Logos 실행</translation>
+    </message>
+    <message>
+      <source>The arrow offers more ways to start Logos</source>
+      <translation>화살표를 누르면 Logos를 시작하는 다른 방법이 나옵니다</translation>
+    </message>
+    <message>
+      <source>Ou Dedetai sets up Wine and installs Logos for you. You'll sign in to your Faithlife account at the end.</source>
+      <translation>Ou Dedetai가 Wine을 설정하고 Logos를 설치합니다. 마지막에 Faithlife 계정에 로그인합니다.</translation>
+    </message>
+    <message>
+      <source>Full view and settings…</source>
+      <translation>전체 보기 및 설정…</translation>
+    </message>
+    <message>
+      <source>Ou Dedetai {version} · community supported</source>
+      <translation>Ou Dedetai {version} · 커뮤니티 지원</translation>
+    </message>
+    <message>
+      <source>Start as usual</source>
+      <translation>평소처럼 시작</translation>
+    </message>
+    <message>
+      <source>Getting help</source>
+      <translation>도움 받기</translation>
+    </message>
+    <message>
+      <source>Reinstall desktop integrations</source>
+      <translation>데스크톱 통합 다시 설치</translation>
+    </message>
+    <message>
+      <source>Repair</source>
+      <translation>복구</translation>
+    </message>
+    <message>
+      <source>Your data</source>
+      <translation>내 데이터</translation>
+    </message>
+    <message>
+      <source>More</source>
+      <translation>더 보기</translation>
+    </message>
+    <message>
+      <source>Run a Windows program</source>
+      <translation>Windows 프로그램 실행</translation>
+    </message>
+    <message>
+      <source>Windows programs (*.exe *.msi);;All files (*)</source>
+      <translation>Windows 프로그램 (*.exe *.msi);;모든 파일 (*)</translation>
+    </message>
+    <message>
+      <source>Troubleshooting</source>
+      <translation>문제 해결</translation>
+    </message>
+    <message>
+      <source>Health checks</source>
+      <translation>상태 점검</translation>
+    </message>
+    <message>
+      <source>Check again</source>
+      <translation>다시 확인</translation>
+    </message>
+    <message>
+      <source>Logos's own logging (for Faithlife support)</source>
+      <translation>Logos 자체 로그(Faithlife 지원용)</translation>
+    </message>
+    <message>
+      <source>Rebuild the index</source>
+      <translation>인덱스 다시 만들기</translation>
+    </message>
+    <message>
+      <source>Checking…</source>
+      <translation>확인 중…</translation>
+    </message>
+    <message>
       <source>Save a support report…</source>
       <translation>지원 보고서 저장…</translation>
     </message>
@@ -626,42 +634,6 @@ The log has the details; Troubleshooting → Save a support report collects it.<
     <message>
       <source>Edit the config file…</source>
       <translation>설정 파일 편집…</translation>
-    </message>
-    <message>
-      <source>None found (needs the desktop integrations)</source>
-      <translation>없음(데스크톱 통합 필요)</translation>
-    </message>
-    <message>
-      <source>None saved yet</source>
-      <translation>아직 저장된 것이 없음</translation>
-    </message>
-    <message>
-      <source>Starting…</source>
-      <translation>시작 중…</translation>
-    </message>
-    <message>
-      <source>Ready</source>
-      <translation>준비됨</translation>
-    </message>
-    <message>
-      <source>Install {product}</source>
-      <translation>{product} 설치</translation>
-    </message>
-    <message>
-      <source>Close Logos first</source>
-      <translation>먼저 Logos를 닫으세요</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai updates Logos</source>
-      <translation>Ou Dedetai가 Logos를 업데이트합니다</translation>
-    </message>
-    <message>
-      <source>Install Logos first.</source>
-      <translation>먼저 Logos를 설치하세요.</translation>
-    </message>
-    <message>
-      <source>Now: {renderer}</source>
-      <translation>현재: {renderer}</translation>
     </message>
     <message>
       <source>Logos is installed</source>
@@ -684,60 +656,8 @@ The log has the details; Troubleshooting → Save a support report collects it.<
       <translation>종료하기</translation>
     </message>
     <message>
-      <source>Reading plan</source>
-      <translation>읽기 계획</translation>
-    </message>
-    <message>
-      <source>Today's devotional</source>
-      <translation>오늘의 묵상</translation>
-    </message>
-    <message>
-      <source>Mark readings done in Logos.</source>
-      <translation>읽은 항목은 Logos에서 완료로 표시하세요.</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai is up to date</source>
-      <translation>Ou Dedetai가 최신입니다</translation>
-    </message>
-    <message>
-      <source>Akousousin is up to date</source>
-      <translation>Akousousin이 최신입니다</translation>
-    </message>
-    <message>
-      <source>Desktop integrations are up to date</source>
-      <translation>데스크톱 통합이 최신입니다</translation>
-    </message>
-    <message>
-      <source>Everything is up to date.</source>
-      <translation>모두 최신입니다.</translation>
-    </message>
-    <message>
       <source>winetricks isn't available with this Wine build.</source>
       <translation>이 Wine 빌드에서는 winetricks를 사용할 수 없습니다.</translation>
-    </message>
-    <message>
-      <source>Logos hasn't closed. It may be asking you something: check its window.
-
-If its window has already gone, Logos is stuck shutting down and forcing it to close is safe.</source>
-      <translation>Logos가 닫히지 않았습니다. 무언가를 묻고 있을 수 있으니 창을 확인하세요.
-
-창이 이미 사라졌다면 Logos가 종료 중에 멈춘 것이므로 강제로 종료해도 안전합니다.</translation>
-    </message>
-    <message>
-      <source>Waiting for Logos to close…</source>
-      <translation>Logos가 닫히기를 기다리는 중…</translation>
-    </message>
-    <message>
-      <source>In progress</source>
-      <translation>진행 중</translation>
-    </message>
-    <message>
-      <source>Not started</source>
-      <translation>시작 안 함</translation>
-    </message>
-    <message>
-      <source>Ou Dedetai {version} · community supported</source>
-      <translation>Ou Dedetai {version} · 커뮤니티 지원</translation>
     </message>
     <message>
       <source>Remove the library catalog</source>
@@ -764,16 +684,8 @@ If its window has already gone, Logos is stuck shutting down and forcing it to c
       <translation>모두 제거…</translation>
     </message>
     <message>
-      <source>Start as usual</source>
-      <translation>평소처럼 시작</translation>
-    </message>
-    <message>
-      <source>Run {product}</source>
-      <translation>{product} 실행</translation>
-    </message>
-    <message>
-      <source>Under review</source>
-      <translation>검토 중</translation>
+      <source>Not installed yet</source>
+      <translation>아직 설치되지 않음</translation>
     </message>
     <message>
       <source>Wine settings</source>
@@ -784,64 +696,12 @@ If its window has already gone, Logos is stuck shutting down and forcing it to c
       <translation>그래픽(OpenGL)</translation>
     </message>
     <message>
+      <source>Offline mode is on</source>
+      <translation>오프라인 모드가 켜져 있습니다</translation>
+    </message>
+    <message>
       <source>Not installed</source>
       <translation>설치 안 됨</translation>
-    </message>
-    <message>
-      <source>Update Wine to the recommended build</source>
-      <translation>Wine을 권장 빌드로 업데이트</translation>
-    </message>
-    <message>
-      <source>Wine is up to date</source>
-      <translation>Wine이 최신입니다</translation>
-    </message>
-    <message>
-      <source>Update Logos</source>
-      <translation>Logos 업데이트</translation>
-    </message>
-    <message>
-      <source>Logos is up to date</source>
-      <translation>Logos가 최신입니다</translation>
-    </message>
-    <message>
-      <source>A file on this computer (AppImage or tarball)…</source>
-      <translation>이 컴퓨터의 파일(AppImage 또는 tarball)…</translation>
-    </message>
-    <message>
-      <source> (in use)</source>
-      <translation> (사용 중)</translation>
-    </message>
-    <message>
-      <source>Setting up {name}…</source>
-      <translation>{name} 설정 중…</translation>
-    </message>
-    <message>
-      <source>Quit Ou Dedetai</source>
-      <translation>Ou Dedetai 종료</translation>
-    </message>
-    <message>
-      <source>All {total} needed are applied</source>
-      <translation>필요한 {total}개가 모두 적용됨</translation>
-    </message>
-    <message>
-      <source>Applied</source>
-      <translation>적용됨</translation>
-    </message>
-    <message>
-      <source>Different</source>
-      <translation>다름</translation>
-    </message>
-    <message>
-      <source>Not set</source>
-      <translation>설정 안 됨</translation>
-    </message>
-    <message>
-      <source>Not needed with this Wine</source>
-      <translation>이 Wine에서는 필요 없음</translation>
-    </message>
-    <message>
-      <source>Skipped</source>
-      <translation>건너뜀</translation>
     </message>
     <message>
       <source>A Wine server from an earlier session is still running</source>
@@ -860,16 +720,52 @@ If its window has already gone, Logos is stuck shutting down and forcing it to c
       <translation>OpenGL 3.2 이상이 필요합니다</translation>
     </message>
     <message>
+      <source>winetricks isn't available: {error}</source>
+      <translation>winetricks를 사용할 수 없습니다: {error}</translation>
+    </message>
+    <message>
+      <source>Not applied: {names}</source>
+      <translation>적용 안 됨: {names}</translation>
+    </message>
+    <message>
+      <source>Checking for updates…</source>
+      <translation>업데이트 확인 중…</translation>
+    </message>
+    <message>
+      <source>Offline mode is on, so Ou Dedetai won't check for updates.</source>
+      <translation>오프라인 모드가 켜져 있어 Ou Dedetai가 업데이트를 확인하지 않습니다.</translation>
+    </message>
+    <message>
+      <source>Ou Dedetai is up to date</source>
+      <translation>Ou Dedetai가 최신입니다</translation>
+    </message>
+    <message>
+      <source>Everything is up to date.</source>
+      <translation>모두 최신입니다.</translation>
+    </message>
+    <message>
+      <source>Update Wine to the recommended build</source>
+      <translation>Wine을 권장 빌드로 업데이트</translation>
+    </message>
+    <message>
+      <source>Wine is up to date</source>
+      <translation>Wine이 최신입니다</translation>
+    </message>
+    <message>
+      <source>Update Logos</source>
+      <translation>Logos 업데이트</translation>
+    </message>
+    <message>
+      <source>Logos is up to date</source>
+      <translation>Logos가 최신입니다</translation>
+    </message>
+    <message>
       <source>Update Wine to {build}</source>
       <translation>Wine을 {build}(으)로 업데이트</translation>
     </message>
     <message>
       <source>Update Ou Dedetai to {version}</source>
       <translation>Ou Dedetai를 {version}(으)로 업데이트</translation>
-    </message>
-    <message>
-      <source>Update Akousousin to {version}</source>
-      <translation>Akousousin을 {version}(으)로 업데이트</translation>
     </message>
     <message>
       <source>Update the desktop integrations to {version}</source>
@@ -884,60 +780,96 @@ If its window has already gone, Logos is stuck shutting down and forcing it to c
       <translation>사용 가능한 업데이트: {names}</translation>
     </message>
     <message>
-      <source>Today's reading: {reading}</source>
-      <translation>오늘의 읽기: {reading}</translation>
-    </message>
-    <message>
       <source>{update} (close Logos first)</source>
       <translation>{update}(먼저 Logos를 닫으세요)</translation>
     </message>
     <message>
-      <source>version {version}</source>
-      <translation>버전 {version}</translation>
+      <source>Choose a Wine build…</source>
+      <translation>Wine 빌드 선택…</translation>
     </message>
     <message>
-      <source>winetricks isn't available: {error}</source>
-      <translation>winetricks를 사용할 수 없습니다: {error}</translation>
+      <source>Choose a Wine build</source>
+      <translation>Wine 빌드 선택</translation>
     </message>
     <message>
-      <source>Not yet: {names}</source>
-      <translation>아직 안 됨: {names}</translation>
+      <source>Wine runner (*.AppImage *.tar.xz *.tar.gz *.tgz);;All files (*)</source>
+      <translation>Wine 실행기 (*.AppImage *.tar.xz *.tar.gz *.tgz);;모든 파일 (*)</translation>
     </message>
     <message>
-      <source>Not applied: {names}</source>
-      <translation>적용 안 됨: {names}</translation>
+      <source>Newest prerelease</source>
+      <translation>최신 사전 출시</translation>
     </message>
     <message>
-      <source>{ok} of {total} needed are applied</source>
-      <translation>필요한 {total}개 중 {ok}개 적용됨</translation>
+      <source>Newest release</source>
+      <translation>최신 정식 버전</translation>
     </message>
     <message>
-      <source>Question</source>
-      <translation>질문</translation>
+      <source>Close Logos before changing its Wine build.</source>
+      <translation>Wine 빌드를 바꾸기 전에 Logos를 닫으세요.</translation>
     </message>
     <message>
-      <source>Information</source>
-      <translation>정보</translation>
+      <source>Switch Wine?</source>
+      <translation>Wine을 바꿀까요?</translation>
     </message>
     <message>
-      <source>Licence agreement</source>
-      <translation>라이선스 계약</translation>
+      <source>Ou Dedetai downloads this Wine build and uses it from now on. Wine updates will then follow the same kind of build (prereleases or releases).</source>
+      <translation>Ou Dedetai가 이 Wine 빌드를 다운로드하여 앞으로 사용합니다. 이후 Wine 업데이트는 같은 종류의 빌드(사전 출시 또는 정식 버전)를 따릅니다.</translation>
     </message>
     <message>
-      <source>I agree</source>
-      <translation>동의합니다</translation>
+      <source>Wine switched.</source>
+      <translation>Wine을 바꿨습니다.</translation>
     </message>
     <message>
-      <source>{product} licence agreement</source>
-      <translation>{product} 라이선스 계약</translation>
+      <source>A file on this computer (AppImage or tarball)…</source>
+      <translation>이 컴퓨터의 파일(AppImage 또는 tarball)…</translation>
     </message>
     <message>
-      <source>Please read {product}'s licence agreement. Installing needs you to accept it.</source>
-      <translation>{product}의 라이선스 계약을 읽어 주세요. 설치하려면 동의해야 합니다.</translation>
+      <source> (in use)</source>
+      <translation> (사용 중)</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>오류</translation>
+      <source>Setting up {name}…</source>
+      <translation>{name} 설정 중…</translation>
+    </message>
+    <message>
+      <source>Stop Logos</source>
+      <translation>Logos 중지</translation>
+    </message>
+    <message>
+      <source>Ou Dedetai…</source>
+      <translation>Ou Dedetai…</translation>
+    </message>
+    <message>
+      <source>Troubleshooting…</source>
+      <translation>문제 해결…</translation>
+    </message>
+    <message>
+      <source>Logos is running</source>
+      <translation>Logos 실행 중</translation>
+    </message>
+    <message>
+      <source>Logos is starting…</source>
+      <translation>Logos 시작 중…</translation>
+    </message>
+    <message>
+      <source>Logos is still running.</source>
+      <translation>Logos가 아직 실행 중입니다.</translation>
+    </message>
+    <message>
+      <source>Ou Dedetai looks after Logos while it runs and tidies up when Logos closes. Without it, Logos keeps running with no tray icon to stop it. It's safest to close Logos first.</source>
+      <translation>Ou Dedetai는 Logos가 실행되는 동안 관리하고, Logos가 닫히면 정리합니다. Ou Dedetai가 없으면 Logos는 중지할 트레이 아이콘 없이 계속 실행됩니다. Logos를 먼저 닫는 것이 가장 안전합니다.</translation>
+    </message>
+    <message>
+      <source>Close Logos and quit</source>
+      <translation>Logos 닫고 종료</translation>
+    </message>
+    <message>
+      <source>Quit anyway</source>
+      <translation>그래도 종료</translation>
+    </message>
+    <message>
+      <source>Quit Ou Dedetai</source>
+      <translation>Ou Dedetai 종료</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -952,10 +884,6 @@ If its window has already gone, Logos is stuck shutting down and forcing it to c
       <translation>제품:</translation>
     </message>
     <message>
-      <source>Version:</source>
-      <translation>버전:</translation>
-    </message>
-    <message>
       <source>Release:</source>
       <translation>릴리스:</translation>
     </message>
@@ -964,8 +892,68 @@ If its window has already gone, Logos is stuck shutting down and forcing it to c
       <translation>Wine:</translation>
     </message>
     <message>
-      <source>Install system packages:</source>
-      <translation>시스템 패키지 설치:</translation>
+      <source>Something went wrong</source>
+      <translation>문제가 발생했습니다</translation>
+    </message>
+    <message>
+      <source>Logos on Linux</source>
+      <translation>Linux의 Logos</translation>
+    </message>
+    <message>
+      <source>Home</source>
+      <translation>홈</translation>
+    </message>
+    <message>
+      <source>Simple view</source>
+      <translation>간단히 보기</translation>
+    </message>
+    <message>
+      <source>Running</source>
+      <translation>실행 중</translation>
+    </message>
+    <message>
+      <source>Offline mode is on: installing needs a connection.</source>
+      <translation>오프라인 모드가 켜져 있습니다. 설치하려면 연결이 필요합니다.</translation>
+    </message>
+    <message>
+      <source>Needs an internet connection.</source>
+      <translation>인터넷 연결이 필요합니다.</translation>
+    </message>
+    <message>
+      <source>Something went wrong: {error}</source>
+      <translation>문제가 발생했습니다: {error}</translation>
+    </message>
+    <message>
+      <source>{error}
+
+The log has the details; Troubleshooting → Save a support report collects it.</source>
+      <translation>{error}
+
+자세한 내용은 로그에 있습니다. 문제 해결 → 지원 보고서 저장으로 모을 수 있습니다.</translation>
+    </message>
+    <message>
+      <source>Starting…</source>
+      <translation>시작 중…</translation>
+    </message>
+    <message>
+      <source>Ready</source>
+      <translation>준비됨</translation>
+    </message>
+    <message>
+      <source>Install {product}</source>
+      <translation>{product} 설치</translation>
+    </message>
+    <message>
+      <source>Close Logos first</source>
+      <translation>먼저 Logos를 닫으세요</translation>
+    </message>
+    <message>
+      <source>Run {product}</source>
+      <translation>{product} 실행</translation>
+    </message>
+    <message>
+      <source>version {version}</source>
+      <translation>버전 {version}</translation>
     </message>
     <message>
       <source>Printing through GDI</source>

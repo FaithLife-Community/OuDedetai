@@ -7,19 +7,19 @@ import threading
 from pathlib import Path
 from typing import Callable, Tuple
 
-from . import cli, database_faithlife_notes, database_faithlife_catalog
-from . import database
-from . import constants
-from .gui.app import start_gui_app
-from . import markdown
-from . import msg
-from . import system
-from . import tui_app
-from . import utils
-from .app import UserExitedFromAsk
-from .cli_parser import get_parser, od_parse_args
-from .config import EphemeralConfiguration, PersistentConfiguration, get_wine_prefix_path
-from .repair import detect_and_recover
+from ou_dedetai import cli, database_faithlife_notes, database_faithlife_catalog
+from ou_dedetai import database
+from ou_dedetai import constants
+from ou_dedetai.gui.app import start_gui_app
+from ou_dedetai import markdown
+from ou_dedetai import msg
+from ou_dedetai import system
+from ou_dedetai import tui_app
+from ou_dedetai import utils
+from ou_dedetai.app import UserExitedFromAsk
+from ou_dedetai.cli_parser import get_parser, od_parse_args
+from ou_dedetai.config import EphemeralConfiguration, PersistentConfiguration, get_wine_prefix_path
+from ou_dedetai.repair import detect_and_recover
 
 
 # Begin Program Actions
@@ -255,7 +255,7 @@ def _offline_mode(ephemeral_config: EphemeralConfiguration) -> bool:
     if ephemeral_config.offline:
         return True
     try:
-        return PersistentConfiguration.load_from_path(ephemeral_config.config_path).offline_mode
+        return bool(PersistentConfiguration.load_from_path(ephemeral_config.config_path).offline_mode)
     except Exception:
         return False
 

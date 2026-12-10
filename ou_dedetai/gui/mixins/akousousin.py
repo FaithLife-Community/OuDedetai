@@ -1,10 +1,9 @@
-"""Akousousin (Read Aloud voices and dictation)."""
 from PySide6.QtWidgets import QWidget
 
-from ... import network, system
-from ..blocks import button, row, set_kind
-from ..style import tr
-from .base import WindowBase
+from ou_dedetai import network, system
+from ou_dedetai.gui.blocks import button, row, set_kind
+from ou_dedetai.gui.style import tr
+from ou_dedetai.gui.mixins.base import WindowBase
 
 
 class AkousousinMixin(WindowBase):
@@ -17,8 +16,9 @@ class AkousousinMixin(WindowBase):
     def _check_akousousin_update(self, updates: dict) -> None:
         if system.akousousin_installed():
             newer = system.akousousin_update(self)
-            updates["aks"] = (newer is not None, tr("Update Akousousin to {version}").format(version=newer)
-                              if newer else tr("Akousousin is up to date"))
+            text = (tr("Update Akousousin to {version}").format(version=newer) if newer
+                    else tr("Akousousin is up to date"))
+            updates["aks"] = (newer is not None, text)
 
     def _show_akousousin(self) -> None:
         if not self.is_installed() or network.is_offline():
