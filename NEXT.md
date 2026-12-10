@@ -18,7 +18,8 @@ meant to merge in one go.** The release plan below says what comes first.
 ## Latest test build
 
 **[Prereleases on the Releases page](https://github.com/FaithLife-Community/OuDedetai/releases)**: the
-newest one titled "next test build" (`v4.0.0-beta.17.devN`). No GitHub sign-in needed. Download
+newest one titled "next test build" (e.g. `v4.0.0-beta.17.dev202612032230`: the next release, then
+the build's date and time). No GitHub sign-in needed. Download
 `oudedetai-x86_64` (`oudedetai-arm` is built but untested), then:
 
 ```
@@ -79,9 +80,10 @@ shows the window. Between prereleases, every commit can also be built with the
   - **Remove everything…** (see `--purge` below)
 - **Updates: Releases / Prereleases** (Settings, TUI *Updates*, `--set-update-channel`): one choice for
   Ou Dedetai and Wine. Prereleases follows OuDedetai prereleases (`next` test builds, numbered
-  `4.0.0-beta.17.devN`) and the oinos Wine prereleases; Releases follows Latest. Nothing ever goes back:
-  switching to Releases waits until a release catches up. A development build follows Prereleases
-  until the user chooses. (`main`'s dev channel, test-builds, is untouched.)
+  `4.0.0-beta.17.dev<UTC date and time>+<commit>`) and the oinos Wine prereleases; Releases follows
+  Latest. Nothing ever goes back: switching to Releases waits until a release catches up. Until the
+  user chooses, a release follows Releases and a test build Prereleases; running a test build saves
+  Prereleases, so testers stay on test builds after a release until they switch. (`main`'s dev channel, test-builds, is untouched.)
 - **Running a newer build from elsewhere** (e.g. a downloaded test build from Downloads) offers to put it
   in place of the installed copy and remake the shortcuts. An older one is never put in place.
 - **Choose a Wine build** (Troubleshooting → More) offers the newest prerelease and newest release
@@ -132,10 +134,10 @@ Each is its own commit (see `git log 14e328b..next`), so any can be dropped or r
 |---|---|---|
 | **Wine settings list** (`wine_settings.py`): each setting with its reason, which Wine needs it, and a read-back from `user.reg`/`system.reg` | Transparency; support reports; the window and `--show-wine-config` share one list | b772d70 |
 | **Offline mode**: one gate in `network.py`; `--offline`, `OUDEDETAI_OFFLINE=1`, saved setting | A real promise not to connect, tested by blocking sockets | 53aea16 |
-| **No system packages during install**; `OUDEDETAI_INSTALL_DEPS=1` brings the old step back; "Install dependencies" still works on request | The bundled Wine tarball installed and ran on Kubuntu 26.04, Ubuntu 26.04 GNOME and Bazzite with none of them | 47e85ed |
+| **No system packages during install**; "Install dependencies" (Troubleshooting) and `--install-dependencies` still install the full list on request | The bundled Wine tarball installed and ran on Kubuntu 26.04, Ubuntu 26.04 GNOME and Bazzite with none of them | 47e85ed |
 | **Image-based systems** (SteamOS, Bazzite, Silverblue): never install packages there | The root is read-only and replaced on update; the old SteamOS path ran `pacman -Syu` | 5483f6c |
 | **Packages offered only when needed**: FUSE when an AppImage runner is chosen (or the AppImage unpacks itself if FUSE can't be installed); cabextract/7-Zip/unzip when winetricks is opened; wl-clipboard after installing the desktop integrations on Wayland if neither the system nor Akousousin has `wl-paste` (replaces #567) | Keeps AppImages and winetricks working without installing everything up front (Nathan's concern) | ae5cade, dc2ebc7, 3a420f2 |
-| **Development builds follow Prereleases (oinos)**, choice in Settings → Updates and `--set-update-channel` | Testers get oinos and new test builds; a release build keeps Releases (see release plan) | df73d80 |
+| **Test builds follow Prereleases (oinos)** until the user chooses, a release follows Releases; choice in Settings → Updates and `--set-update-channel` | Testers get oinos and new test builds and stay on them; a release build keeps Releases | df73d80 |
 | **One-click install uses "Recommended"** | An old Wine left in the config was reused on the Deck | 5483f6c, f511bfd |
 | **FFmpeg media and Logos self-update settings** applied at install and each start with an oinos Wine | Video didn't play on a fresh prefix (GStreamer path, no system plugins) | 343db43, bce9da1 |
 | **Quiet prefix set-up**: wineboot runs without Wine Mono/Gecko and without a display (falls back to a normal run) | The Mono prompt and "configuration is being updated" window looked untidy | bce9da1, d239e89 |
@@ -191,11 +193,14 @@ Both use the same back end, so everything above applies to them, apart from the 
 ## Release plan
 
 1. **Beta 16 (released 17 Nov)**: main with the new updating code; it can tell Latest from prereleases.
-2. **`next` test builds as OuDedetai prereleases**, `v4.0.0-beta.17.devN`: newer than beta 16, older
-   than beta 17, never Latest, so no current install sees them. Testers opt in by downloading one.
-   The *Build next test build (prerelease)* workflow (#570) makes each one as a draft for a
-   maintainer to publish. Run it from `next-tests`, the top of the review stack (below), so testers
-   get the translations too; the notes come from `.github/next-test-build-notes.md`.
+2. **`next` test builds as OuDedetai prereleases**, `v4.0.0-beta.17.dev<UTC date and time>`: newer
+   than beta 16, older than beta 17, never Latest, so no current install sees them. Testers opt in
+   by downloading one. The *Build next test build (prerelease)* workflow (#570) makes each one as a
+   draft for a maintainer to publish. Nothing is edited by hand: `LLI_CURRENT_VERSION` names the next
+   release, and the workflow writes `<release>.dev<UTC date and time>+<commit>` into that build only.
+   Run it from `next-tests`, the top of the review stack (below), so testers get the translations
+   too; the notes come from that branch's `.github/next-test-build-notes.md`:
+   `gh workflow run build-next-prerelease.yml --ref next-tests -f branch=next-tests`.
 3. **oinos Wine stays a prerelease on wine-appimages until agreed.** Beta 16's default Wine channel
    follows the **Latest** tarball there, so marking an oinos build Latest changes every beta 16
    user's recommended Wine. If oinos is published as a full release early, untick "Set as the latest
@@ -207,9 +212,11 @@ Both use the same back end, so everything above applies to them, apart from the 
    A fix goes in the lowest layer it belongs to, then each layer above merges the one below.
    Older Ou Dedetai then offers oinos through Update Wine; the extras (DXVK, FFmpeg, self-update)
    need the newer Ou Dedetai, which sets them up on its next start.
-5. **Release defaults** (`next-release`, the last layer): Wine follows Releases again, as in beta 16;
-   Logos's own logging is turned on only by prerelease builds (betas, test builds), so 4.0.0 leaves it
-   off; the version is 4.0.0. Test builds keep coming from `next-tests` until then.
+5. **Release defaults** (`next-release`, the last layer): the version is 4.0.0. Being a release, it
+   follows Releases for Ou Dedetai and Wine until the user chooses, as beta 16 did; testers who ran a
+   test build saved Prereleases and stay on it until they switch. Logos's own logging is turned on
+   only by prerelease builds (betas, test builds), so 4.0.0 leaves it off. Test builds keep coming
+   from `next-tests` until then.
 6. `main`'s dev channel still follows test-builds. `next` points Prereleases at OuDedetai prereleases;
    whether `main` does the same is the team's call when `next` is merged.
 

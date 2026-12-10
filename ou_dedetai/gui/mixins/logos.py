@@ -1,4 +1,3 @@
-"""Running Logos from the window."""
 import logging
 import time
 from typing import TYPE_CHECKING, Callable, Optional, cast
@@ -6,15 +5,15 @@ from typing import TYPE_CHECKING, Callable, Optional, cast
 import psutil  # type: ignore[import-untyped]
 from PySide6.QtWidgets import QApplication, QMenu
 
-from ... import desktop_integrations
-from ...logos import State
-from ..close_dialog import CloseLogosDialog
-from ..style import tr
-from ..tray import TrayController
-from .base import WindowBase
+from ou_dedetai import desktop_integrations
+from ou_dedetai.logos import State
+from ou_dedetai.gui.close_dialog import CloseLogosDialog
+from ou_dedetai.gui.style import tr
+from ou_dedetai.gui.tray import TrayController
+from ou_dedetai.gui.mixins.base import WindowBase
 
 if TYPE_CHECKING:
-    from ..window import MainWindow
+    from ou_dedetai.gui.window import MainWindow
 
 
 # Opens the preferred Bible (logosref: always uses it) at its start.

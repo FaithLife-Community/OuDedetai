@@ -87,6 +87,33 @@ class TestRunInstalledAppLink(unittest.TestCase):
             self.assertEqual(config.logos_link, link)
 
 
+class TestShortcutTray(unittest.TestCase):
+    """The Logos shortcut sits in the tray with the graphical dialog; a terminal or DIALOG=cli
+    keeps the command line (this replaced OUDEDETAI_NO_TRAY)."""
+
+    def run_shortcut(self, dialog):
+        from unittest import mock
+        from ou_dedetai import cli_parser
+        parser = cli_parser.get_parser()
+        args = parser.parse_args(["--run-installed-app"])
+        with mock.patch.object(cli_parser.EphemeralConfiguration, "load",
+                               return_value=cli_parser.EphemeralConfiguration.load_from_path("/nonexistent")):
+            config, action = cli_parser.od_parse_args(args, parser)
+        config.dialog = None
+        with mock.patch.object(cli_parser.system, "get_dialog", return_value=dialog), \
+                mock.patch("ou_dedetai.gui.window.run_with_tray") as tray, \
+                mock.patch.object(cli_parser.cli, "CLI") as cli:
+            action(config)
+        return tray.called, cli.called
+
+    def test_graphical_dialog_gets_the_tray(self):
+        self.assertEqual(self.run_shortcut("tk"), (True, False))
+
+    def test_terminal_or_dialog_cli_keeps_the_command_line(self):
+        self.assertEqual(self.run_shortcut("cli"), (False, True))
+        self.assertEqual(self.run_shortcut("curses"), (False, True))
+
+
 class TestSettingFlags(unittest.TestCase):
     def test_set_flags_reach_the_cli(self):
         from unittest import mock

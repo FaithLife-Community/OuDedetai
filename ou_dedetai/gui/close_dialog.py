@@ -1,4 +1,3 @@
-"""Stop: ask Logos to close and wait, showing whether it appears to be syncing."""
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Callable, Optional
@@ -6,12 +5,12 @@ from typing import TYPE_CHECKING, Callable, Optional
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QDialog, QHBoxLayout, QMessageBox, QProgressBar, QVBoxLayout
 
-from . import style
-from .blocks import button, label
-from .style import tr
+from ou_dedetai.gui import style
+from ou_dedetai.gui.blocks import button, label
+from ou_dedetai.gui.style import tr
 
 if TYPE_CHECKING:
-    from .window import MainWindow
+    from ou_dedetai.gui.window import MainWindow
 
 
 class CloseLogosDialog(QDialog):

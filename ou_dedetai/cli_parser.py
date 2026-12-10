@@ -4,8 +4,8 @@ import os
 from pathlib import Path
 from typing import Tuple, Callable
 
-from . import constants, msg, cli, utils, wine
-from .config import EphemeralConfiguration
+from ou_dedetai import cli, constants, msg, system, utils, wine
+from ou_dedetai.config import EphemeralConfiguration
 
 
 def get_parser():
@@ -321,7 +321,7 @@ def add_database_parser(subparsers):
 
 
 def parse_database_command(args, ephemeral_config):
-    from . import main
+    from ou_dedetai import main
     ephemeral_config.database_command = args.database_command
 
     if args.database_command == "list":
@@ -338,26 +338,8 @@ def parse_database_command(args, ephemeral_config):
     raise RuntimeError(f"Unknown database command: {args.database_command}")
 
 
-def _tray_wanted(config: EphemeralConfiguration) -> bool:
-    """Use the tray when there's a display, the GUI isn't turned off and Qt loads.
-
-    Over SSH, with --dialog cli/tty or OUDEDETAI_NO_TRAY=1, the shortcut keeps today's
-    command-line behaviour."""
-    if os.getenv("OUDEDETAI_NO_TRAY") == "1":
-        return False
-    if config.dialog and config.dialog != "tk":
-        return False
-    if not (os.getenv("DISPLAY") or os.getenv("WAYLAND_DISPLAY")):
-        return False
-    try:
-        import PySide6.QtWidgets  # noqa: F401
-    except ImportError:
-        return False
-    return True
-
-
 def od_parse_args(args, parser) -> Tuple[EphemeralConfiguration, Callable[[EphemeralConfiguration], None]]:
-    from . import main
+    from ou_dedetai import main
     if args.config:
         ephemeral_config = EphemeralConfiguration.load_from_path(args.config)
     else:
@@ -430,9 +412,10 @@ def od_parse_args(args, parser) -> Tuple[EphemeralConfiguration, Callable[[Ephem
 
         Lazily instantiates CLI at call-time."""
         def _run(config: EphemeralConfiguration):
-            if action == 'run_installed_app' and _tray_wanted(config):
+            # The graphical dialog gets the tray; a terminal (or DIALOG=cli) keeps the CLI.
+            if action == 'run_installed_app' and (config.dialog or system.get_dialog()) == "tk":
                 # The Logos shortcut: start Logos and sit in the tray while it runs.
-                from .gui import window
+                from ou_dedetai.gui import window
                 try:
                     window.run_with_tray(config)
                     return
@@ -500,7 +483,7 @@ def od_parse_args(args, parser) -> Tuple[EphemeralConfiguration, Callable[[Ephem
             break
     
     # Avoid circular dependency
-    from . import main
+    from ou_dedetai import main
     if args.install_app:
         run_action = main.install_app
 

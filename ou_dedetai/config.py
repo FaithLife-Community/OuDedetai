@@ -1,5 +1,4 @@
 import copy
-import dataclasses
 import os
 import re
 import subprocess
@@ -11,8 +10,8 @@ from pathlib import Path
 
 from packaging.version import InvalidVersion, Version
 
-from . import network, utils, constants, wine, system
-from .constants import PROMPT_OPTION_DIRECTORY
+from ou_dedetai import network, utils, constants, wine, system
+from ou_dedetai.constants import PROMPT_OPTION_DIRECTORY
 
 
 @dataclass
@@ -338,26 +337,24 @@ class PersistentConfiguration:
     faithlife_product_logging: Optional[bool] = None
     install_dir: Optional[str] = None
     wine_binary: Optional[str] = None
-    # "stable" = the newest full release on wine-appimages; "dev" = the newest oinos prerelease.
-    # Test builds follow "dev" until the user chooses (see _default_to_prereleases).
-    wine_release_channel: str = "stable"
+    # "dev" = the newest published Wine build on wine-appimages, prereleases included;
+    # "stable" = the latest full release. None until chosen: follows app_release_channel.
+    wine_release_channel: Optional[str] = None
     backup_dir: Optional[str] = None
 
     # Color to use in curses. Either "System", "Logos", "Light", or "Dark"
     curses_color_scheme: Optional[str] = None
     # Faithlife's release channel. Either "stable" or "beta"
     faithlife_product_release_channel: str = "stable"
-    # The Installer's release channel. Either "stable" or "dev"
-    app_release_channel: str = "stable"
-    # Whether the user has chosen Releases or Prereleases themselves (Settings → Updates).
-    # Until they have, a development build follows Prereleases.
-    update_channel_chosen: bool = False
+    # The Installer's release channel. Either "stable" or "dev". None until chosen: a release
+    # follows "stable", a test build (.devN) "dev" (see Config.app_release_channel).
+    app_release_channel: Optional[str] = None
     # Whether we've offered to install the desktop integrations (asked once)
-    desktop_integrations_offered: bool = False
+    desktop_integrations_offered: Optional[bool] = None
     # Never connect to the internet (no update checks, no downloads) until switched off
-    offline_mode: bool = False
+    offline_mode: Optional[bool] = None
     # Open the full view (reading plan, layouts, status) instead of the simple window
-    gui_full_view: bool = False
+    gui_full_view: Optional[bool] = None
 
     _legacy: Optional[LegacyConfiguration] = None
     """A Copy of the legacy configuration.
@@ -396,11 +393,8 @@ class PersistentConfiguration:
         # Now override with values from ENV
         legacy_env = LegacyConfiguration.load_from_env()
         config_env = PersistentConfiguration.from_legacy(legacy_env)
-        # Fields the environment can't set keep their dataclass default in config_env (e.g.
-        # gui_full_view=False), which would overwrite the saved value; keep the saved ones.
-        for field in dataclasses.fields(PersistentConfiguration):
-            if field.default is not None and field.name in config_dict:
-                setattr(config_env, field.name, config_dict[field.name])
+        config_env.faithlife_product_release_channel = config_dict["faithlife_product_release_channel"]
+        config_env.app_release_channel = config_dict["app_release_channel"]
         config_env._legacy = None
         for k, v in config_env.__dict__.items():
             if v is not None:
@@ -591,7 +585,7 @@ class Config:
         # Before any network object exists: offline mode keeps the last-known cache.
         network.set_offline(self.offline_mode)
         self._network = self._create_network_requests_with_hook()
-        self._default_to_prereleases()
+        self._remember_test_build_choice()
         logging.debug("Current persistent config:")
         for k, v in self._raw.__dict__.items():
             logging.debug(f"{k}: {v}")
@@ -603,22 +597,29 @@ class Config:
             logging.debug(f"{k}: {v}")
         logging.debug("End config dump")
 
-    def _default_to_prereleases(self) -> None:
-        """A development build (someone downloaded a test build) follows Prereleases, so it
-        keeps getting new test builds, until the user picks Releases or Prereleases themselves."""
+    @staticmethod
+    def _is_test_build() -> bool:
         try:
-            development = Version(constants.LLI_CURRENT_VERSION).is_devrelease
+            return Version(constants.LLI_CURRENT_VERSION).is_devrelease
         except InvalidVersion:
-            development = False
-        if development and not self._raw.update_channel_chosen:
+            return False
+
+    def _remember_test_build_choice(self) -> None:
+        """Downloading a test build (.devN) counts as choosing Prereleases: remember it, so the
+        tester keeps being offered test builds, even after installing a release, until they
+        switch. Saved straight away only if there's a config file already."""
+        if self._is_test_build() and self._raw.app_release_channel is None:
             self._raw.app_release_channel = "dev"
-            self._raw.wine_release_channel = "dev"
+            if self._raw.wine_release_channel is None:
+                self._raw.wine_release_channel = "dev"
+            if Path(LegacyConfiguration.config_file_path()).is_file():
+                self._write()
 
     @property
     def update_channel(self) -> str:
-        """"stable" (Releases) or "dev" (Prereleases): which releases Ou Dedetai updates itself from.
+        """"stable" (Releases) or "dev" (Prereleases): which releases supply Ou Dedetai's updates.
         Wine follows the same choice, unless set apart under the developer options."""
-        return self._raw.app_release_channel
+        return self.app_release_channel
 
     @update_channel.setter
     def update_channel(self, value: str) -> None:
@@ -626,8 +627,12 @@ class Config:
             raise ValueError(f"Invalid update channel: {value}")
         self._raw.app_release_channel = value
         self._raw.wine_release_channel = value
-        self._raw.update_channel_chosen = True
         self._write()
+
+    @property
+    def update_channel_chosen(self) -> bool:
+        """Whether Releases or Prereleases has been chosen (by the user, or by running a test build)."""
+        return self._raw.app_release_channel is not None
 
     def _create_network_requests_with_hook(self) -> network.NetworkRequests:
         def _network_cache_hook():
@@ -812,7 +817,7 @@ class Config:
     @property
     def desktop_integrations_offered(self) -> bool:
         """Whether the user has been offered the desktop integrations (we only ask once)."""
-        return self._raw.desktop_integrations_offered
+        return bool(self._raw.desktop_integrations_offered)
 
     @desktop_integrations_offered.setter
     def desktop_integrations_offered(self, value: bool) -> None:
@@ -835,7 +840,7 @@ class Config:
     @property
     def gui_full_view(self) -> bool:
         """Whether the GUI opens the full view rather than the simple window."""
-        return self._raw.gui_full_view
+        return bool(self._raw.gui_full_view)
 
     @gui_full_view.setter
     def gui_full_view(self, value: bool) -> None:
@@ -875,13 +880,16 @@ class Config:
 
     @property
     def app_release_channel(self) -> str:
-        return self._raw.app_release_channel
+        """The saved choice; until there is one, Releases ("stable") for a release and
+        Prereleases ("dev") for a test build."""
+        if self._raw.app_release_channel is not None:
+            return self._raw.app_release_channel
+        return "dev" if self._is_test_build() else "stable"
 
     @app_release_channel.setter
     def app_release_channel(self, value: str):
         if value not in ("stable", "dev"):
             raise ValueError(f"Invalid app release channel: {value}")
-        self._raw.update_channel_chosen = True
         if self._raw.app_release_channel != value:
             self._raw.app_release_channel = value
         self._write()
@@ -996,13 +1004,15 @@ class Config:
 
     @property
     def wine_release_channel(self) -> str:
-        return self._raw.wine_release_channel
+        """Set apart under the developer options, or else the Updates choice."""
+        if self._raw.wine_release_channel is not None:
+            return self._raw.wine_release_channel
+        return self.app_release_channel
 
     @wine_release_channel.setter
     def wine_release_channel(self, value: str) -> None:
         if value not in ("stable", "dev"):
             raise ValueError("Wine release channel must be 'stable' or 'dev'")
-        self._raw.update_channel_chosen = True
         if self._raw.wine_release_channel != value:
             self._raw.wine_release_channel = value
         self._write()
@@ -1268,7 +1278,7 @@ class Config:
 
     @property
     def wine_recommended_version(self) -> str:
-        """The recommended Wine's version number ("11.22"), for comparing with the installed one."""
+        """The recommended Wine's version number, for comparing with the installed one."""
         if (self.wine_binary == constants.WINE_RECOMMENDED_TARBALL_SIGIL
                 or self.is_wine_binary_in_distribution
                 or self.wine_release_channel == "dev"):

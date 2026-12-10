@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest import mock
 
 from ou_dedetai import desktop_integrations as di
-from ou_dedetai import network
+from ou_dedetai import constants, network
 
 
 def make_app(offered=False, assume_yes=False, installed=True):
@@ -121,7 +121,8 @@ class TestUpdates(unittest.TestCase):
         self.install("0.5.1")
         with mock.patch.object(network, "is_offline", return_value=False):
             self.assertEqual(di.update_available(self.app), "0.5.2")
-        self.app.conf._network._repo_version.assert_called_once_with(di.REPOSITORY, tag="latest")
+        self.app.conf._network._repo_version.assert_called_once_with(
+            constants.DESKTOP_INTEGRATIONS_REPOSITORY, tag="latest")
 
     def test_up_to_date(self):
         self.install("0.5.2")

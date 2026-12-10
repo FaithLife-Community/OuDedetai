@@ -184,7 +184,7 @@ class TestMonoGeckoOnlyForWineboot(unittest.TestCase):
         app.conf.wineserver_binary = "/w/bin/wineserver"
         env = wine.get_wine_env(app)
         self.assertNotIn("mscoree", env["WINEDLLOVERRIDES"])
-        self.assertIn("mscoree=", wine.get_wine_env(app, wine.NO_MONO_GECKO)["WINEDLLOVERRIDES"])
+        self.assertIn("mscoree=", wine.get_wine_env(app, constants.NO_MONO_GECKO)["WINEDLLOVERRIDES"])
 
 
 class TestLicenceBeforeInstall(unittest.TestCase):

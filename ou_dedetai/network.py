@@ -22,8 +22,8 @@ import requests.structures
 
 from ou_dedetai.app import App
 
-from . import constants
-from . import utils
+from ou_dedetai import constants
+from ou_dedetai import utils
 
 
 def _offline_by_environment() -> bool:
@@ -430,7 +430,7 @@ class NetworkRequests:
         return SoftwareReleaseInfo(version=version, download_url=url)
 
     def app_latest_version(self, channel: str) -> SoftwareReleaseInfo:
-        from . import system
+        from ou_dedetai import system
 
         architecture, _ = system.get_architecture()
         asset_names = {
@@ -741,12 +741,12 @@ def _get_release_data(
         raise
 
     if tag == "prerelease":
+        # The Prereleases channel: the newest published release, prerelease or full, so
+        # testers are offered a release once it's newer than their test build.
         if not isinstance(json_data, list):
             raise ValueError(f"Unexpected GitHub response for releases in {repository}")
         releases = sorted(
-            (release for release in json_data
-             if not release.get("draft", False)
-             and release.get("prerelease", False)),
+            (release for release in json_data if not release.get("draft", False)),
             key=_published_at,
             reverse=True,
         )

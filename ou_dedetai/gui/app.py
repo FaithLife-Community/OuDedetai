@@ -14,9 +14,9 @@ from ou_dedetai.app import App
 from ou_dedetai.config import EphemeralConfiguration
 from ou_dedetai.constants import PROMPT_OPTION_DIRECTORY, PROMPT_OPTION_FILE, PROMPT_OPTION_NEW_FILE
 
-from .. import constants, installer, system, utils
-from . import style, widgets
-from .style import tr
+from ou_dedetai import constants, installer, system, utils
+from ou_dedetai.gui import style, widgets
+from ou_dedetai.gui.style import tr
 
 
 class GuiBridge(QObject):
@@ -330,7 +330,6 @@ class InstallerWindow(QObject):
         self.gui.product_dropdown.currentTextChanged.connect(self.set_product)
         self.gui.release_dropdown.currentTextChanged.connect(self.set_release)
         self.gui.wine_dropdown.currentTextChanged.connect(self.set_wine)
-        self.gui.skipdeps_checkbox.toggled.connect(self.set_skip_dependencies)
         self.gui.cancel_button.clicked.connect(self.on_cancel_released)
         self.gui.okay_button.clicked.connect(self.on_okay_released)
 
@@ -360,7 +359,6 @@ class InstallerWindow(QObject):
         self.gui.product_dropdown.blockSignals(True)
         self.gui.release_dropdown.blockSignals(True)
         self.gui.wine_dropdown.blockSignals(True)
-        self.gui.skipdeps_checkbox.blockSignals(True)
 
         self.gui.product_dropdown.setCurrentText(
             self.conf.faithlife_product or ""
@@ -381,14 +379,9 @@ class InstallerWindow(QObject):
             self.conf._raw.wine_binary or ""
         )
 
-        self.gui.skipdeps_checkbox.setChecked(
-            not self.conf.skip_install_system_dependencies
-        )
-
         self.gui.product_dropdown.blockSignals(False)
         self.gui.release_dropdown.blockSignals(False)
         self.gui.wine_dropdown.blockSignals(False)
-        self.gui.skipdeps_checkbox.blockSignals(False)
 
         self.set_input_widgets_state("enabled", [self.gui.okay_button])
 
@@ -425,12 +418,6 @@ class InstallerWindow(QObject):
             self.conf.wine_binary = value
             self._post_dropdown_change()
 
-    def set_skip_dependencies(self, checked):
-        self.conf.skip_install_system_dependencies = not checked
-        logging.debug(
-            f"> {self.conf.skip_install_system_dependencies=}"
-        )
-
     def on_okay_released(self):
         self.start_install_thread()
 
@@ -461,7 +448,7 @@ def start_gui_app(
 ):
     """Open the GUI (window.MainWindow). With `recovery`, repair first; with
     `install_only`, start installing straight away."""
-    from . import window
+    from ou_dedetai.gui import window
 
     if recovery is None:
         return window.start(ephemeral_config, install=install_only)

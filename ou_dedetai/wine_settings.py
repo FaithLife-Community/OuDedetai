@@ -17,7 +17,7 @@ from typing import Callable, Optional
 from ou_dedetai import constants
 from ou_dedetai.app import App
 
-from . import wine
+from ou_dedetai import wine
 
 
 class Group(str, Enum):
@@ -216,7 +216,7 @@ def report_for_app(app: App) -> list[SettingReport]:
 
 
 def renderer_summary(app: App) -> str:
-    """The renderer in use, e.g. "dxvk", "gl" or "gdi"; "default" when nothing is set."""
+    """The renderer in use, e.g. "dxvk", "gl", "vulkan" or "gdi"; "default" when nothing is set."""
     if not app.conf._raw.install_dir and not app.conf._overrides.wine_prefix:
         return "unknown"
     try:

@@ -1,10 +1,10 @@
 from PySide6.QtWidgets import (
-    QCheckBox, QComboBox, QFrame, QGridLayout, QHBoxLayout, QLabel, QPlainTextEdit, QProgressBar, QPushButton,
+    QComboBox, QFrame, QGridLayout, QHBoxLayout, QLabel, QPlainTextEdit, QProgressBar, QPushButton,
     QVBoxLayout, QWidget,
 )
 from ou_dedetai.app import App
 
-from .style import tr
+from ou_dedetai.gui.style import tr
 
 
 class ChoiceGui(QWidget):
@@ -81,12 +81,6 @@ class InstallerGui(QWidget):
         if app.conf._raw.wine_binary:
             self.wine_dropdown.addItem(app.conf.wine_binary)
 
-        self.skipdeps_label = QLabel(tr("Install system packages:"))
-        self.skipdeps_checkbox = QCheckBox()
-        self.skipdeps_checkbox.setChecked(
-            not app.conf.skip_install_system_dependencies
-        )
-
         self.cancel_button = QPushButton(tr("Cancel"))
         self.okay_button = QPushButton(tr("Install"))
         self.okay_button.setEnabled(False)
@@ -95,7 +89,6 @@ class InstallerGui(QWidget):
             (self.product_label, self.product_dropdown),
             (self.release_label, self.release_dropdown),
             (self.wine_label, self.wine_dropdown),
-            (self.skipdeps_label, self.skipdeps_checkbox),
         ]
 
         for row, (label, widget) in enumerate(widgets):
