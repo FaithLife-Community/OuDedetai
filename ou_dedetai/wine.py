@@ -1,3 +1,4 @@
+import codecs
 import re
 import tarfile
 from dataclasses import dataclass
@@ -690,6 +691,41 @@ def get_winecmd_encoding(app: App) -> Optional[str]:
         return None
 
 
+def _oem_codec(app: App) -> Optional[str]:
+    """The Python codec for the prefix's OEM code page, if Wine says what it is."""
+    codepage = app.conf.wine_output_encoding
+    if not codepage:
+        return None
+    for name in (f"cp{codepage}", codepage):
+        try:
+            return codecs.lookup(name).name
+        except LookupError:
+            pass
+    return None
+
+
+def decode_wine_output(app: App, data: bytes) -> str:
+    """Text written by a Wine process, in any language.
+
+    Wine's own messages are UTF-8, but console programs such as reg and cmd write in the
+    prefix's OEM code page when their output goes to a file or pipe: code page 850 for
+    Spanish, French or Portuguese, where "ó" is the byte 0xA2, which isn't UTF-8. So each
+    line is read as UTF-8 if it can be, otherwise in the OEM code page; nothing here can
+    stop an install."""
+    oem: Optional[str] = None
+    text = []
+    for line in data.splitlines(keepends=True):
+        try:
+            text.append(line.decode("utf-8"))
+            continue
+        except UnicodeDecodeError:
+            pass
+        if oem is None:
+            oem = _oem_codec(app) or "utf-8"
+        text.append(line.decode(oem, errors="replace"))
+    return "".join(text)
+
+
 def run_wine_completed_process(
     app: App,
     wine_binary: str,
@@ -708,11 +744,16 @@ def run_wine_completed_process(
         command.append(exe)
     if exe_args:
         command.extend(exe_args)
-    return subprocess.run(
+    result = subprocess.run(
         command,
         env=system.fix_ld_library_path(env),
         capture_output=True,
-        text=True,
+    )
+    return subprocess.CompletedProcess(
+        result.args,
+        result.returncode,
+        decode_wine_output(app, result.stdout),
+        decode_wine_output(app, result.stderr),
     )
 
 
@@ -836,9 +877,10 @@ def run_wine_during_install(
                           f"completed with: {process.returncode}. "
                           "Dumping log:")
             # Now read from the tempfile and echo into our application log.
-            with open(temp_file.name, "r") as temp_log_file:
-                while line := temp_log_file.readline():
-                    logging.debug(f"> {line.rstrip()}")
+            with open(temp_file.name, "rb") as temp_log_file:
+                output = decode_wine_output(app, temp_log_file.read())
+            for line in output.splitlines():
+                logging.debug(f"> {line.rstrip()}")
             logging.debug(f"Finished dumping log {full_command_string}")
             if process.returncode != 0:
                 raise subprocess.CalledProcessError(
@@ -917,6 +959,7 @@ def get_registry_value(reg_path, name, app: App):
         result = system.run_command(
             cmd,
             encoding=encoding,
+            errors="replace",  # a translated "value not found" mustn't stop us
             env=env
         )
     except subprocess.CalledProcessError as e:
