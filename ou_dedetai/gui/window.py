@@ -32,7 +32,7 @@ from ou_dedetai.config import EphemeralConfiguration
 
 from ou_dedetai import constants, installer, network
 from ou_dedetai.logos import State
-from ou_dedetai.gui import style, widgets
+from ou_dedetai.gui import instance, style, widgets
 from ou_dedetai.gui.app import GuiApp, Root
 from ou_dedetai.gui.blocks import FULL, HOME, SETTINGS, SIMPLE, TROUBLE, button, label, product_name, scrolled
 from ou_dedetai.gui.close_dialog import CloseLogosDialog
@@ -48,7 +48,7 @@ from ou_dedetai.gui.mixins.troubleshoot import TroubleshootMixin
 from ou_dedetai.gui.mixins.updates import UpdatesMixin
 from ou_dedetai.gui.mixins.wine_builds import WineBuildsMixin
 from ou_dedetai.gui.style import tr
-from ou_dedetai.gui.tray import TrayController
+from ou_dedetai.gui.tray import TrayController, tray_available
 
 
 class Signals(QObject):
@@ -89,6 +89,7 @@ class MainWindow(
         self.while_closed: list[QWidget] = []
         self._updates: dict[str, tuple[bool, str]] = {}
         self._tray: Optional["TrayController"] = None
+        self._instance: Optional[instance.InstanceListener] = None
         self._close_dialog: Optional["CloseLogosDialog"] = None
         self._wine_builds_known = False
         self._installing = False
@@ -407,9 +408,12 @@ def load_translation(app: QApplication) -> None:
 
 def start(ephemeral_config: EphemeralConfiguration, install: bool = False) -> int:
     """The window (control panel). With `install`, start installing straight away."""
+    if instance.hand_over(instance.SHOW):
+        return 0
     app = _qt_app()
     root = Root()
     window = MainWindow(root, ephemeral_config)
+    window._instance = instance.InstanceListener(window)
     if install and not window.is_installed():
         window.run_install()
     return app.exec()
@@ -417,16 +421,27 @@ def start(ephemeral_config: EphemeralConfiguration, install: bool = False) -> in
 
 def run_with_tray(ephemeral_config: EphemeralConfiguration) -> int:
     """Start Logos and keep Ou Dedetai in the tray while it runs (the Logos shortcut)."""
+    link = ephemeral_config.logos_link
+    if not link and instance.hand_over(instance.RUN):
+        return 0
     app = _qt_app()
-    app.setQuitOnLastWindowClosed(False)
     root = Root()
     window = MainWindow(root, ephemeral_config, show=False)
+    if window.is_installed() and window.logos.hand_off_link():
+        return 0
+    if link and instance.hand_over(f"{instance.LINK} {link}"):
+        return 0
+    window._instance = instance.InstanceListener(window)
     if not window.is_installed():
         window.root.show()
         return app.exec()
-    if window.logos.hand_off_link():
-        return 0  # a link for the Logos that's already running: nothing more to do
-    window.start_thread(window.logos.start)
+    window.logos.monitor()
+    if window.logos.logos_state not in (State.RUNNING, State.STARTING):
+        window.start_thread(window.logos.start)
+    if not tray_available():
+        window.root.show()
+        return app.exec()
+    app.setQuitOnLastWindowClosed(False)
     window._tray = TrayController(window, app)
     return app.exec()
 
