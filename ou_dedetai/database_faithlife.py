@@ -33,6 +33,20 @@ class LocalUserPreferencesManager(FaithlifeDatabase):
             [value]
         )
 
+    @staticmethod
+    def set_opt_in_sql(val: bool) -> str:
+        """SQL that sets OptIn in Logos's UpdateManagerPreferences row and leaves the
+        row's other attributes as they are. Adds OptIn if the row has none.
+        """
+        want = '"true"' if val else '"false"'
+        return (
+            "UPDATE Preferences SET Data = CASE"
+            " WHEN Data LIKE '%OptIn=\"%'"
+            f" THEN replace(replace(Data, 'OptIn=\"true\"', 'OptIn={want}'), 'OptIn=\"false\"', 'OptIn={want}')"
+            f" ELSE replace(Data, '<data', '<data OptIn={want}')"
+            " END WHERE Type='UpdateManagerPreferences'"
+        )
+
     def __enter__(self):
         super().__enter__()
         return self

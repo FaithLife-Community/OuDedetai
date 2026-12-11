@@ -9,7 +9,7 @@ import psutil
 import threading
 from typing import Optional
 
-from ou_dedetai import constants, database
+from ou_dedetai import constants, database, database_faithlife
 from ou_dedetai.app import App
 from ou_dedetai.config import get_logos_user_id
 
@@ -273,9 +273,12 @@ class LogosManager:
     # For now enforce this all the time, ideally we wouldn't override the user's choice
     # But risks as they are, setting it to false is safer for now.
     # Feel free to revisit when there is less chances of it breaking an install
+    # Only OptIn is enforced: the row's other settings, such as MarkNewResourcesAsCloud
+    # ("Download New Books"), stay as the user set them.
     def set_auto_updates(self, val: bool):
         """Edits Logos' internal db entry corresponding to the option in:
         Program Settings -> Internet -> Automatically Download New Resources
+        (OptIn; labeled "Automatically Start Downloads" in some Logos versions)
         """
         if self.app.conf._logos_appdata_dir is None:
             return
@@ -284,12 +287,7 @@ class LogosManager:
         if not logos_user_id:
             return None
         db_path = logos_appdata_dir / "Documents" / logos_user_id / "LocalUserPreferences" / "PreferencesManager.db" 
-        sql = (
-            """UPDATE Preferences SET Data='<data """ +
-            ('OptIn="true"' if val else 'OptIn="false"') +
-            """ StartDownloadHour="0" StopDownloadHour="0" MarkNewResourcesAsCloud="true" />' """
-            """ WHERE Type='UpdateManagerPreferences'""" 
-        )
+        sql = database_faithlife.LocalUserPreferencesManager.set_opt_in_sql(val)
         self.app.start_thread(database.watch_db, str(db_path), [sql])
 
     def prevent_logos_updates(self):

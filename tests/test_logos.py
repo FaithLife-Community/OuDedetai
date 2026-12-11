@@ -2,6 +2,7 @@ import unittest
 from unittest import mock
 
 from ou_dedetai import logos
+from ou_dedetai.database_faithlife import LocalUserPreferencesManager
 
 
 class TestMonitorForPotentialIssues(unittest.TestCase):
@@ -23,6 +24,19 @@ class TestMonitorForPotentialIssues(unittest.TestCase):
                 mock.patch.object(logos, "get_logos_user_id", return_value="user"):
             manager.monitor_for_potential_issues()  # must return, not loop forever
         self.assertEqual(len(sleeps), 2)
+
+
+class TestSetAutoUpdates(unittest.TestCase):
+    def test_watches_the_preferences_db_with_the_opt_in_sql(self):
+        app = mock.Mock()
+        app.conf._logos_appdata_dir = "/fake/appdata"
+        app.conf._logos_user_id = "user"
+        logos.LogosManager(app).set_auto_updates(False)
+        app.start_thread.assert_called_once_with(
+            logos.database.watch_db,
+            "/fake/appdata/Documents/user/LocalUserPreferences/PreferencesManager.db",
+            [LocalUserPreferencesManager.set_opt_in_sql(False)],
+        )
 
 
 if __name__ == "__main__":
