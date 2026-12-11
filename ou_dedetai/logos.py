@@ -9,7 +9,7 @@ import psutil
 import threading
 from typing import Optional
 
-from ou_dedetai import constants, database
+from ou_dedetai import constants, database, database_faithlife
 from ou_dedetai.app import App
 from ou_dedetai.config import get_logos_user_id
 
@@ -27,20 +27,6 @@ class State(Enum):
     STOPPED = 2
     STARTING = 3
     STOPPING = 4
-
-
-def set_opt_in_sql(val: bool) -> str:
-    """SQL that sets OptIn in Logos's UpdateManagerPreferences row and leaves the
-    row's other attributes as they are. Adds OptIn if the row has none.
-    """
-    want = '"true"' if val else '"false"'
-    return (
-        "UPDATE Preferences SET Data = CASE"
-        " WHEN Data LIKE '%OptIn=\"%'"
-        f" THEN replace(replace(Data, 'OptIn=\"true\"', 'OptIn={want}'), 'OptIn=\"false\"', 'OptIn={want}')"
-        f" ELSE replace(Data, '<data', '<data OptIn={want}')"
-        " END WHERE Type='UpdateManagerPreferences'"
-    )
 
 
 class LogosManager:
@@ -303,7 +289,8 @@ class LogosManager:
         if not logos_user_id:
             return None
         db_path = logos_appdata_dir / "Documents" / logos_user_id / "LocalUserPreferences" / "PreferencesManager.db" 
-        self.app.start_thread(database.watch_db, str(db_path), [set_opt_in_sql(val)])
+        sql = database_faithlife.LocalUserPreferencesManager.set_opt_in_sql(val)
+        self.app.start_thread(database.watch_db, str(db_path), [sql])
 
     def prevent_logos_updates(self):
         """Edits Logos' internal database to remove pending installers
