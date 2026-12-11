@@ -69,3 +69,47 @@ class TestLogosUpdates(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestWineOutputInOtherLanguages(unittest.TestCase):
+    """Console programs such as reg write in the prefix's OEM code page when their output goes
+    to a file: in Spanish, reg's "La operación finalizó con éxito" is code page 850, not UTF-8.
+    Reading it as UTF-8 stopped the install at "Configuring font replacements…"."""
+
+    SPANISH = "reg: La operación finalizó con éxito\r\n".encode("cp850")
+
+    def app(self, codepage="850"):
+        app = mock.Mock()
+        app.conf.wine_output_encoding = codepage
+        return app
+
+    def test_utf8_output_is_unchanged(self):
+        text = "Wine: ünïcödé\n".encode("utf-8")
+        self.assertEqual(wine.decode_wine_output(self.app(), text), "Wine: ünïcödé\n")
+
+    def test_oem_code_page_output_is_read_in_its_language(self):
+        self.assertEqual(wine.decode_wine_output(self.app(), self.SPANISH), "reg: La operación finalizó con éxito\r\n")
+
+    def test_each_line_in_its_own_encoding(self):
+        mixed = "0123: Running wine cmd: 'reg add …'\n".encode("utf-8") + self.SPANISH
+        self.assertEqual(wine.decode_wine_output(self.app(), mixed),
+                         "0123: Running wine cmd: 'reg add …'\nreg: La operación finalizó con éxito\r\n")
+
+    def test_unknown_code_page_never_raises(self):
+        for codepage in (None, "", "99999"):
+            text = wine.decode_wine_output(self.app(codepage), self.SPANISH)
+            self.assertTrue(text.startswith("reg: La operaci"))
+
+    def test_install_step_finishes_and_logs_the_message(self):
+        def fake_run(app, wine_binary, stdout, stderr, **kwargs):
+            stdout.flush()
+            with open(stdout.name, "ab") as f:
+                f.write(self.SPANISH)
+            process = mock.Mock()
+            process.returncode = 0
+            return process
+        with mock.patch.object(wine, "run_wine_process", side_effect=fake_run), \
+                mock.patch.object(wine.logging, "debug") as debug:  # tests/__init__ turns logging off
+            wine.run_wine_during_install(self.app(), "wine", exe="reg", exe_args=["add", "key", "/f"])
+        logged = [call.args[0] for call in debug.call_args_list]
+        self.assertIn("> reg: La operación finalizó con éxito", logged)
