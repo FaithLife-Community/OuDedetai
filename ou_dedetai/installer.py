@@ -745,7 +745,7 @@ def create_launcher_shortcuts(app: App):
         if repo_dir is None:
             app.exit("Could not find .git directory from arg 0")
         # Find python in virtual environment.
-        py_bin = next(repo_dir.glob("*/bin/python"))
+        py_bin = Path(sys.executable)
         if not py_bin.is_file():
             app.exit("Could not locate python binary in virtual environment.")
         oudedetai_executable = f"env DIALOG=tk {py_bin} {script}"
