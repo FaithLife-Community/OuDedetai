@@ -379,7 +379,7 @@ class TestOpenInLogos(GuiTestCase):
             time.sleep(0.2)
             self.logos.logos_state = State.STARTING
         self.start.side_effect = slow_start
-        with mock.patch.object(logos_mixin.desktop_integrations, "open_layout", return_value=True):
+        with mock.patch.object(logos_mixin.desktop_integrations, "open_layout", return_value="loaded"):
             first = self._run(lambda: self.window.open_link("logosref:Bible.Jn1.1"))
             second = self._run(lambda: self.window.open_layout("Study"))
             first.join(5)
@@ -409,25 +409,37 @@ class TestOpenInLogos(GuiTestCase):
         thread.join(5)
         self.send.assert_called_once()
 
-    def test_layout_is_retried_until_logos_takes_it(self):
+    def test_layout_is_retried_while_logos_isnt_answering_yet(self):
+        # The backend exits 0 either way: its answer is what counts.
         self.logos.logos_state = State.RUNNING
+        early = "error: can't reach Logos's COM API (80040154): Class not registered"
         with mock.patch.object(logos_mixin.desktop_integrations, "open_layout",
-                               side_effect=[False, False, True]) as open_layout, \
+                               side_effect=[early, early, "loaded"]) as open_layout, \
                 mock.patch.object(logos_mixin, "LAYOUT_RETRY_PAUSE", 0):
             self._run(lambda: self.window.open_layout("Study")).join(5)
         self.assertEqual(open_layout.call_count, 3)
-        open_layout.assert_called_with("Study", timeout=logos_mixin.LAYOUT_TRY)
+        open_layout.assert_called_with("Study")
         self.qt.processEvents()
         self.failed.assert_not_called()
 
     def test_layout_gives_up_and_says_so(self):
         self.logos.logos_state = State.RUNNING
-        with mock.patch.object(logos_mixin.desktop_integrations, "open_layout", return_value=False), \
+        with mock.patch.object(logos_mixin.desktop_integrations, "open_layout",
+                               return_value="error: Logos did not start"), \
                 mock.patch.object(logos_mixin, "LAYOUT_READY_TIMEOUT", 0), \
                 mock.patch.object(logos_mixin, "LAYOUT_RETRY_PAUSE", 0):
             self._run(lambda: self.window.open_layout("Study")).join(5)
         self.qt.processEvents()
         self.failed.assert_called_once_with("Logos didn't open the layout “Study”.")
+
+    def test_a_missing_layout_is_reported_at_once(self):
+        self.logos.logos_state = State.RUNNING
+        with mock.patch.object(logos_mixin.desktop_integrations, "open_layout",
+                               return_value="missing") as open_layout:
+            self._run(lambda: self.window.open_layout("Study")).join(5)
+        open_layout.assert_called_once()
+        self.qt.processEvents()
+        self.failed.assert_called_once_with("Logos has no saved layout named “Study”.")
 
     def test_layout_when_logos_fails_to_start(self):
         self.logos.logos_state = State.STOPPED
