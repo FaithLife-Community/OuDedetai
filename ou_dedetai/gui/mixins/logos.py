@@ -6,7 +6,7 @@ import psutil  # type: ignore[import-untyped]
 from PySide6.QtWidgets import QApplication, QMenu
 
 from ou_dedetai import desktop_integrations
-from ou_dedetai.logos import State
+from ou_dedetai.logos import STARTING_TIMEOUT, State
 from ou_dedetai.gui.close_dialog import CloseLogosDialog
 from ou_dedetai.gui.style import tr
 from ou_dedetai.gui.tray import TrayController
@@ -21,6 +21,10 @@ PREFERRED_BIBLE = "logosref:Bible.Ge1.1"
 # A saved layout with this name serves as the Run menu's "Blank" (Logos has no
 # built-in empty layout that can be opened by name).
 BLANK_LAYOUT = "Blank"
+# The layout script itself waits for a Logos that's still opening; if Logos's COM API
+# still isn't answering, try again for this long.
+LAYOUT_READY_TIMEOUT = 120
+LAYOUT_RETRY_PAUSE = 5
 
 
 class LogosMixin(WindowBase):
@@ -69,6 +73,8 @@ class LogosMixin(WindowBase):
             logging.warning(f"Couldn't check on Logos: {error}")
         finally:
             self._polling = False
+            with self._logos_checked:
+                self._logos_checked.notify_all()  # anything waiting for Logos (_wait_for_logos)
 
     def _logos_state_changed(self, state: State) -> None:
         self.monitor_timer.setInterval(1000 if self.is_installed() else 10000)
@@ -81,26 +87,54 @@ class LogosMixin(WindowBase):
             self._last_state = state
             self.refresh()
 
-    def open_in_logos(self, action: Callable[[], object], wait_for_com: bool = False) -> None:
-        """Start Logos if needed, then do something in it (open a link or layout)."""
-        def run():
-            started = self.logos.logos_state not in (State.RUNNING, State.STARTING)
-            if started:
-                self.signals.tray.emit()
-                self.logos.start()
-            deadline = time.monotonic() + 240
-            while self.logos.logos_state != State.RUNNING and time.monotonic() < deadline:
-                time.sleep(1)
-                self.logos.monitor()
-            if wait_for_com and started:
-                time.sleep(10)  # COM answers once Logos has finished opening its window
-            action()
-        self.start_thread(run)
+    def _start_logos_if_needed(self, link: Optional[str] = None) -> bool:
+        """Start Logos unless it's running or starting, with `link` on its command line.
+        True if this call started it.
+
+        Looks afresh first, and holds a lock while it checks and starts: a second start
+        would stop the Logos that's running (wineserver -k), and two clicks in quick
+        succession must not both see Logos stopped."""
+        with self._starting_logos:
+            self.logos.monitor()
+            if self.logos.logos_state in (State.RUNNING, State.STARTING):
+                return False
+            if link:
+                self.conf._overrides.logos_link = link
+            self.signals.tray.emit()
+            self.logos.start()  # sets STARTING before it returns
+            return True
+
+    def _wait_for_logos(self) -> bool:
+        """Wait until Logos runs, or has clearly failed to start. Woken by the window's own
+        checks on Logos (_check_logos), so this adds no polling of its own."""
+        seen_starting = False
+
+        def settled() -> bool:
+            nonlocal seen_starting
+            state = self.logos.logos_state
+            seen_starting = seen_starting or state == State.STARTING
+            return state == State.RUNNING or (seen_starting and state == State.STOPPED)
+        with self._logos_checked:
+            self._logos_checked.wait_for(settled, timeout=STARTING_TIMEOUT + 30)
+        return self.logos.logos_state == State.RUNNING
 
     def open_link(self, url: Optional[str]) -> None:
         """Open a Logos link (logosref:, logosres:…), starting Logos first if needed."""
-        if url:
-            self.open_in_logos(lambda: self._send_link(url))
+        if not url:
+            return
+
+        def run():
+            # Not running: Logos starts with the link on its command line, as the shortcut
+            # does, so nothing has to wait for it.
+            if self._start_logos_if_needed(url):
+                return
+            if self._wait_for_logos():  # at once if it's running already
+                self._send_link(url)  # Logos.exe <link>, once Logos can take it
+                return
+            message = tr("Logos didn't start, so the link couldn't be opened.")
+            logging.warning(message)
+            self.signals.failed.emit(message)
+        self.start_thread(run)
 
     def _send_link(self, url: str) -> None:
         if desktop_integrations.is_installed() and desktop_integrations.open_url(url):
@@ -108,7 +142,29 @@ class LogosMixin(WindowBase):
         self.logos.send_link(url)  # without the integrations, as the link handler does
 
     def open_layout(self, name: str) -> None:
-        self.open_in_logos(lambda: desktop_integrations.open_layout(name), wait_for_com=True)
+        """Load a saved layout, starting Logos first if needed. Layouts can only be
+        loaded over COM, so Logos has to be up and answering first."""
+        def run():
+            self._start_logos_if_needed()
+            if self._wait_for_logos():
+                deadline = time.monotonic() + LAYOUT_READY_TIMEOUT
+                while True:
+                    result = desktop_integrations.open_layout(name)
+                    if result == "loaded":
+                        return
+                    if result == "missing":
+                        message = tr("Logos has no saved layout named “{name}”.")
+                        break
+                    logging.info(f"Layout {name!r}: {result}")
+                    if result is None or time.monotonic() > deadline:
+                        message = tr("Logos didn't open the layout “{name}”.")
+                        break
+                    time.sleep(LAYOUT_RETRY_PAUSE)
+            else:
+                message = tr("Logos didn't start, so the layout “{name}” couldn't be opened.")
+            logging.warning(message.format(name=name))
+            self.signals.failed.emit(message.format(name=name))
+        self.start_thread(run)
 
     def run_logos(self) -> None:
         self.show_tray()

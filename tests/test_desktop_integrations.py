@@ -155,3 +155,22 @@ class TestReleaseWithoutFiles(unittest.TestCase):
         self.assertEqual(network._get_asset_url(release), release["tarball_url"])
         with self.assertRaises(ValueError):
             network._get_asset_url(release, "something.tar.gz")
+
+
+class TestOpenLayout(unittest.TestCase):
+    """The backend exits 0 whatever happens; the layout script's answer is its last line."""
+
+    def answer(self, stdout):
+        with mock.patch.object(di, "_run_backend", return_value=stdout) as run:
+            result = di.open_layout("Study")
+        run.assert_called_once_with("--layout", "Study", timeout=180)  # the script waits for Logos itself
+        return result
+
+    def test_the_scripts_answer_is_returned(self):
+        self.assertEqual(self.answer("loaded\n"), "loaded")
+        self.assertEqual(self.answer("missing\n"), "missing")
+        self.assertEqual(self.answer("error: Logos did not start\n"), "error: Logos did not start")
+
+    def test_nothing_without_the_integrations(self):
+        self.assertIsNone(self.answer(None))
+        self.assertIsNone(self.answer(""))

@@ -1,6 +1,7 @@
 """The Qt window: builds in both states, the Run menu, the install guide, Spanish."""
 import json
 import os
+import time
 import shutil
 import tempfile
 import unittest
@@ -311,6 +312,147 @@ class TestBackgroundWork(GuiTestCase):
             self.window._logos_state_changed(State.RUNNING)
             self.window._logos_state_changed(State.RUNNING)
         refresh.assert_called_once()
+
+
+class TestOpenInLogos(GuiTestCase):
+    """Open Bible, readings and layouts: starting Logos for them when it isn't running."""
+    installed = True
+
+    def setUp(self):
+        super().setUp()
+        self.logos = self.window.logos
+        self.monitor = mock.patch.object(self.logos, "monitor").start()
+        self.start = mock.patch.object(self.logos, "start").start()
+        self.send = mock.patch.object(self.window, "_send_link").start()
+        self.failed = mock.Mock()
+        self.window.signals.failed.connect(self.failed)
+        mock.patch.object(QtWidgets.QMessageBox, "warning").start()  # _task_failed's dialog
+        self.addCleanup(mock.patch.stopall)
+
+    def _run(self, call):
+        """Run an open_* call, keeping its worker thread to join."""
+        threads = []
+        start_thread = self.window.start_thread
+
+        def keep(task, *args, **kwargs):
+            threads.append(start_thread(task, *args, **kwargs))
+            return threads[-1]
+        with mock.patch.object(self.window, "start_thread", keep):
+            call()
+        return threads[0]
+
+    def _checked(self, state):
+        """What the window's check on Logos does: set the state, wake anything waiting."""
+        self.logos.logos_state = state
+        with self.window._logos_checked:
+            self.window._logos_checked.notify_all()
+
+    def test_link_starts_logos_with_it_without_waiting(self):
+        self.logos.logos_state = State.STOPPED
+        self._run(lambda: self.window.open_link("logosref:Bible.Jn1.1")).join(5)
+        self.start.assert_called_once()
+        self.assertEqual(self.window.conf._overrides.logos_link, "logosref:Bible.Jn1.1")
+        self.send.assert_not_called()
+        self.window.conf._overrides.logos_link = None
+
+    def test_link_goes_straight_to_a_running_logos(self):
+        self.logos.logos_state = State.RUNNING
+        self._run(lambda: self.window.open_link("logosref:Bible.Jn1.1")).join(5)
+        self.send.assert_called_once_with("logosref:Bible.Jn1.1")
+        self.start.assert_not_called()
+
+    def test_link_waits_for_a_starting_logos(self):
+        self.logos.logos_state = State.STARTING
+        thread = self._run(lambda: self.window.open_link("logosref:Bible.Jn1.1"))
+        thread.join(0.3)
+        self.assertTrue(thread.is_alive())  # waiting, not polling
+        self.send.assert_not_called()
+        self._checked(State.RUNNING)
+        thread.join(5)
+        self.send.assert_called_once_with("logosref:Bible.Jn1.1")
+        self.start.assert_not_called()
+
+    def test_two_quick_opens_start_logos_once(self):
+        self.logos.logos_state = State.STOPPED
+
+        def slow_start():  # as logos.start(): a moment's work, then STARTING
+            time.sleep(0.2)
+            self.logos.logos_state = State.STARTING
+        self.start.side_effect = slow_start
+        with mock.patch.object(logos_mixin.desktop_integrations, "open_layout", return_value="loaded"):
+            first = self._run(lambda: self.window.open_link("logosref:Bible.Jn1.1"))
+            second = self._run(lambda: self.window.open_layout("Study"))
+            first.join(5)
+            self._checked(State.RUNNING)
+            second.join(5)
+        self.start.assert_called_once()
+        self.window.conf._overrides.logos_link = None
+
+    def test_link_when_logos_fails_to_start(self):
+        self.logos.logos_state = State.STARTING
+        thread = self._run(lambda: self.window.open_link("logosref:Bible.Jn1.1"))
+        thread.join(0.3)
+        self._checked(State.STOPPED)
+        thread.join(5)
+        self.send.assert_not_called()
+        self.start.assert_not_called()
+        self.qt.processEvents()
+        self.failed.assert_called_once_with("Logos didn't start, so the link couldn't be opened.")
+
+    def test_the_windows_check_on_logos_wakes_a_wait(self):
+        self.logos.logos_state = State.STARTING
+        thread = self._run(lambda: self.window.open_link("logosref:Bible.Jn1.1"))
+        thread.join(0.3)
+        self.assertTrue(thread.is_alive())
+        self.monitor.side_effect = lambda: setattr(self.logos, "logos_state", State.RUNNING)
+        self.window._check_logos()  # one timer tick
+        thread.join(5)
+        self.send.assert_called_once()
+
+    def test_layout_is_retried_while_logos_isnt_answering_yet(self):
+        # The backend exits 0 either way: its answer is what counts.
+        self.logos.logos_state = State.RUNNING
+        early = "error: can't reach Logos's COM API (80040154): Class not registered"
+        with mock.patch.object(logos_mixin.desktop_integrations, "open_layout",
+                               side_effect=[early, early, "loaded"]) as open_layout, \
+                mock.patch.object(logos_mixin, "LAYOUT_RETRY_PAUSE", 0):
+            self._run(lambda: self.window.open_layout("Study")).join(5)
+        self.assertEqual(open_layout.call_count, 3)
+        open_layout.assert_called_with("Study")
+        self.qt.processEvents()
+        self.failed.assert_not_called()
+
+    def test_layout_gives_up_and_says_so(self):
+        self.logos.logos_state = State.RUNNING
+        with mock.patch.object(logos_mixin.desktop_integrations, "open_layout",
+                               return_value="error: Logos did not start"), \
+                mock.patch.object(logos_mixin, "LAYOUT_READY_TIMEOUT", 0), \
+                mock.patch.object(logos_mixin, "LAYOUT_RETRY_PAUSE", 0):
+            self._run(lambda: self.window.open_layout("Study")).join(5)
+        self.qt.processEvents()
+        self.failed.assert_called_once_with("Logos didn't open the layout “Study”.")
+
+    def test_a_missing_layout_is_reported_at_once(self):
+        self.logos.logos_state = State.RUNNING
+        with mock.patch.object(logos_mixin.desktop_integrations, "open_layout",
+                               return_value="missing") as open_layout:
+            self._run(lambda: self.window.open_layout("Study")).join(5)
+        open_layout.assert_called_once()
+        self.qt.processEvents()
+        self.failed.assert_called_once_with("Logos has no saved layout named “Study”.")
+
+    def test_layout_when_logos_fails_to_start(self):
+        self.logos.logos_state = State.STOPPED
+        self.start.side_effect = lambda: setattr(self.logos, "logos_state", State.STARTING)
+        with mock.patch.object(logos_mixin.desktop_integrations, "open_layout") as open_layout:
+            thread = self._run(lambda: self.window.open_layout("Study"))
+            thread.join(0.3)
+            self.assertTrue(thread.is_alive())
+            self._checked(State.STOPPED)  # monitor() gave up on the start
+            thread.join(5)
+        open_layout.assert_not_called()
+        self.qt.processEvents()
+        self.failed.assert_called_once_with("Logos didn't start, so the layout “Study” couldn't be opened.")
 
 
 class TestInstalledMenus(GuiTestCase):
