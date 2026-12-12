@@ -244,9 +244,12 @@ def saved_layouts() -> list[str]:
     return [n for n in names if isinstance(n, str)] if isinstance(names, list) else []
 
 
-def open_layout(name: str, timeout: int = 180) -> bool:
-    """Load a saved layout in the running Logos (COM LoadLayout, a few seconds)."""
-    return _run_backend("--layout", name, timeout=timeout) is not None
+def open_layout(name: str) -> Optional[str]:
+    """Load a saved layout in Logos (COM LoadLayout). The backend's script waits up to two
+    minutes for a Logos that's still starting, and always exits 0, so its answer is what
+    counts: "loaded", "missing" or "error: …" (None without the integrations)."""
+    out = _run_backend("--layout", name, timeout=180)
+    return out.strip().splitlines()[-1].strip() if out and out.strip() else None
 
 
 def open_url(url: str) -> bool:
