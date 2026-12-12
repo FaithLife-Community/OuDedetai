@@ -21,10 +21,9 @@ PREFERRED_BIBLE = "logosref:Bible.Ge1.1"
 # A saved layout with this name serves as the Run menu's "Blank" (Logos has no
 # built-in empty layout that can be opened by name).
 BLANK_LAYOUT = "Blank"
-# Logos answers COM only once it has finished opening, some time after its processes
-# appear (RUNNING): try the layout for this long, each try cut short after LAYOUT_TRY.
+# The layout script itself waits for a Logos that's still opening; if Logos's COM API
+# still isn't answering, try again for this long.
 LAYOUT_READY_TIMEOUT = 120
-LAYOUT_TRY = 30
 LAYOUT_RETRY_PAUSE = 5
 
 
@@ -150,12 +149,17 @@ class LogosMixin(WindowBase):
             if self._wait_for_logos():
                 deadline = time.monotonic() + LAYOUT_READY_TIMEOUT
                 while True:
-                    if desktop_integrations.open_layout(name, timeout=LAYOUT_TRY):
+                    result = desktop_integrations.open_layout(name)
+                    if result == "loaded":
                         return
-                    if time.monotonic() > deadline:
+                    if result == "missing":
+                        message = tr("Logos has no saved layout named “{name}”.")
+                        break
+                    logging.info(f"Layout {name!r}: {result}")
+                    if result is None or time.monotonic() > deadline:
+                        message = tr("Logos didn't open the layout “{name}”.")
                         break
                     time.sleep(LAYOUT_RETRY_PAUSE)
-                message = tr("Logos didn't open the layout “{name}”.")
             else:
                 message = tr("Logos didn't start, so the layout “{name}” couldn't be opened.")
             logging.warning(message.format(name=name))
