@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "${OUDEDETAI_PYTHON:-python3}" "$(dirname "$(readlink -f "$0")")/run_app.py" "$@"
