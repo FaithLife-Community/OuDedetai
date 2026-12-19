@@ -43,7 +43,7 @@ class InstallGuide(QWidget):
         head.addWidget(self.icon)
         titles = QVBoxLayout()
         self.title = label(tr("Installing Logos"), "title")
-        self.subtitle = label(tr("You can use your computer meanwhile."), "muted")
+        self.subtitle = label(tr("You can keep using your computer."), "muted")
         titles.addWidget(self.title)
         titles.addWidget(self.subtitle)
         head.addLayout(titles, 1)
