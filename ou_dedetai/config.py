@@ -1,5 +1,6 @@
 import copy
 import os
+import re
 import subprocess
 from typing import Any, Optional
 from dataclasses import dataclass
@@ -7,8 +8,10 @@ import json
 import logging
 from pathlib import Path
 
-from . import network, utils, constants, wine, system
-from .constants import PROMPT_OPTION_DIRECTORY
+from packaging.version import InvalidVersion, Version
+
+from ou_dedetai import network, utils, constants, wine, system
+from ou_dedetai.constants import PROMPT_OPTION_DIRECTORY
 
 
 @dataclass
@@ -240,6 +243,13 @@ class EphemeralConfiguration:
 
     # Start of values just set via cli arg
     app_run_as_root_permitted: bool = False
+    offline: bool = False
+    """Work offline for this run (--offline or OUDEDETAI_OFFLINE=1), whatever the saved setting."""
+    cli_choice: Optional[str] = None
+    """The value given to --set-wine-channel, --set-offline or --set-renderer."""
+    logos_link: Optional[str] = None
+    """A logos4:/libronixdls: link to open (--run-installed-app LINK, used by the link handler)."""
+
     agreed_to_faithlife_terms: bool = False
     """The user expressed clear agreement with faithlife's terms.
     Normally the MSI would prompt for this as well.
@@ -327,15 +337,24 @@ class PersistentConfiguration:
     faithlife_product_logging: Optional[bool] = None
     install_dir: Optional[str] = None
     wine_binary: Optional[str] = None
-    wine_release_channel: str = "stable"
+    # "dev" = the newest published Wine build on wine-appimages, prereleases included;
+    # "stable" = the latest full release. None until chosen: follows app_release_channel.
+    wine_release_channel: Optional[str] = None
     backup_dir: Optional[str] = None
 
     # Color to use in curses. Either "System", "Logos", "Light", or "Dark"
     curses_color_scheme: Optional[str] = None
     # Faithlife's release channel. Either "stable" or "beta"
     faithlife_product_release_channel: str = "stable"
-    # The Installer's release channel. Either "stable" or "dev"
-    app_release_channel: str = "stable"
+    # The Installer's release channel. Either "stable" or "dev". None until chosen: a release
+    # follows "stable", a test build (.devN) "dev" (see Config.app_release_channel).
+    app_release_channel: Optional[str] = None
+    # Whether we've offered to install the desktop integrations (asked once)
+    desktop_integrations_offered: Optional[bool] = None
+    # Never connect to the internet (no update checks, no downloads) until switched off
+    offline_mode: Optional[bool] = None
+    # Open the full view (reading plan, layouts, status) instead of the simple window
+    gui_full_view: Optional[bool] = None
 
     _legacy: Optional[LegacyConfiguration] = None
     """A Copy of the legacy configuration.
@@ -563,7 +582,10 @@ class Config:
         self._raw = PersistentConfiguration.load_from_path(ephemeral_config.config_path)
         self._overrides = ephemeral_config
 
+        # Before any network object exists: offline mode keeps the last-known cache.
+        network.set_offline(self.offline_mode)
         self._network = self._create_network_requests_with_hook()
+        self._remember_test_build_choice()
         logging.debug("Current persistent config:")
         for k, v in self._raw.__dict__.items():
             logging.debug(f"{k}: {v}")
@@ -574,6 +596,43 @@ class Config:
         for k, v in self._network._cache.__dict__.items():
             logging.debug(f"{k}: {v}")
         logging.debug("End config dump")
+
+    @staticmethod
+    def _is_test_build() -> bool:
+        try:
+            return Version(constants.LLI_CURRENT_VERSION).is_devrelease
+        except InvalidVersion:
+            return False
+
+    def _remember_test_build_choice(self) -> None:
+        """Downloading a test build (.devN) counts as choosing Prereleases: remember it, so the
+        tester keeps being offered test builds, even after installing a release, until they
+        switch. Saved straight away only if there's a config file already."""
+        if self._is_test_build() and self._raw.app_release_channel is None:
+            self._raw.app_release_channel = "dev"
+            if self._raw.wine_release_channel is None:
+                self._raw.wine_release_channel = "dev"
+            if Path(LegacyConfiguration.config_file_path()).is_file():
+                self._write()
+
+    @property
+    def update_channel(self) -> str:
+        """"stable" (Releases) or "dev" (Prereleases): which releases supply Ou Dedetai's updates.
+        Wine follows the same choice, unless set apart under the developer options."""
+        return self.app_release_channel
+
+    @update_channel.setter
+    def update_channel(self, value: str) -> None:
+        if value not in ("stable", "dev"):
+            raise ValueError(f"Invalid update channel: {value}")
+        self._raw.app_release_channel = value
+        self._raw.wine_release_channel = value
+        self._write()
+
+    @property
+    def update_channel_chosen(self) -> bool:
+        """Whether Releases or Prereleases has been chosen (by the user, or by running a test build)."""
+        return self._raw.app_release_channel is not None
 
     def _create_network_requests_with_hook(self) -> network.NetworkRequests:
         def _network_cache_hook():
@@ -756,8 +815,42 @@ class Config:
         return str(constants.APP_IMAGE_DIR / f"{self.faithlife_product}-128-icon.png")
 
     @property
+    def desktop_integrations_offered(self) -> bool:
+        """Whether the user has been offered the desktop integrations (we only ask once)."""
+        return bool(self._raw.desktop_integrations_offered)
+
+    @desktop_integrations_offered.setter
+    def desktop_integrations_offered(self, value: bool) -> None:
+        if self._raw.desktop_integrations_offered != value:
+            self._raw.desktop_integrations_offered = value
+            self._write()
+
+    @property
+    def offline_mode(self) -> bool:
+        """Whether Ou Dedetai must not connect to the internet at all."""
+        return bool(self._overrides.offline or self._raw.offline_mode)
+
+    @offline_mode.setter
+    def offline_mode(self, value: bool) -> None:
+        if self._raw.offline_mode != value:
+            self._raw.offline_mode = value
+            self._write()
+        network.set_offline(self.offline_mode)
+
+    @property
+    def gui_full_view(self) -> bool:
+        """Whether the GUI opens the full view rather than the simple window."""
+        return bool(self._raw.gui_full_view)
+
+    @gui_full_view.setter
+    def gui_full_view(self, value: bool) -> None:
+        if self._raw.gui_full_view != value:
+            self._raw.gui_full_view = value
+            self._write()
+
+    @property
     def faithlife_product_logging(self) -> bool:
-        """Whether or not the installed faithlife product is configured to log"""
+        """Whether or not the installed faithlife product is configured to log."""
         if self._raw.faithlife_product_logging is not None:
             return self._raw.faithlife_product_logging
         return False
@@ -787,7 +880,11 @@ class Config:
 
     @property
     def app_release_channel(self) -> str:
-        return self._raw.app_release_channel
+        """The saved choice; until there is one, Releases ("stable") for a release and
+        Prereleases ("dev") for a test build."""
+        if self._raw.app_release_channel is not None:
+            return self._raw.app_release_channel
+        return "dev" if self._is_test_build() else "stable"
 
     @app_release_channel.setter
     def app_release_channel(self, value: str):
@@ -795,7 +892,7 @@ class Config:
             raise ValueError(f"Invalid app release channel: {value}")
         if self._raw.app_release_channel != value:
             self._raw.app_release_channel = value
-            self._write()
+        self._write()
 
     @property
     def winetricks_binary(self) -> str:
@@ -907,7 +1004,10 @@ class Config:
 
     @property
     def wine_release_channel(self) -> str:
-        return self._raw.wine_release_channel
+        """Set apart under the developer options, or else the Updates choice."""
+        if self._raw.wine_release_channel is not None:
+            return self._raw.wine_release_channel
+        return self.app_release_channel
 
     @wine_release_channel.setter
     def wine_release_channel(self, value: str) -> None:
@@ -915,7 +1015,7 @@ class Config:
             raise ValueError("Wine release channel must be 'stable' or 'dev'")
         if self._raw.wine_release_channel != value:
             self._raw.wine_release_channel = value
-            self._write()
+        self._write()
 
     def toggle_wine_release_channel(self) -> None:
         self.wine_release_channel = (
@@ -945,6 +1045,7 @@ class Config:
 
     @property
     def wine_path_in_distribution(self) -> str:
+        """The configured build: older builds may still be unpacked next to it."""
         if self.is_wine_binary_in_distribution and Path(self.wine_binary).is_file():
             return str(Path(self.wine_binary).absolute())
         return str(next(Path(self.wine_distribution_dir).glob("*/bin/wine")).absolute())
@@ -960,6 +1061,9 @@ class Config:
     def wine_binary(self) -> str:
         """Returns absolute path to the wine binary"""
         output = self._raw.wine_binary
+        if output == constants.WINE_RECOMMENDED_SIGIL:
+            # Saved by older builds before the setter resolved it.
+            output = constants.WINE_RECOMMENDED_TARBALL_SIGIL
         if output is None:
             question = (
                 f"Which Wine AppImage or binary should the script use to install {self.faithlife_product} "
@@ -993,14 +1097,9 @@ class Config:
 
     @wine_binary.setter
     def wine_binary(self, value: str):
-        """Takes in a path to the wine binary and stores it as relative for storage"""
-        # Make the path absolute for comparison
-        relative = self._relative_from_install_dir(value)
-        # FIXME: consider this, it doesn't work at present as the wine_binary may be an
-        # appimage that hasn't been downloaded yet
-        # aboslute = self._absolute_from_install_dir(value)
-        # if not Path(aboslute).is_file():
-        #     raise ValueError("Wine Binary path must be a valid file")
+        """Takes in a path to the wine binary and stores it as relative for storage.
+
+        Not checked to exist: it may be an AppImage that hasn't been downloaded yet."""
 
         if value == constants.WINE_RECOMMENDED_SIGIL:
             value = constants.WINE_RECOMMENDED_TARBALL_SIGIL
@@ -1010,6 +1109,9 @@ class Config:
             else:
                 logging.info("Failed to find any beta-specific appimage, falling back to latest release.")
                 value = self.wine_appimage_recommended_file_name
+        # Store the resolved choice: a sigil such as "Recommended" saved as it is would
+        # later be run as the Wine program.
+        relative = self._relative_from_install_dir(value)
 
         if self._raw.wine_binary != relative:
             self._raw.wine_binary = relative
@@ -1176,8 +1278,20 @@ class Config:
 
     @property
     def wine_recommended_version(self) -> str:
-        if self.wine_binary == constants.WINE_RECOMMENDED_TARBALL_SIGIL:
-            return self._wine_tarball_release.version
+        """The recommended Wine's version number, for comparing with the installed one."""
+        if (self.wine_binary == constants.WINE_RECOMMENDED_TARBALL_SIGIL
+                or self.is_wine_binary_in_distribution
+                or self.wine_release_channel == "dev"):
+            # Prereleases recommend the oinos tarball even to an AppImage install (e.g. one
+            # upgraded from beta 15), so "Update Wine" moves it onto oinos.
+            # An unpacked tarball is updated from the release channel's tarball, not the AppImage.
+            # Its tag ("11.22-oinos-pre-b1e3dff") carries the version first.
+            version = self._wine_tarball_release.version
+            # The leading version number: digits, then one or more ".digits" ("11.22").
+            found = re.match(r"\d+(?:\.\d+)+", version)
+            if found:
+                return found.group(0)
+            return version
         filename = self.wine_download_file_name
         # AppImage format: wine-[branch]_[version]-[arch]
         return filename.split("-")[1].split("_")[1]
