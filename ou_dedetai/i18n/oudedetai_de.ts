@@ -156,8 +156,8 @@ Wenn sein Fenster schon verschwunden ist, hängt Logos beim Beenden, und es zwan
       <translation>Damit Logos in Ihrem Anwendungsmenü steht und die Anmeldung dorthin zurückkehrt</translation>
     </message>
     <message>
-      <source>You can use your computer meanwhile.</source>
-      <translation>Sie können Ihren Computer währenddessen nutzen.</translation>
+      <source>You can keep using your computer.</source>
+      <translation>Sie können Ihren Computer weiter nutzen.</translation>
     </message>
     <message>
       <source>What's happening</source>

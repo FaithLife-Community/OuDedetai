@@ -156,8 +156,8 @@ Se a janela já sumiu, o Logos travou ao fechar e é seguro forçar o fechamento
       <translation>Para que o Logos esteja no menu de aplicativos e o login volte para ele</translation>
     </message>
     <message>
-      <source>You can use your computer meanwhile.</source>
-      <translation>Você pode usar o computador enquanto isso.</translation>
+      <source>You can keep using your computer.</source>
+      <translation>Você pode continuar usando o computador.</translation>
     </message>
     <message>
       <source>What's happening</source>

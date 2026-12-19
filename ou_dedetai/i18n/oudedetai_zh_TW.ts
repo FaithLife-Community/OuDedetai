@@ -156,8 +156,8 @@ If its window has already gone, Logos is stuck shutting down and forcing it to c
       <translation>讓 Logos 出現在應用程式選單中，並在登入後回到 Logos</translation>
     </message>
     <message>
-      <source>You can use your computer meanwhile.</source>
-      <translation>在此期間你可以繼續使用電腦。</translation>
+      <source>You can keep using your computer.</source>
+      <translation>你可以繼續使用電腦。</translation>
     </message>
     <message>
       <source>What's happening</source>

@@ -156,8 +156,8 @@ Si sa fenêtre a déjà disparu, Logos est bloqué à la fermeture et forcer sa 
       <translation>Pour que Logos soit dans votre menu d'applications et que la connexion y revienne</translation>
     </message>
     <message>
-      <source>You can use your computer meanwhile.</source>
-      <translation>Vous pouvez utiliser votre ordinateur pendant ce temps.</translation>
+      <source>You can keep using your computer.</source>
+      <translation>Vous pouvez continuer à utiliser votre ordinateur.</translation>
     </message>
     <message>
       <source>What's happening</source>

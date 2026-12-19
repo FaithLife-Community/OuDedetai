@@ -156,8 +156,8 @@ If its window has already gone, Logos is stuck shutting down and forcing it to c
       <translation>Logos가 앱 메뉴에 표시되고 로그인 후 Logos로 돌아오도록</translation>
     </message>
     <message>
-      <source>You can use your computer meanwhile.</source>
-      <translation>그동안 컴퓨터를 사용하셔도 됩니다.</translation>
+      <source>You can keep using your computer.</source>
+      <translation>컴퓨터를 계속 사용하셔도 됩니다.</translation>
     </message>
     <message>
       <source>What's happening</source>

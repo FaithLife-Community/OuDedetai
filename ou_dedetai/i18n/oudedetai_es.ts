@@ -156,8 +156,8 @@ Si su ventana ya desapareció, Logos se quedó atascado al cerrarse y es seguro 
       <translation>Para que Logos esté en el menú de aplicaciones y el inicio de sesión vuelva a él</translation>
     </message>
     <message>
-      <source>You can use your computer meanwhile.</source>
-      <translation>Puede seguir usando su equipo mientras tanto.</translation>
+      <source>You can keep using your computer.</source>
+      <translation>Puede seguir usando su equipo.</translation>
     </message>
     <message>
       <source>What's happening</source>
