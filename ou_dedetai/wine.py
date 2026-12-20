@@ -1,4 +1,3 @@
-import codecs
 import functools
 import re
 import tarfile
@@ -854,39 +853,15 @@ def get_winecmd_encoding(app: App) -> Optional[str]:
         return None
 
 
-def _oem_codec(app: App) -> Optional[str]:
-    """The Python codec for the prefix's OEM code page, if Wine says what it is."""
-    codepage = app.conf.wine_output_encoding
-    if not codepage:
-        return None
-    for name in (f"cp{codepage}", codepage):
-        try:
-            return codecs.lookup(name).name
-        except LookupError:
-            pass
-    return None
-
-
 def decode_wine_output(app: App, data: bytes) -> str:
-    """Text written by a Wine process, in any language.
-
-    Wine's own messages are UTF-8, but console programs such as reg and cmd write in the
-    prefix's OEM code page when their output goes to a file or pipe: code page 850 for
-    Spanish, French or Portuguese, where "ó" is the byte 0xA2, which isn't UTF-8. So each
-    line is read as UTF-8 if it can be, otherwise in the OEM code page; nothing here can
-    stop an install."""
-    oem: Optional[str] = None
-    text = []
-    for line in data.splitlines(keepends=True):
-        try:
-            text.append(line.decode("utf-8"))
-            continue
-        except UnicodeDecodeError:
-            pass
-        if oem is None:
-            oem = _oem_codec(app) or "utf-8"
-        text.append(line.decode(oem, errors="replace"))
-    return "".join(text)
+    try:
+        return data.decode()
+    except UnicodeDecodeError:
+        pass
+    try:
+        return data.decode(app.conf.wine_output_encoding or "utf-8", errors="replace")
+    except LookupError:
+        return data.decode(errors="replace")
 
 
 def run_wine_completed_process(
@@ -1139,7 +1114,7 @@ def get_registry_value(reg_path, name, app: App):
         result = system.run_command(
             cmd,
             encoding=encoding,
-            errors="replace",  # a translated "value not found" mustn't stop us
+            errors="replace",
             env=env
         )
     except subprocess.CalledProcessError as e:
