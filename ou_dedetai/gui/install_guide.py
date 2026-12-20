@@ -26,7 +26,7 @@ INSTALL_STEPS: list[tuple[tuple[str, ...], str, str]] = [
      "Adding language data (ICU)", "Avoids a crash when Logos lists languages"),
     (("Ensuring Logos is installed", "Ensuring Verbum is installed", "Running MSI installer"),
      "Installing Logos", "Faithlife's own installer runs now"),
-    (("Ensuring config file", "Copying launcher", "Creating launcher shortcuts", "Install has finished"),
+    (("Ensuring config file", "Copying launcher", "Creating launcher shortcuts"),
      "Adding shortcuts and sign-in links", "So Logos is in your app menu and sign-in returns to it"),
 ]
 

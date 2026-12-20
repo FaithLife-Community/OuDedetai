@@ -496,8 +496,6 @@ def ensure_config_file(app: App):
     app.installer_step += 1
     app.status("Ensuring config file is up-to-date…")
 
-    app.status("Install has finished.", 100)
-
 
 def ensure_launcher_executable(app: App):
     app.installer_step_count += 1
@@ -566,7 +564,6 @@ def ensure_launcher_shortcuts(app: App):
     app.installer_step += 1
     app.status("Creating launcher shortcuts…")
     if constants.RUNMODE == "binary":
-        app.status("Creating launcher shortcuts…")
         create_launcher_shortcuts(app)
     else:
         # This is done so devs can run this without it clobbering their install
