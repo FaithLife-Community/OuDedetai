@@ -445,7 +445,7 @@ class TUI(App):
             self.ui.subtitle_text = f"{product} not installed"
 
     def go_to_main_menu(self) -> None:
-        self.ui.go_to_main_menu()
+        self._ui_call(self.ui.go_to_main_menu)
 
     def _config_update_hook(self) -> None:
         try:
@@ -500,15 +500,6 @@ class TUI(App):
 
     def main_menu_select(self, choice: str) -> None:
         original_assume_yes = getattr(self.conf._overrides, "assume_yes", False)
-
-        def _install() -> None:
-            try:
-                installer.install(app=self)
-            except UserExitedFromAsk:
-                pass
-            finally:
-                self.conf._overrides.assume_yes = original_assume_yes
-                self.go_to_main_menu()
 
         if choice in (None, "Exit"):
             self.is_running = False
