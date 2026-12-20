@@ -5,17 +5,15 @@ name: Build next test build (prerelease)
 # the stable channel (which follow Latest) and on the dev channel (which follows
 # test-builds) never see these builds. Testers opt in by downloading one.
 #
-# Before running: set LLI_CURRENT_VERSION in ou_dedetai/constants.py on the branch to
-# the version you enter here (e.g. 4.0.0-beta.17.dev2), so the binary knows its own
-# version and later test builds count as newer.
+# The version is worked out here, not edited by hand: LLI_CURRENT_VERSION on the branch
+# names the next release (e.g. 4.0.0-beta.17), and this build becomes
+# <release>.dev<UTC date and time>+<commit> (e.g. 4.0.0-beta.17.dev202612032215+3478d24),
+# written into that build only. The date and time keep later test builds newer; the commit
+# says what was built. The tag leaves the commit out (v4.0.0-beta.17.dev202612032215).
 
 on:
   workflow_dispatch:
     inputs:
-      version:
-        description: "Version, without the v (e.g. 4.0.0-beta.17.dev2); must match LLI_CURRENT_VERSION on the branch"
-        required: true
-        type: string
       branch:
         description: "Branch to build"
         required: true
@@ -27,29 +25,32 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       sha: ${{ steps.check.outputs.sha }}
+      version: ${{ steps.check.outputs.version }}
+      tag: ${{ steps.check.outputs.tag }}
     steps:
     - uses: actions/checkout@v4
       with:
         ref: ${{ inputs.branch }}
-    - name: Check the version on the branch matches
+    - name: Work out this test build's version
       id: check
       run: |
-        version=$(python3 -c 'import re; print(re.search(r"LLI_CURRENT_VERSION = \"([^\"]+)\"", open("ou_dedetai/constants.py").read())[1])')
-        if [ "$version" != "${{ inputs.version }}" ]; then
-          echo "::error::LLI_CURRENT_VERSION on ${{ inputs.branch }} is $version, not ${{ inputs.version }}"
-          exit 1
-        fi
-        case "$version" in
-          *.dev*) ;;
-          *) echo "::error::A test build's version must be a .devN version (e.g. 4.0.0-beta.17.dev2)"; exit 1 ;;
+        release=$(python3 -c 'import re; print(re.search(r"LLI_CURRENT_VERSION = \"([^\"]+)\"", open("ou_dedetai/constants.py").read())[1])')
+        case "$release" in
+          *.dev*|*+*) echo "::error::LLI_CURRENT_VERSION on ${{ inputs.branch }} should name the next release (e.g. 4.0.0-beta.17), not $release"; exit 1 ;;
         esac
-        echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        sha=$(git rev-parse HEAD)
+        dev=$(date -u +%Y%m%d%H%M)
+        echo "sha=$sha" >> "$GITHUB_OUTPUT"
+        echo "version=$release.dev$dev+${sha:0:7}" >> "$GITHUB_OUTPUT"
+        echo "tag=v$release.dev$dev" >> "$GITHUB_OUTPUT"
+        echo "This build: $release.dev$dev+${sha:0:7}"
 
   build:
     needs: check
     uses: ./.github/workflows/build-branch.yml
     with:
-      branch: ${{ inputs.branch }}
+      branch: ${{ needs.check.outputs.sha }}
+      version: ${{ needs.check.outputs.version }}
 
   release:
     # One job for both architectures, so they land in the same draft.
@@ -73,9 +74,9 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
-        tag_name: v${{ inputs.version }}
+        tag_name: ${{ needs.check.outputs.tag }}
         target_commitish: ${{ needs.check.outputs.sha }}
-        name: "next test build – not for general use (v${{ inputs.version }})"
+        name: "next test build – not for general use (${{ needs.check.outputs.tag }})"
         body_path: .github/next-test-build-notes.md
         draft: true
         prerelease: true
