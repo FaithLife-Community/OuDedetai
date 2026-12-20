@@ -461,12 +461,26 @@ class PackageManager:
     # elf_packages: str
 
 
+UBUNTU_CODENAME_VERSIONS = {
+    "focal": 20,
+    "jammy": 22,
+    "noble": 24,
+    "oracular": 24,
+    "plucky": 25,
+    "questing": 25,
+    "resolute": 26,
+}
+
+
 def get_package_manager() -> PackageManager | None:
     major_ver_str = _distro.major_version()
     # None on rolling/testing releases (e.g. Debian sid)
     major_ver: int | None = int(major_ver_str) if major_ver_str.isdigit() else None
     os_name = _distro.id()
-    logging.debug(f"{os_name=}; {major_ver=}")
+    ubuntu_ver = UBUNTU_CODENAME_VERSIONS.get(_distro.os_release_attr("ubuntu_codename"))
+    if ubuntu_ver is None and os_name == 'ubuntu' and len(major_ver_str) == 2:
+        ubuntu_ver = major_ver
+    logging.debug(f"{os_name=}; {major_ver=}; {ubuntu_ver=}")
     # Check for package manager and associated packages.
 
     install_command: list[str]
@@ -483,7 +497,7 @@ def get_package_manager() -> PackageManager | None:
         remove_command = ["apt", "remove", "-y"]
         query_command =  ["dpkg", "-l"]
         query_prefix = '.i  '
-        ubuntu_26_or_newer = os_name == 'ubuntu' and major_ver is not None and major_ver >= 26
+        ubuntu_26_or_newer = ubuntu_ver is not None and ubuntu_ver >= 26
         debian_14_or_newer = os_name == 'debian' and major_ver is not None and major_ver >= 14
         # Set default package list.
         packages = (
@@ -517,9 +531,8 @@ def get_package_manager() -> PackageManager | None:
             packages += (
                 "libfuse3-4 "  # appimages
             )
-        elif major_ver is not None and (
-            (os_name == 'ubuntu' and major_ver >= 24)
-            or (os_name == 'linuxmint' and major_ver >= 22)
+        elif (ubuntu_ver is not None and ubuntu_ver >= 24) or major_ver is not None and (
+            (os_name == 'linuxmint' and major_ver >= 22)
             or (os_name == 'elementary' and major_ver >= 8)
         ):
             packages += (
