@@ -333,7 +333,7 @@ def prepare_prefix(app: App, wine64_binary: Optional[str] = None, init: bool = F
     for attempt in (headless, env):
         logging.debug(f"Running: {' '.join(command)} (headless: {attempt is headless})")
         try:
-            result = subprocess.run(command, env=attempt, capture_output=True, text=True, timeout=900)
+            result = subprocess.run(command, env=attempt, capture_output=True, text=True, errors="replace", timeout=900)
         except (OSError, subprocess.SubprocessError) as error:
             logging.warning(f"wineboot failed: {error}")
             continue
@@ -584,7 +584,9 @@ def run_dxvk_tool(app: App, tool: str) -> Optional[int]:
     if command is None:
         return None
     try:
-        result = subprocess.run(command, env=get_wine_env(app), capture_output=True, text=True, timeout=600)
+        result = subprocess.run(
+            command, env=get_wine_env(app), capture_output=True, text=True, errors="replace", timeout=600
+        )
     except (OSError, subprocess.SubprocessError) as e:
         logging.warning(f"Failed to run {tool}: {e}")
         return None
