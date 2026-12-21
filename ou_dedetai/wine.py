@@ -332,7 +332,7 @@ def prepare_prefix(app: App, wine64_binary: Optional[str] = None, init: bool = F
     for attempt in (headless, env):
         logging.debug(f"Running: {' '.join(command)} (headless: {attempt is headless})")
         try:
-            result = subprocess.run(command, env=attempt, capture_output=True, text=True, timeout=900)
+            result = subprocess.run(command, env=attempt, capture_output=True, text=True, errors="replace", timeout=900)
         except (OSError, subprocess.SubprocessError) as error:
             logging.warning(f"wineboot failed: {error}")
             continue
@@ -583,7 +583,9 @@ def run_dxvk_tool(app: App, tool: str) -> Optional[int]:
     if command is None:
         return None
     try:
-        result = subprocess.run(command, env=get_wine_env(app), capture_output=True, text=True, timeout=600)
+        result = subprocess.run(
+            command, env=get_wine_env(app), capture_output=True, text=True, errors="replace", timeout=600
+        )
     except (OSError, subprocess.SubprocessError) as e:
         logging.warning(f"Failed to run {tool}: {e}")
         return None
@@ -851,6 +853,17 @@ def get_winecmd_encoding(app: App) -> Optional[str]:
         return None
 
 
+def decode_wine_output(app: App, data: bytes) -> str:
+    try:
+        return data.decode()
+    except UnicodeDecodeError:
+        pass
+    try:
+        return data.decode(app.conf.wine_output_encoding or "utf-8", errors="replace")
+    except LookupError:
+        return data.decode(errors="replace")
+
+
 def run_wine_completed_process(
     app: App,
     wine_binary: str,
@@ -869,11 +882,16 @@ def run_wine_completed_process(
         command.append(exe)
     if exe_args:
         command.extend(exe_args)
-    return subprocess.run(
+    result = subprocess.run(
         command,
         env=system.fix_ld_library_path(env),
         capture_output=True,
-        text=True,
+    )
+    return subprocess.CompletedProcess(
+        result.args,
+        result.returncode,
+        decode_wine_output(app, result.stdout),
+        decode_wine_output(app, result.stderr),
     )
 
 
@@ -1014,9 +1032,10 @@ def _run_wine_during_install_once(
                           f"completed with: {process.returncode}. "
                           "Dumping log:")
             # Now read from the tempfile and echo into our application log.
-            with open(temp_file.name, "r") as temp_log_file:
-                while line := temp_log_file.readline():
-                    logging.debug(f"> {line.rstrip()}")
+            with open(temp_file.name, "rb") as temp_log_file:
+                output = decode_wine_output(app, temp_log_file.read())
+            for line in output.splitlines():
+                logging.debug(f"> {line.rstrip()}")
             logging.debug(f"Finished dumping log {full_command_string}")
             if process.returncode != 0:
                 raise subprocess.CalledProcessError(
@@ -1095,6 +1114,7 @@ def get_registry_value(reg_path, name, app: App):
         result = system.run_command(
             cmd,
             encoding=encoding,
+            errors="replace",
             env=env
         )
     except subprocess.CalledProcessError as e:
