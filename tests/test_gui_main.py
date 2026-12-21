@@ -140,6 +140,7 @@ class TestBackgroundWork(GuiTestCase):
 
     def test_starting_logos_from_the_window_shows_the_tray(self):
         with mock.patch.object(logos_mixin, "TrayController") as tray, \
+                mock.patch.object(logos_mixin, "tray_available", return_value=True), \
                 mock.patch.object(self.window, "start_thread"):
             self.window.run_logos()
             tray.return_value.timer.isActive.return_value = True
