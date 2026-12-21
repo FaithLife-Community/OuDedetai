@@ -507,6 +507,8 @@ def ensure_launcher_executable(app: App):
         # Copy executable into install dir.
         launcher_exe = Path(f"{app.conf.install_dir}/{constants.BINARY_NAME}")
         if launcher_exe.is_file():
+            if Path(os.path.realpath(sys.executable)) == Path(os.path.realpath(launcher_exe)):
+                return
             logging.debug("Removing existing launcher binary.")
             launcher_exe.unlink()
         logging.info(f"Creating launcher binary by copying this installer binary to {launcher_exe}.")
