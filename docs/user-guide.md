@@ -61,6 +61,9 @@ the system tray:
 Right-clicking the Logos shortcut in your app menu also offers Today's reading, Stop and Ou
 Dedetai itself.
 
+On a desktop without a tray, the window stays open instead. To run Logos from its shortcut without
+the tray at all, set `DIALOG=cli` in the shortcut: Ou Dedetai then runs Logos from the command line.
+
 ## The full view
 
 **Full view and settings…** opens the full view. To open it every time, tick the option under
