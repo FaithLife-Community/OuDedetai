@@ -154,7 +154,7 @@ class CLI(App):
             sys.exit(process.returncode)
 
     def set_appimage(self):
-        utils.set_appimage_symlink(app=self)
+        installer.use_wine_file(self, str(self.conf.wine_appimage_path))
 
     def toggle_app_logging(self):
         self.logos.switch_logging()

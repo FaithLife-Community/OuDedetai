@@ -603,8 +603,7 @@ class TUI(App):
         elif choice == "Set Runner (AppImage or tarball)":
             def set_wine():
                 path = self.ask("Which runner (Wine AppImage or tarball) should be used?", [constants.PROMPT_OPTION_FILE])
-                self.conf.wine_appimage_path = path
-                utils.set_appimage_symlink(self)
+                installer.use_wine_file(self, path)
                 self.status(f"Now using {Path(path).name}")
             self.start_thread(set_wine)
             self.go_to_main_menu()
