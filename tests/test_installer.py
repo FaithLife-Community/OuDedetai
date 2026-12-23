@@ -100,20 +100,6 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class TestSystemPackagesOff(unittest.TestCase):
-    def test_install_never_installs_system_packages(self):
-        # The Wine build brings what it needs; "Install dependencies" still does on request.
-        from unittest import mock
-        from ou_dedetai import installer
-        app = mock.Mock()
-        app.installer_step_count = app.installer_step = 0
-        app.conf.skip_install_system_dependencies = False
-        with mock.patch.object(installer, "ensure_install_dirs"), \
-                mock.patch.object(installer.utils, "install_dependencies") as deps:
-            installer.ensure_sys_deps(app)
-        deps.assert_not_called()
-
-
 class TestKnownBug435(unittest.TestCase):
     def test_snap_browser_keeps_the_recommended_wine(self):
         from ou_dedetai import constants

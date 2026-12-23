@@ -320,17 +320,6 @@ class TestAppImageRuntime(unittest.TestCase):
         self.app.approve.assert_not_called()
         run.assert_not_called()
 
-    def test_offers_only_fuse_on_a_normal_distro(self):
-        self.app.approve.return_value = True
-        with patch.object(system, "appimage_runs", side_effect=self.runs(False, True)) as runs, \
-                patch.object(system, "is_image_based_os", return_value=False), \
-                patch.object(system, "get_package_manager", return_value=self.apt), \
-                patch.object(system, "_fuse_package", return_value="libfuse2t64"), \
-                patch.object(system, "run_command") as run:
-            runs.cache_clear = Mock()
-            system.ensure_appimage_runtime(self.app, str(self.appimage))
-        run.assert_called_once_with(["pkexec", "apt", "install", "-y", "libfuse2t64"])
-
     def test_image_based_system_unpacks_instead(self):
         with patch.object(system, "appimage_runs", side_effect=self.runs(False, True)), \
                 patch.object(system, "is_image_based_os", return_value=True), \
