@@ -481,8 +481,8 @@ def get_package_manager() -> PackageManager | None:
         install_command = ["apt", "install", "-y"]
         download_command = ["apt", "install", "--download-only", "-y"]
         remove_command = ["apt", "remove", "-y"]
-        query_command =  ["dpkg", "-l"]
-        query_prefix = '.i  '
+        query_command = ["dpkg-query", "-W", "-f=${db:Status-Abbrev} ${Package} ${Provides}\n"]
+        query_prefix = ''
         ubuntu_26_or_newer = os_name == 'ubuntu' and major_ver is not None and major_ver >= 26
         debian_14_or_newer = os_name == 'debian' and major_ver is not None and major_ver >= 14
         # Set default package list.
@@ -686,17 +686,17 @@ def query_packages(package_manager: PackageManager, packages, mode="install") ->
 
     for p in packages:
         logging.debug(f"Checking for: {p}")
-        l_num = 0
         for line in package_list.split('\n'):
             # logging.debug(f"{line=}")
-            l_num += 1
-            if package_manager.query[0] == 'dpkg':
-                parts = line.strip().split()
-                if l_num < 6 or len(parts) < 2:  # skip header, etc.
+            if package_manager.query[0] == 'dpkg-query':
+                parts = line.strip().split(None, 2)
+                if len(parts) < 2:
                     continue
                 state = parts[0]
-                pkg = parts[1].split(':')[0]  # remove :arch if present
-                if pkg == p and state[1] == 'i':
+                # A virtual package (libfuse2 on Debian 13) is met by the package that provides it.
+                provides = parts[2].split(',') if len(parts) > 2 else []
+                names = {parts[1]} | {n.split()[0] for n in provides if n.strip()}
+                if p in names and state[1] == 'i':
                     if mode == 'install':
                         status[p] = "Installed"
                     elif mode == 'remove':
