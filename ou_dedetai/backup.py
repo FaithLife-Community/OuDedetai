@@ -26,7 +26,9 @@ class BackupBase(abc.ABC):
         self.data_size = 1
         self.destination_disk_used_init: Optional[int] = None
         self.q: queue.Queue[int] = queue.Queue()
-        if not self.app.approve(f"Use existing backups folder \"{self.app.conf.backup_dir}\"?"):
+        saved = self.app.conf._raw.backup_dir
+        if (saved and not Path(saved).expanduser().is_dir()) \
+                or not self.app.approve(f"Use existing backups folder \"{self.app.conf.backup_dir}\"?"):
             # Reset backup dir.
             # The app will re-prompt next time the backup_dir is accessed
             app.conf._raw.backup_dir = None
