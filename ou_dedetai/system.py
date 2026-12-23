@@ -466,6 +466,10 @@ def get_package_manager() -> PackageManager | None:
     # None on rolling/testing releases (e.g. Debian sid)
     major_ver: int | None = int(major_ver_str) if major_ver_str.isdigit() else None
     os_name = _distro.id()
+    if os_name == 'ubuntu' and major_ver is not None and major_ver > 100:
+        # A derivative numbered by date (Feren OS 2025.03): use its Ubuntu base instead.
+        major_ver = {'focal': 20, 'jammy': 22, 'noble': 24, 'oracular': 24, 'plucky': 25,
+                     'questing': 25, 'resolute': 26}.get(_distro.os_release_attr('ubuntu_codename'))
     logging.debug(f"{os_name=}; {major_ver=}")
     # Check for package manager and associated packages.
 
