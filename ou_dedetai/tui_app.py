@@ -93,7 +93,7 @@ class InfoModal(ModalScreen[None]):
         self.dismiss()
 
 
-class InputModal(ModalScreen[str]):
+class InputModal(ModalScreen[str | None]):
     BINDINGS = [
         Binding("ctrl+c", "exit", "Exit", show=False, priority=True)
     ]
@@ -120,7 +120,7 @@ class InputModal(ModalScreen[str]):
 
     @on(Button.Pressed, "#cancel")
     def cancel(self) -> None:
-        self.dismiss("")
+        self.dismiss(None)
 
     @on(Input.Submitted)
     def on_submit(self, event: Input.Submitted) -> None:
@@ -593,7 +593,11 @@ class TUI(App):
             )
         elif choice == "Set Runner (AppImage or tarball)":
             def set_wine():
-                path = self.ask("Which runner (Wine AppImage or tarball) should be used?", [constants.PROMPT_OPTION_FILE])
+                try:
+                    path = self.ask("Which runner (Wine AppImage or tarball) should be used?",
+                                    [constants.PROMPT_OPTION_FILE])
+                except UserExitedFromAsk:
+                    return
                 installer.use_wine_file(self, path)
                 self.status(f"Now using {Path(path).name}")
             self.start_thread(set_wine)
