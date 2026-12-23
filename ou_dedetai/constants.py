@@ -92,7 +92,7 @@ LLI_AUTHOR = "Ferion11, John Goodman, T. H. Wright, N. Marti, N. Shaaban"
 # The next release. Published test builds have their version written in by the build
 # workflow (build-branch.yml's version input), e.g. 4.0.0-beta.17.dev202612032215+3478d24:
 # the date and time order them, the commit says what was built.
-LLI_CURRENT_VERSION = "4.0.0-beta.17"
+LLI_CURRENT_VERSION = "4.0.0"
 # This SHOULD match the version of winetricks we ship in the latest appimage
 WINETRICKS_VERSION = '20250102'
 DEFAULT_LOG_LEVEL = logging.WARNING
