@@ -12,6 +12,7 @@ class TestBackup(unittest.TestCase):
     def setUp(self):
         self.app = Mock()
         self.app.conf = Mock()
+        self.app.conf._raw.backup_dir = None
 
     @unittest.skip("Not tested.")
     def test_copy_data(self):
@@ -64,6 +65,7 @@ class TestRestore(unittest.TestCase):
     def setUp(self):
         self.app = Mock()
         self.app.conf = Mock()
+        self.app.conf._raw.backup_dir = None
 
     def test_set_dest_dir(self):
         with tempfile.TemporaryDirectory() as td:
