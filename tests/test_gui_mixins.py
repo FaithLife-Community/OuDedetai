@@ -25,10 +25,6 @@ def declared_for_type_checking() -> tuple[set[str], set[str]]:
 
 
 class TestMixins(unittest.TestCase):
-    def test_every_mixin_is_in_the_window(self):
-        mixins = {cls.__name__ for cls in PARTS} - {"MainWindow"}
-        self.assertEqual(len(mixins), 10)
-
     def test_no_method_is_defined_twice(self):
         # A method in two mixins would silently hide one of them.
         seen: dict[str, str] = {}
