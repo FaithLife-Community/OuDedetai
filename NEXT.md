@@ -212,9 +212,11 @@ Both use the same back end, so everything above applies to them, apart from the 
    A fix goes in the lowest layer it belongs to, then each layer above merges the one below.
    Older Ou Dedetai then offers oinos through Update Wine; the extras (DXVK, FFmpeg, self-update)
    need the newer Ou Dedetai, which sets them up on its next start.
-5. **Release defaults** (`next-release`, the last layer): Wine follows Releases again, as in beta 16;
-   Logos's own logging is turned on only by prerelease builds (betas, test builds), so 4.0.0 leaves it
-   off; the version is 4.0.0. Test builds keep coming from `next-tests` until then.
+5. **Release defaults** (`next-release`, the last layer): the version is 4.0.0. Being a release, it
+   follows Releases for Ou Dedetai and Wine until the user chooses, as beta 16 did; testers who ran a
+   test build saved Prereleases and stay on it until they switch. Logos's own logging is turned on
+   only by prerelease builds (betas, test builds), so 4.0.0 leaves it off. Test builds keep coming
+   from `next-tests` until then.
 6. `main`'s dev channel still follows test-builds. `next` points Prereleases at OuDedetai prereleases;
    whether `main` does the same is the team's call when `next` is merged.
 
