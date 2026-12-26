@@ -962,6 +962,7 @@ def run_wine_application(
     """
     current_log_path = Path(app.conf.app_wine_log_path)
     previous_log_path = Path(app.conf.app_wine_log_previous_path)
+    current_log_path.parent.mkdir(parents=True, exist_ok=True)
     if current_log_path.exists():
         shutil.move(current_log_path, previous_log_path)
     with open(current_log_path, 'w') as wine_log:
