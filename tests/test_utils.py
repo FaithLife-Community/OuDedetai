@@ -1,6 +1,5 @@
 import os
 import queue
-import subprocess
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
@@ -12,6 +11,7 @@ import ou_dedetai.constants as constants
 import ou_dedetai.utils as utils
 from . import REPODIR
 from . import TESTDATADIR
+from . import tree_size
 
 class TestAppUtils(unittest.TestCase):
     def setUp(self):
@@ -261,11 +261,7 @@ class TestGeneralUtils(unittest.TestCase):
         pass
 
     def test_get_path_size_exists(self):
-        cmd = ['du', '-sb', TESTDATADIR]
-        size_du = int(subprocess.check_output(cmd).decode().split()[0])
-        size_dir = 4096
-        size = size_du + size_dir
-        self.assertEqual(size, utils.get_path_size(TESTDATADIR))
+        self.assertEqual(tree_size(TESTDATADIR), utils.get_path_size(TESTDATADIR))
 
     def test_get_path_size_notexists(self):
         self.assertEqual(0, utils.get_path_size('./no_dir'))
