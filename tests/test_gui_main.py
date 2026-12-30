@@ -62,6 +62,9 @@ class GuiTestCase(unittest.TestCase):
         if self.window._refresh_later in self.window.config_updated_hooks:
             self.window.config_updated_hooks.remove(self.window._refresh_later)
         self.window.root.close()
+        # Closing only hides it, and each new test restyles every window still alive.
+        self.window.root.deleteLater()
+        QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)
         self.env.stop()
         network.set_offline(False)
         shutil.rmtree(self.tmp, ignore_errors=True)
